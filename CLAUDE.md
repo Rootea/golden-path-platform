@@ -74,4 +74,7 @@ The interview runs live on the candidate's local kind cluster: every part must b
 ## Git
 
 - Remote: github.com/Rootea/golden-path-platform (private for now). Conventional Commits in English, no AI co-author trailer; repo-local identity: Rootea noreply address.
-- Code, comments and commit messages in English.
+- Code, comments and commit messages in English. Deliverable docs (`README.md`, `docs/*.md`) in Turkish, the brief's language.
+- Numbers in docs come from a run, a file or a command; open items are `<!-- TODO(gorev3|demo): ... -->` comments, resolved before delivery.
+- Evidence kept on GitHub: PR #1 (red run, keep open, never merge), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod promotion).
+- Promotion PRs are opened with `GITHUB_TOKEN`: GitHub does not run normal PR checks for them (their `gitops` runs show 0 jobs). `ci/promote.sh` validates before pushing.
