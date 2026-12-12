@@ -11,7 +11,11 @@ for t in terraform docker kubectl; do command -v "$t" >/dev/null || die "missing
 docker info >/dev/null 2>&1 || die "Docker is not running"
 [ -f "$tfvars" ] || die "copy infra/bootstrap/terraform.tfvars.example to infra/bootstrap/terraform.tfvars first"
 if grep -Eq '^[[:space:]]*gitops_repo_private[[:space:]]*=[[:space:]]*true' "$tfvars" && [ -z "${TF_VAR_gitops_repo_token:-}" ]; then
-  die "private GitOps repo: export TF_VAR_gitops_repo_token (read-only token, never written to disk)"
+  [ -t 0 ] || die "private GitOps repo: export TF_VAR_gitops_repo_token (read-only token, never written to disk)"
+  read -rsp "GitOps repo token (fine-grained, Contents read-only; not echoed, not stored): " TF_VAR_gitops_repo_token
+  echo
+  [ -n "$TF_VAR_gitops_repo_token" ] || die "empty token"
+  export TF_VAR_gitops_repo_token
 fi
 
 tf cluster init -input=false
