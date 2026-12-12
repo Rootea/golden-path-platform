@@ -1,0 +1,59 @@
+# Set by the ApplicationSet (or `--set environment=<env>` when rendering by hand).
+environment: ""
+
+# From gitops/envs/<env>/<app>.yaml.
+image:
+  repository: ""
+  tag: ""
+  digest: ""
+
+# Developer contract: gitops/apps/<app>/platform.yaml (validated by values.schema.json).
+apiVersion: platform.example.com/v1
+kind: Application
+metadata:
+  name: ""
+  team: ""
+spec:
+  type: java
+  size: small
+  env: {}
+  secrets: []
+  allowFrom: []
+  environments: {}
+
+# Platform-owned below: a platform.yaml must not set these (CI rejects any top-level key outside the contract).
+platform:
+  target: kubernetes # kubernetes | openshift
+  domain: localtest.me # *.localtest.me resolves to 127.0.0.1; kind maps host 8080 to the ingress
+  ingressClassName: traefik
+  secretStorePrefix: secrets-
+  imagePullSecrets: []
+
+  types:
+    java:
+      writablePaths: [/tmp]
+      metricsPath: /actuator/prometheus
+      probes:
+        startup: { path: /actuator/health/liveness, periodSeconds: 5, failureThreshold: 36 }
+        readiness: { path: /actuator/health/readiness, periodSeconds: 5, failureThreshold: 3 }
+        liveness: { path: /actuator/health/liveness, periodSeconds: 10, failureThreshold: 3 }
+    nextjs:
+      writablePaths: [/tmp, /app/.next/cache]
+      metricsPath: ""
+      probes:
+        startup: { path: /api/health, periodSeconds: 2, failureThreshold: 30 }
+        readiness: { path: /api/health, periodSeconds: 5, failureThreshold: 3 }
+        liveness: { path: /api/health, periodSeconds: 10, failureThreshold: 3 }
+
+  # Task 3 starting point for every size; measured profiles replace these (docs/PERFORMANCE.md).
+  sizes:
+    small: { cpu: 250m, memoryRequest: 256Mi, memoryLimit: 512Mi }
+    medium: { cpu: 500m, memoryRequest: 512Mi, memoryLimit: 1Gi }
+    large: { cpu: "1", memoryRequest: 1Gi, memoryLimit: 2Gi }
+
+  # Kubernetes defaults on purpose: task 3d measures them first, fixes land as commits.
+  rollout:
+    maxSurge: 25%
+    maxUnavailable: 25%
+    preStopSleepSeconds: 0
+    terminationGracePeriodSeconds: 30

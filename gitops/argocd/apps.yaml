@@ -1,0 +1,52 @@
+# One Application per image pointer gitops/envs/<env>/<app>.yaml: adding a file deploys, nothing is clicked in Argo CD.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: apps
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/Rootea/golden-path-platform.git
+        revision: main
+        files:
+          - path: gitops/envs/*/*.yaml
+  # A deleted pointer must not cascade into deleting a running prod app.
+  syncPolicy:
+    applicationsSync: create-update
+  template:
+    metadata:
+      name: '{{ trimSuffix ".yaml" .path.filename }}-{{ .path.basename }}'
+      labels:
+        app.kubernetes.io/name: '{{ trimSuffix ".yaml" .path.filename }}'
+        platform.example.com/environment: '{{ .path.basename }}'
+    spec:
+      project: apps
+      sources:
+        - repoURL: https://github.com/Rootea/golden-path-platform.git
+          targetRevision: main
+          path: gitops/charts/app
+          helm:
+            releaseName: '{{ trimSuffix ".yaml" .path.filename }}'
+            valueFiles:
+              - '$values/gitops/apps/{{ trimSuffix ".yaml" .path.filename }}/platform.yaml'
+              - '$values/{{ .path.path }}/{{ .path.filename }}'
+            parameters:
+              - name: environment
+                value: '{{ .path.basename }}'
+        - repoURL: https://github.com/Rootea/golden-path-platform.git
+          targetRevision: main
+          ref: values
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ .path.basename }}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions: [PruneLast=true, SkipDryRunOnMissingResource=true]
+        retry:
+          limit: 10
+          backoff: { duration: 10s, factor: 2, maxDuration: 3m }

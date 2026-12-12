@@ -1,0 +1,56 @@
+# kind runs etcd, scheduler, controller-manager and kube-proxy on localhost: scraping them only produces red targets.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+nodeExporter:
+  enabled: false
+alertmanager:
+  enabled: false
+defaultRules:
+  create: false
+
+prometheus:
+  prometheusSpec:
+    enableRemoteWriteReceiver: true # k6 pushes its metrics here
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    scrapeInterval: 15s
+    retention: 7d
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        memory: 2Gi
+
+grafana:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts: [grafana.localtest.me]
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: community
+          orgId: 1
+          folder: Community
+          type: file
+          disableDeletion: true
+          options:
+            path: /var/lib/grafana/dashboards/community
+  dashboards:
+    community:
+      k6:
+        gnetId: 19665
+        revision: 3
+        datasource: Prometheus
+      jvm-micrometer:
+        gnetId: 4701
+        revision: 10
+        datasource: Prometheus

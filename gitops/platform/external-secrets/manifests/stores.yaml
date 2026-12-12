@@ -1,0 +1,103 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: eso-store
+  namespace: platform-secrets-dev
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: eso-store
+  namespace: platform-secrets-dev
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: eso-store
+  namespace: platform-secrets-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: eso-store
+subjects:
+  - kind: ServiceAccount
+    name: eso-store
+    namespace: platform-secrets-dev
+---
+# Only the dev namespace may use this store, and it can only read platform-secrets-dev.
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata:
+  name: secrets-dev
+spec:
+  conditions:
+    - namespaces: [dev]
+  provider:
+    kubernetes:
+      remoteNamespace: platform-secrets-dev
+      server:
+        caProvider:
+          type: ConfigMap
+          name: kube-root-ca.crt
+          key: ca.crt
+          namespace: platform-secrets-dev
+      auth:
+        serviceAccount:
+          name: eso-store
+          namespace: platform-secrets-dev
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: eso-store
+  namespace: platform-secrets-prod
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: eso-store
+  namespace: platform-secrets-prod
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: eso-store
+  namespace: platform-secrets-prod
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: eso-store
+subjects:
+  - kind: ServiceAccount
+    name: eso-store
+    namespace: platform-secrets-prod
+---
+# Only the prod namespace may use this store, and it can only read platform-secrets-prod.
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata:
+  name: secrets-prod
+spec:
+  conditions:
+    - namespaces: [prod]
+  provider:
+    kubernetes:
+      remoteNamespace: platform-secrets-prod
+      server:
+        caProvider:
+          type: ConfigMap
+          name: kube-root-ca.crt
+          key: ca.crt
+          namespace: platform-secrets-prod
+      auth:
+        serviceAccount:
+          name: eso-store
+          namespace: platform-secrets-prod

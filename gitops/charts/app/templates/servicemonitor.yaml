@@ -1,0 +1,17 @@
+{{- $c := include "app.config" . | fromYaml }}
+{{- if $c.type.metricsPath }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "app.name" . }}
+  labels:
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "app.selectorLabels" . | nindent 6 }}
+  endpoints:
+    - port: http
+      path: {{ $c.type.metricsPath }}
+      interval: 15s
+{{- end }}

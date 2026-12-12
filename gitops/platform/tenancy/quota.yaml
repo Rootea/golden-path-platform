@@ -1,0 +1,10 @@
+# Task 3 budget. Surge pods and HPA maxReplicas count against it: a rollout that does not fit stalls.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: compute
+  namespace: prod
+spec:
+  hard:
+    limits.cpu: "2"
+    limits.memory: 4Gi

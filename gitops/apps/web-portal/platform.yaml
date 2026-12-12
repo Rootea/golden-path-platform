@@ -1,0 +1,17 @@
+apiVersion: platform.example.com/v1
+kind: Application
+metadata:
+  name: web-portal
+  team: storefront
+spec:
+  type: nextjs
+  size: small
+  env:
+    ORDERS_API_URL: http://orders-api:8080
+  expose:
+    host: portal
+  environments:
+    dev:
+      replicas: 1
+    prod:
+      replicas: 1

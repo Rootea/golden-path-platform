@@ -1,0 +1,43 @@
+{{- $c := include "app.config" . | fromYaml }}
+# Namespace default-deny comes from the platform (gitops/platform/tenancy); this only opens what the app declares.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "app.name" . }}
+  labels:
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "app.selectorLabels" . | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    {{- with .Values.spec.allowFrom }}
+    - from:
+        - podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: {{ toJson . }}
+      ports:
+        - port: http
+    {{- end }}
+    {{- if .Values.spec.expose }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: loadtest
+      ports:
+        - port: http
+    {{- end }}
+    {{- if $c.type.metricsPath }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - port: http
+    {{- end }}

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: app
+description: Golden-path chart for every team application; values are the app's platform.yaml plus an image pointer.
+type: application
+version: 0.1.0

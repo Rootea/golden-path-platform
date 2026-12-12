@@ -1,0 +1,103 @@
+{{- $c := include "app.config" . | fromYaml }}
+{{- $openshift := eq .Values.platform.target "openshift" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "app.name" . }}
+  labels:
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  {{- if not $c.autoscaling }}
+  replicas: {{ $c.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      {{- include "app.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: {{ $c.rollout.maxSurge }}
+      maxUnavailable: {{ $c.rollout.maxUnavailable }}
+  template:
+    metadata:
+      labels:
+        {{- include "app.labels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "app.name" . }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: {{ $c.rollout.terminationGracePeriodSeconds }}
+      {{- with .Values.platform.imagePullSecrets }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . }}
+        {{- end }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        {{- if not $openshift }}
+        # OpenShift's restricted-v2 SCC assigns the UID from the namespace range; a fixed UID is rejected there.
+        runAsUser: 1000750000
+        runAsGroup: 0
+        {{- end }}
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}@{{ .Values.image.digest }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            {{- range $k, $v := $c.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+          {{- with .Values.spec.secrets }}
+          envFrom:
+            {{- range . }}
+            - secretRef:
+                name: {{ . }}
+            {{- end }}
+          {{- end }}
+          resources:
+            requests:
+              cpu: {{ $c.resources.cpu | quote }}
+              memory: {{ $c.resources.memoryRequest | quote }}
+            limits:
+              cpu: {{ $c.resources.cpu | quote }}
+              memory: {{ $c.resources.memoryLimit | quote }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          {{- range $probe, $p := $c.type.probes }}
+          {{ $probe }}Probe:
+            httpGet:
+              path: {{ $p.path }}
+              port: http
+            periodSeconds: {{ $p.periodSeconds }}
+            failureThreshold: {{ $p.failureThreshold }}
+          {{- end }}
+          {{- if gt (int $c.rollout.preStopSleepSeconds) 0 }}
+          lifecycle:
+            # Native sleep action: distroless images have no sleep binary for an exec hook.
+            preStop:
+              sleep:
+                seconds: {{ $c.rollout.preStopSleepSeconds }}
+          {{- end }}
+          volumeMounts:
+            {{- range $c.type.writablePaths }}
+            - name: {{ regexReplaceAll "[^a-z0-9]+" . "-" | trimAll "-" }}
+              mountPath: {{ . }}
+            {{- end }}
+      volumes:
+        {{- range $c.type.writablePaths }}
+        - name: {{ regexReplaceAll "[^a-z0-9]+" . "-" | trimAll "-" }}
+          emptyDir:
+            sizeLimit: 256Mi
+        {{- end }}

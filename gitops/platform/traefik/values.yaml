@@ -1,0 +1,23 @@
+# kind maps host 8080/8443 to ports 80/443 of the control-plane node (infra/cluster).
+ports:
+  web:
+    hostPort: 80
+  websecure:
+    hostPort: 443
+service:
+  spec:
+    type: ClusterIP
+nodeSelector:
+  node-role.kubernetes.io/control-plane: ""
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule
+# A surge pod cannot bind the same hostPort on the single ingress node.
+updateStrategy:
+  rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: 0
+ingressClass:
+  enabled: true
+  isDefaultClass: true

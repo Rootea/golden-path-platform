@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["environment", "image", "apiVersion", "kind", "metadata", "spec", "platform"],
+  "definitions": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,40}[a-z0-9]$" },
+    "env": { "type": "object", "additionalProperties": { "type": "string" } },
+    "size": { "type": "string", "enum": ["small", "medium", "large"] },
+    "quantity": { "type": ["string", "integer"], "pattern": "^[0-9]+(\\.[0-9]+)?(m|Mi|Gi)?$" },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpu", "memoryRequest", "memoryLimit"],
+      "properties": {
+        "cpu": { "$ref": "#/definitions/quantity" },
+        "memoryRequest": { "$ref": "#/definitions/quantity" },
+        "memoryLimit": { "$ref": "#/definitions/quantity" }
+      }
+    },
+    "rollout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxSurge": { "type": ["string", "integer"] },
+        "maxUnavailable": { "type": ["string", "integer"] },
+        "preStopSleepSeconds": { "type": "integer", "minimum": 0, "maximum": 60 },
+        "terminationGracePeriodSeconds": { "type": "integer", "minimum": 1, "maximum": 120 }
+      }
+    }
+  },
+  "properties": {
+    "environment": { "type": "string", "pattern": "^[a-z]+$" },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "digest"],
+      "properties": {
+        "repository": { "type": "string", "pattern": "^ghcr\\.io/[a-z0-9_./-]+$" },
+        "tag": { "type": "string", "pattern": "^sha-[0-9a-f]{12}$" },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "apiVersion": { "const": "platform.example.com/v1" },
+    "kind": { "const": "Application" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "team"],
+      "properties": {
+        "name": { "$ref": "#/definitions/name" },
+        "team": { "$ref": "#/definitions/name" }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "size", "environments"],
+      "properties": {
+        "type": { "type": "string", "enum": ["java", "nextjs"] },
+        "size": { "$ref": "#/definitions/size" },
+        "env": { "$ref": "#/definitions/env" },
+        "secrets": { "type": "array", "items": { "$ref": "#/definitions/name" }, "uniqueItems": true },
+        "allowFrom": { "type": "array", "items": { "$ref": "#/definitions/name" }, "uniqueItems": true },
+        "expose": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["host"],
+          "properties": { "host": { "$ref": "#/definitions/name" } }
+        },
+        "environments": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z]+$": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "replicas": { "type": "integer", "minimum": 1, "maximum": 10 },
+                "size": { "$ref": "#/definitions/size" },
+                "env": { "$ref": "#/definitions/env" },
+                "resources": { "$ref": "#/definitions/resources" },
+                "rollout": { "$ref": "#/definitions/rollout" },
+                "autoscaling": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["minReplicas", "maxReplicas"],
+                  "properties": {
+                    "minReplicas": { "type": "integer", "minimum": 1 },
+                    "maxReplicas": { "type": "integer", "minimum": 1, "maximum": 10 },
+                    "targetCPUUtilizationPercentage": { "type": "integer", "minimum": 10, "maximum": 100 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "platform": { "type": "object" }
+  }
+}
