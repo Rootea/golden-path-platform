@@ -22,13 +22,14 @@ platform.example.com/environment: {{ .Values.environment }}
 {{- end -}}
 {{- $e := index $envs .Values.environment | default dict -}}
 {{- $size := $e.size | default .Values.spec.size -}}
-{{- $env := mergeOverwrite (dict) (.Values.spec.env | default dict) ($e.env | default dict) (dict "APP_ENV" .Values.environment) -}}
+{{- $t := index .Values.platform.types .Values.spec.type -}}
+{{- $env := mergeOverwrite (dict) ($t.env | default dict) (.Values.spec.env | default dict) ($e.env | default dict) (dict "APP_ENV" .Values.environment) -}}
 {{- toYaml (dict
   "replicas" ($e.replicas | default 1)
   "autoscaling" ($e.autoscaling | default dict)
   "resources" ($e.resources | default (index .Values.platform.sizes $size))
   "rollout" (mergeOverwrite (deepCopy .Values.platform.rollout) ($e.rollout | default dict))
-  "type" (index .Values.platform.types .Values.spec.type)
+  "type" $t
   "env" $env) -}}
 {{- end }}
 

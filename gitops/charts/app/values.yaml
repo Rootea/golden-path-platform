@@ -32,6 +32,7 @@ platform:
   types:
     java:
       writablePaths: [/tmp]
+      env: {}
       metricsPath: /actuator/prometheus
       probes:
         startup: { path: /actuator/health/liveness, periodSeconds: 5, failureThreshold: 36 }
@@ -39,6 +40,8 @@ platform:
         liveness: { path: /actuator/health/liveness, periodSeconds: 10, failureThreshold: 3 }
     nextjs:
       writablePaths: [/tmp, /app/.next/cache]
+      env:
+        HOSTNAME: "0.0.0.0" # Next standalone binds to $HOSTNAME; the runtime may set it to the pod name
       metricsPath: ""
       probes:
         startup: { path: /api/health, periodSeconds: 2, failureThreshold: 30 }
