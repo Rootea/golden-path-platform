@@ -1,0 +1,11 @@
+# Host node_modules would overwrite the Linux install from the deps layer.
+node_modules/
+.next/
+# Next copies .env files into the standalone output, i.e. into the image.
+.env*
+**/*.test.*
+npm-debug.log*
+.idea/
+.vscode/
+Dockerfile
+.dockerignore

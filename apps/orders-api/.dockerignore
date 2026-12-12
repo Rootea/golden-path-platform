@@ -1,0 +1,10 @@
+target/
+cache/
+src/test/
+mvnw.cmd
+.idea/
+.vscode/
+*.iml
+.env*
+Dockerfile
+.dockerignore
