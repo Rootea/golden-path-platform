@@ -22,11 +22,11 @@ The interview runs live on the candidate's local kind cluster: every part must b
 
 ## Contracts (every part relies on these; change them here first)
 
-- Namespaces: apps `dev`, `prod`; platform `argocd`, `ingress`, `external-secrets`, `platform-secrets`, `monitoring`, `loadtest`.
+- Namespaces: apps `dev`, `prod`; platform `argocd`, `ingress`, `external-secrets`, `monitoring`, `loadtest`; secret seeds `platform-secrets-<env>` (Terraform).
 - Images: `ghcr.io/rootea/golden-path-platform/<app>`, tag `sha-<first 12 hex of the commit>`, deployed as `repo:tag@digest`. WORKDIR `/app`, port 8080.
 - Writable paths (emptyDir; everything else read-only): java `/tmp` (image sets `CACHE_DIR=/tmp/orders-cache`); nextjs `/tmp`, `/app/.next/cache`.
 - Runtime env set by the chart: `APP_ENV=<environment>` for every app (web-portal banner reads it at request time);
-  web-portal `ORDERS_API_URL=http://orders-api:8080`; orders-api `ORDERS_DB_PASSWORD` from Secret `orders-db` (made by ESO).
+  web-portal `ORDERS_API_URL=http://orders-api:8080`; orders-api `ORDERS_DB_PASSWORD` from Secret `orders-db` (ESO, ClusterSecretStore `secrets-<env>`).
 - Services: `<app>.<env>.svc.cluster.local:8080`. Health: orders-api `/actuator/health/{liveness,readiness}`, web-portal `/api/health`.
 - GitOps layout:
   - `gitops/argocd/` root app syncs it (recursive): AppProjects, platform Applications, the apps ApplicationSet.

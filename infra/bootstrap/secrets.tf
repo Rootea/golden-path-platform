@@ -1,7 +1,9 @@
-# Stand-in for an external secret store (Vault, cloud KMS): ESO syncs these into the app namespaces.
+# Stand-in for an external secret store (Vault, cloud KMS): one namespace per environment, so a dev store can never read prod.
 resource "kubernetes_namespace_v1" "platform_secrets" {
+  for_each = var.environments
+
   metadata {
-    name = "platform-secrets"
+    name = "platform-secrets-${each.key}"
   }
 }
 
@@ -16,8 +18,8 @@ resource "kubernetes_secret_v1" "orders_db" {
   for_each = var.environments
 
   metadata {
-    name      = "orders-db-${each.key}"
-    namespace = kubernetes_namespace_v1.platform_secrets.metadata[0].name
+    name      = "orders-db"
+    namespace = kubernetes_namespace_v1.platform_secrets[each.key].metadata[0].name
   }
 
   data_wo = {

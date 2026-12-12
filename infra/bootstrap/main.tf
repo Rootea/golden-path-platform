@@ -9,8 +9,20 @@ resource "helm_release" "argocd" {
 
   values = [yamlencode({
     configs = {
+      cm = {
+        # No webhook can reach a laptop cluster: poll often so a commit shows up within ~40 s.
+        "timeout.reconciliation"        = "30s"
+        "timeout.reconciliation.jitter" = "10s"
+      }
       params = {
         "server.insecure" = true
+      }
+    }
+    server = {
+      ingress = {
+        enabled          = true
+        ingressClassName = "traefik"
+        hostname         = "argocd.localtest.me"
       }
     }
     dex = {
