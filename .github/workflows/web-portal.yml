@@ -1,0 +1,26 @@
+name: web-portal
+
+on:
+  push:
+    branches: [main]
+    paths: [apps/web-portal/**, gitops/apps/web-portal/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/web-portal.yml]
+  pull_request:
+    paths: [apps/web-portal/**, gitops/apps/web-portal/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/web-portal.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/platform-ci.yml
+    permissions:
+      contents: write # dev pointer commit (main only)
+      packages: write # GHCR push (main only)
+    with:
+      app: web-portal
+      type: nextjs
+      path: apps/web-portal

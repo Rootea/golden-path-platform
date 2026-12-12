@@ -1,0 +1,301 @@
+name: platform-ci
+
+# Central pipeline for every app (Jenkins Shared Library equivalent). Logic lives in ci/*.sh; this file is glue.
+# Never talks to a cluster: the only deploy action is a commit to gitops/envs/dev/<app>.yaml on main.
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: App name; image ghcr.io/<owner>/<repo>/<app>, GitOps files gitops/apps/<app>/ and gitops/envs/*/<app>.yaml.
+        type: string
+        required: true
+      type:
+        description: java | nextjs
+        type: string
+        required: true
+      path:
+        description: App source directory holding the Dockerfile, e.g. apps/orders-api.
+        type: string
+        required: true
+      java-version:
+        type: string
+        default: "21"
+      node-version:
+        description: Keep in step with the Dockerfile's Node base image.
+        type: string
+        default: "24"
+    outputs:
+      tag:
+        value: ${{ jobs.image.outputs.tag }}
+      digest:
+        value: ${{ jobs.image.outputs.digest }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}/${{ inputs.app }}
+  APP: ${{ inputs.app }}
+  APP_TYPE: ${{ inputs.type }}
+  APP_PATH: ${{ inputs.path }}
+
+jobs:
+  build-test:
+    name: build and unit test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check app type
+        run: |
+          case "$APP_TYPE" in
+            java|nextjs) ;;
+            *) echo "::error::unknown app type: $APP_TYPE"; exit 1 ;;
+          esac
+
+      - if: inputs.type == 'java'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+          cache: maven
+          cache-dependency-path: ${{ inputs.path }}/pom.xml
+
+      # mvnw is committed without the exec bit.
+      - if: inputs.type == 'java'
+        working-directory: ${{ inputs.path }}
+        run: sh mvnw -B -ntp verify
+
+      - if: inputs.type == 'nextjs'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: ${{ inputs.path }}/package-lock.json
+
+      - if: inputs.type == 'nextjs'
+        working-directory: ${{ inputs.path }}
+        run: npm ci --ignore-scripts && npm test
+
+      - if: failure() && inputs.type == 'java'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: surefire-${{ inputs.app }}
+          path: ${{ inputs.path }}/target/surefire-reports
+          if-no-files-found: ignore
+          retention-days: 7
+
+  hadolint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install hadolint (checksum verified)
+        run: bash ci/install-tools.sh "$RUNNER_TEMP/bin" hadolint && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # Runs from the repo root so a root .hadolint.yaml is picked up.
+      - run: hadolint "$APP_PATH/Dockerfile"
+
+  semgrep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Semgrep CE (fails on ERROR/HIGH/CRITICAL)
+        run: bash ci/semgrep.sh "$APP_PATH" "$APP_TYPE" "$RUNNER_TEMP/semgrep"
+
+      - name: Job summary
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/semgrep/counts.env" ] || exit 0
+          . "$RUNNER_TEMP/semgrep/counts.env"
+          echo "Semgrep ($APP): $total findings, $blocking blocking (ERROR/HIGH/CRITICAL); SARIF + JSON in artifact semgrep-$APP" >> "$GITHUB_STEP_SUMMARY"
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: semgrep-${{ inputs.app }}
+          path: ${{ runner.temp }}/semgrep
+          if-no-files-found: ignore
+          retention-days: 30
+
+  image:
+    name: image build, scan, smoke test, push
+    needs: [build-test, hadolint, semgrep]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tag and labels
+        id: meta
+        run: |
+          tag="sha-$(printf '%s' "$GITHUB_SHA" | cut -c1-12)"
+          {
+            echo "tag=$tag"
+            echo "ref=$IMAGE:$tag"
+            echo "created=$(git log -1 --format=%cI)"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - run: echo "BUILD_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Build (loaded locally, nothing pushed yet)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ inputs.path }}
+          load: true
+          provenance: false
+          tags: ${{ steps.meta.outputs.ref }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.tag }}
+            org.opencontainers.image.created=${{ steps.meta.outputs.created }}
+            org.opencontainers.image.title=${{ inputs.app }}
+          cache-from: type=gha,scope=${{ inputs.app }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.app }}
+
+      - run: echo "BUILD_SECONDS=$(( $(date +%s) - BUILD_START ))" >> "$GITHUB_ENV"
+
+      - name: Install trivy (checksum verified)
+        run: bash ci/install-tools.sh "$RUNNER_TEMP/bin" trivy && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Trivy gate (fails on CRITICAL with a fix available)
+        env:
+          REF: ${{ steps.meta.outputs.ref }}
+        run: bash ci/trivy-gate.sh "$REF" "$RUNNER_TEMP/trivy"
+
+      - name: Runtime policy smoke test
+        env:
+          REF: ${{ steps.meta.outputs.ref }}
+        run: bash ci/smoke-test.sh "$REF" "$APP_TYPE"
+
+      # Login only after the image has run: no registry credential is on disk while built code executes.
+      - name: Log in to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Push the scanned image
+        id: push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          REF: ${{ steps.meta.outputs.ref }}
+        run: |
+          docker push "$REF"
+          digest=$(bash ci/resolve-digest.sh "$REF")
+          compressed=$(docker buildx imagetools inspect "$REF" --raw | jq '[.layers[]?.size] | add // 0')
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "compressed=$compressed" >> "$GITHUB_OUTPUT"
+
+      - name: Job summary
+        if: always()
+        env:
+          REF: ${{ steps.meta.outputs.ref }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+          COMPRESSED: ${{ steps.push.outputs.compressed }}
+        run: |
+          high=n/a critical=n/a critical_fixable=n/a
+          [ ! -f "$RUNNER_TEMP/trivy/counts.env" ] || . "$RUNNER_TEMP/trivy/counts.env"
+          size=$(docker image inspect -f '{{.Size}}' "$REF" 2>/dev/null | numfmt --to=iec) || size=n/a
+          [ -z "$COMPRESSED" ] || size="$size (compressed in registry: $(numfmt --to=iec "$COMPRESSED"))"
+          {
+            echo "## $APP image"
+            echo "| Metric | Value |"
+            echo "|---|---|"
+            echo "| Image | \`$REF\` |"
+            echo "| Digest | ${DIGEST:-not pushed (only main pushes)} |"
+            echo "| Size | $size |"
+            echo "| Build duration | ${BUILD_SECONDS:-n/a} s |"
+            echo "| Trivy HIGH / CRITICAL | $high / $critical |"
+            echo "| Trivy CRITICAL with fix (gate, must be 0) | $critical_fixable |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-${{ inputs.app }}
+          path: ${{ runner.temp }}/trivy
+          if-no-files-found: ignore
+          retention-days: 30
+
+  manifests:
+    name: render and kubeconform
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install helm and kubeconform (checksum verified)
+        run: bash ci/install-tools.sh "$RUNNER_TEMP/bin" helm kubeconform && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Render every env pointer + OpenShift variant, validate
+        env:
+          RENDER_DIR: ${{ runner.temp }}/rendered
+          IMAGE_PREFIX: ghcr.io/${{ github.repository }}
+        run: bash ci/render-and-validate.sh "$APP"
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rendered-${{ inputs.app }}
+          path: ${{ runner.temp }}/rendered
+          if-no-files-found: ignore
+          retention-days: 7
+
+  update-dev:
+    name: update dev pointer
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [image, manifests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # One writer to main at a time across apps; queue: max keeps every pending run (single would drop them).
+    concurrency:
+      group: gitops-dev-pointer
+      queue: max
+    steps:
+      # Credentials persist on purpose: this job pushes and runs no build or third-party code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # GITHUB_TOKEN pushes do not start workflow runs, so this commit cannot retrigger the app workflows.
+      - name: Commit gitops/envs/dev/${{ inputs.app }}.yaml
+        env:
+          TAG: ${{ needs.image.outputs.tag }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: bash ci/deploy-dev.sh "$APP" "$IMAGE" "$TAG" "$DIGEST"

@@ -1,0 +1,26 @@
+name: orders-api
+
+on:
+  push:
+    branches: [main]
+    paths: [apps/orders-api/**, gitops/apps/orders-api/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/orders-api.yml]
+  pull_request:
+    paths: [apps/orders-api/**, gitops/apps/orders-api/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/orders-api.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/platform-ci.yml
+    permissions:
+      contents: write # dev pointer commit (main only)
+      packages: write # GHCR push (main only)
+    with:
+      app: orders-api
+      type: java
+      path: apps/orders-api

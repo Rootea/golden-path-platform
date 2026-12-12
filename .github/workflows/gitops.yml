@@ -1,0 +1,61 @@
+name: gitops
+
+on:
+  pull_request:
+    paths: [gitops/**, ci/**, .github/workflows/gitops.yml]
+  push:
+    branches: [main]
+    paths: [gitops/**, ci/**, .github/workflows/gitops.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  manifests:
+    name: render and kubeconform (all apps, platform, argocd)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install helm and kubeconform (checksum verified)
+        run: bash ci/install-tools.sh "$RUNNER_TEMP/bin" helm kubeconform && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Render every app and env pointer, validate
+        env:
+          RENDER_DIR: ${{ runner.temp }}/rendered
+          IMAGE_PREFIX: ghcr.io/${{ github.repository }}
+        run: bash ci/render-and-validate.sh
+
+      - name: Validate platform and Argo CD manifests
+        run: bash ci/validate-manifests.sh gitops/platform gitops/argocd
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rendered-manifests
+          path: ${{ runner.temp }}/rendered
+          if-no-files-found: ignore
+          retention-days: 7
+
+  scripts:
+    name: shellcheck ci scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # shellcheck comes with the ubuntu-24.04 runner image.
+      - run: shellcheck --version && shellcheck ci/*.sh

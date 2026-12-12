@@ -1,0 +1,102 @@
+name: promote
+
+# Prod deploy button: opens a PR that copies the dev image pointer (same digest, no rebuild) to prod.
+# Reviewing and merging the PR is the prod approval. Rollback: run with an older tag, or revert the merge commit.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App to promote (gitops/apps/<app>)
+        type: string
+        required: true
+      tag:
+        description: Optional image tag sha-<12 hex> (rollback); empty = what dev runs now
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-${{ inputs.app }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the promotion branch
+      pull-requests: write # open the PR
+      packages: read # resolve an explicit tag's digest in GHCR
+    env:
+      APP: ${{ inputs.app }}
+      TAG: ${{ inputs.tag }}
+      IMAGE_PREFIX: ghcr.io/${{ github.repository }}
+    steps:
+      # Credentials persist on purpose: this job pushes a branch and runs no build or third-party code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Log in to GHCR
+        if: inputs.tag != ''
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Install helm and kubeconform (checksum verified)
+        run: bash ci/install-tools.sh "$RUNNER_TEMP/bin" helm kubeconform && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Write prod pointer, validate, push branch
+        id: promote
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: bash ci/promote.sh "$APP" "$IMAGE_PREFIX/$APP" "$TAG" >> "$GITHUB_OUTPUT"
+
+      # Needs repo setting "Allow GitHub Actions to create and approve pull requests".
+      - name: Open the promotion PR
+        if: steps.promote.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ steps.promote.outputs.branch }}
+          TITLE: ${{ steps.promote.outputs.title }}
+          ACTION: ${{ steps.promote.outputs.action }}
+          NEW_TAG: ${{ steps.promote.outputs.tag }}
+          DIGEST: ${{ steps.promote.outputs.digest }}
+          FROM: ${{ steps.promote.outputs.from }}
+          SOURCE: ${{ steps.promote.outputs.source }}
+        run: |
+          body=$(printf '%s\n' \
+            "Prod $ACTION for **$APP**: $FROM -> $NEW_TAG (digest taken from the $SOURCE)." \
+            "" \
+            "Image: $IMAGE_PREFIX/$APP:$NEW_TAG@$DIGEST" \
+            "" \
+            "- The digest is the one built, scanned and smoke-tested once by platform-ci; nothing is rebuilt." \
+            "- Approving and merging this PR is the prod approval; Argo CD then syncs $APP-prod." \
+            "- Rollback: run the promote workflow with an older tag, or revert this PR's merge commit." \
+            "" \
+            "Requested by $GITHUB_ACTOR via run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          url=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+          if [ -z "$url" ]; then
+            if ! url=$(gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$body"); then
+              echo "::error::could not open the PR; open it by hand: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+              echo "Open the promotion PR by hand: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi
+          echo "Promotion PR ($ACTION $APP $FROM -> $NEW_TAG): $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Nothing to promote
+        if: steps.promote.outputs.changed == 'false'
+        run: echo "prod already runs the requested image of $APP" >> "$GITHUB_STEP_SUMMARY"

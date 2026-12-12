@@ -1,0 +1,4 @@
+# Enforced only with branch protection "Require review from Code Owners" (not available on GitHub Free private repos).
+/gitops/envs/prod/ @Rootea
+/.github/ @Rootea
+/ci/ @Rootea
