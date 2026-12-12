@@ -5,7 +5,7 @@ The interview runs live on the candidate's local kind cluster: every part must b
 
 ## Hard rules (from the brief)
 
-- Do not change application code under `apps/` (`FraudScoringService` is a business rule). Only exception: the Next.js env banner
+- Do not change application code under `apps/` (`FraudScoringService` is a business rule). Only exceptions: the Next.js env banner and `next.config.mjs` `output: "standalone"` (build config)
   (build once, deploy many). Code-level ideas go to the docs as proposals, never into the code.
 - The security policy is the chart default and is never relaxed to fix a problem: runAsNonRoot, runAsUser 1000750000 / runAsGroup 0,
   readOnlyRootFilesystem, allowPrivilegeEscalation false, drop ALL, seccomp RuntimeDefault, default-deny ingress per app namespace.
@@ -19,6 +19,24 @@ The interview runs live on the candidate's local kind cluster: every part must b
 - Terraform (`infra/`): kind cluster, Argo CD, root app, repo credentials, secret seeds, optional GitHub environments.
 - Argo CD (`gitops/`): every platform component (metrics-server, ESO, ingress, monitoring, quota, policies) and every app.
 - One owner per object. Argo CD does not manage its own install.
+
+## Contracts (every part relies on these; change them here first)
+
+- Namespaces: apps `dev`, `prod`; platform `argocd`, `ingress`, `external-secrets`, `platform-secrets`, `monitoring`, `loadtest`.
+- Images: `ghcr.io/rootea/golden-path-platform/<app>`, tag `sha-<first 12 hex of the commit>`, deployed as `repo:tag@digest`. WORKDIR `/app`, port 8080.
+- Writable paths (emptyDir; everything else read-only): java `/tmp` (image sets `CACHE_DIR=/tmp/orders-cache`); nextjs `/tmp`, `/app/.next/cache`.
+- Runtime env set by the chart: `APP_ENV=<environment>` for every app (web-portal banner reads it at request time);
+  web-portal `ORDERS_API_URL=http://orders-api:8080`; orders-api `ORDERS_DB_PASSWORD` from Secret `orders-db` (made by ESO).
+- Services: `<app>.<env>.svc.cluster.local:8080`. Health: orders-api `/actuator/health/{liveness,readiness}`, web-portal `/api/health`.
+- GitOps layout:
+  - `gitops/argocd/` root app syncs it (recursive): AppProjects, platform Applications, the apps ApplicationSet.
+  - `gitops/platform/<component>/` values and extra manifests of platform components.
+  - `gitops/charts/app/` shared chart; values = `platform.yaml` + image pointer + `--set environment=<env>`.
+  - `gitops/apps/<app>/platform.yaml` developer contract (task 5a).
+  - `gitops/envs/<env>/<app>.yaml` image pointer `image: {repository, tag, digest}`; dev written by CI, prod by a promotion PR.
+    One pointer file = one Argo CD Application `<app>-<env>` (ApplicationSet git files generator).
+- Render (CI and local): `helm template <app> gitops/charts/app -n <env> -f gitops/apps/<app>/platform.yaml -f gitops/envs/<env>/<app>.yaml --set environment=<env>`;
+  `--set platform.target=openshift` renders a Route instead of an Ingress.
 
 ## Terraform conventions
 
