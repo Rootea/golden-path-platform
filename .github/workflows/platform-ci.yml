@@ -235,7 +235,7 @@ jobs:
             echo "| Build duration | ${BUILD_SECONDS:-n/a} s |"
             echo "| Trivy HIGH / CRITICAL | $high / $critical |"
             echo "| Trivy CRITICAL with fix (gate, must be 0) | $critical_fixable |"
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
