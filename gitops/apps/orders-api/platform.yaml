@@ -12,6 +12,7 @@ spec:
     dev:
       replicas: 1
     prod:
+      env: { ROLLOUT_ID: "1" }
       replicas: 2
       resources: { cpu: 400m, memoryRequest: 256Mi, memoryLimit: 512Mi }
       rollout: { maxUnavailable: 1 } # a full quota leaves no room for a surge pod
