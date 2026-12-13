@@ -124,4 +124,17 @@ Deney 1'in sınırı: [13 istek/sn](../perf/results/20261213T132611Z-load.json) 
 
 Probe'lar artık "yavaş" ile "ölü"yü ayırıyor. Bu ayar uygulama başına değil, chart'ın varsayılanı olarak değişti: aynı tuzak 300 uygulamanın hepsinde vardı.
 
-<!-- TODO(gorev3): deney 1c (13/14 surdurulebilir), deney 2-4, sonuc, 3c, 3d, 3e -->
+### Deney 3'ün rollout'u kota kilidine takıldı
+
+Deney 3 commit'i orders-api'yi tek seferde 1×500m'den 3×300m'ye geçirdi. Prod 15 dakika yarım rollout'ta kaldı. Event'lerden zaman çizelgesi:
+
+| UTC | Ne oldu |
+|---|---|
+| 14:23:03 | Yeni ReplicaSet (300m) pod açamıyor: `exceeded quota: compute, requested: limits.cpu=300m, used: limits.cpu=2, limited: limits.cpu=2`. Eski ReplicaSet yeni replika sayısına, yani 3×500m = 1,5 CPU'ya büyümüş; web-portal 2×250m = 0,5 ile kota dolu. `maxUnavailable` 0 (3 replikanın %25'i aşağı yuvarlanınca) olduğu için eski pod silinemiyor: kilit. |
+| ~14:26 | Git'ten çıkış: prod orders-api'ye `rollout: { maxUnavailable: 1 }` ([e91f69f](https://github.com/Rootea/golden-path-platform/commit/e91f69f)). Bir eski pod silindi, kotada yer açıldı. |
+| 14:26:45 → 14:38:03 | Kotada yer olmasına rağmen yeni ReplicaSet ~11 dk pod açmadı. Onlarca başarısız denemeden sonra ReplicaSet kontrolcüsünün yeniden deneme gecikmesi uzamış olmalı; bu yorumu doğrulamadım, event'lerin sessizliği bununla tutarlı. |
+| 14:38:36 | Rollout tamamlandı. |
+
+**Ders:** kotaya sığma tek durum için değil, geçiş için hesaplanmalı. En kötü durum = max(eski limit, yeni limit) × (max(eski, yeni) replika + surge). Bu değişiklikte (3+1)×500m + (2+1)×250m = 2,75 CPU, kota 2. Bunu merge'den önce yakalayan kontrol pipeline'a eklendi (`ci/check-quota.sh`, aşağıda).
+
+<!-- TODO(gorev3): deney 3 olcumu, deney 4 (HPA), sonuc, 3c, 3d, 3e -->
