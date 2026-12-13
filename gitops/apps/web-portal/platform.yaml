@@ -14,4 +14,4 @@ spec:
     dev:
       replicas: 1
     prod:
-      replicas: 1
+      replicas: 2
