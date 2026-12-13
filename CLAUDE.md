@@ -1,6 +1,6 @@
 # Platform engineering case - notes for Claude
 
-Candidate deliverable for a platform engineering case. The brief is `README.md` (to be moved to `docs/CASE.md` when our README is written).
+Candidate deliverable for a platform engineering case. The brief is `docs/CASE.md` (moved from the root README).
 The interview runs live on the candidate's local kind cluster: every part must be reproducible and explainable by the candidate.
 
 ## Hard rules (from the brief)

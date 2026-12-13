@@ -1,0 +1,82 @@
+# Görev 3 — Performans: yük testi, kapasite ve kesintisiz deploy
+
+Bütün ölçümler bu laptop'taki kind cluster'ında. Yük üretici cluster içinde, `loadtest` namespace'inde bir Job (`perf/run.sh`). Her koşunun ham çıktısı `perf/results/<UTC zaman>-<senaryo>.{json,log}` altında. Tablolardaki sayılar bu dosyalardan ve Prometheus'tan.
+
+## Ortam ve ölçüm koşulları
+
+| | |
+|---|---|
+| Makine | Windows 11, Docker Desktop (engine 26.1.4, WSL2 kernel 5.15), Docker'a 8 vCPU / 15,5 GiB |
+| Cluster | kind, Kubernetes v1.37.0, 1 control-plane + 1 worker |
+| Hedef | `http://web-portal.prod.svc.cluster.local:8080/` (prod, Service üzerinden) |
+| Yük üretici | k6 v2.4.0, 1 CPU / 1Gi Guaranteed pod; `dropped_iterations=0` her koşuda üreticinin yetiştiğini gösteriyor |
+| Güç | Şarj takılı. Pil altında aynı sayfa 19,2 yerine 32,4 ms CPU tuttu; o koşular atıldı. |
+
+**Neden cluster içinde:** dışarıdan (port-forward ya da ingress) gelen yük Docker'ın host-kind ağ katmanından geçer; o katman kendi gecikmesini ekler ve uygulamadan önce darboğaz olur. İçeride yük, servis trafiğinin gittiği yoldan gidiyor (Service DNS, kube-proxy, NetworkPolicy).
+
+### VM saati yavaş: ölçümlere etkisi
+
+Docker Desktop'ın WSL2 VM'inde saat gerçek zamandan yavaş akıyor. Ölçüm zinciri:
+
+1. Bir HTTP sunucusunun `Date` başlığına göre 61 sn geçerken host'ta 61,28 sn, node'da (`/proc/uptime`) 55,92 sn geçti.
+2. 87 saniyelik ikinci bir ölçümde node/host oranı 0,916 çıktı. Bir buçuk saat boyunca tekrarlanan ölçümler 0,913-0,916 arasında kaldı.
+3. VM kernel'inde adjtimex `tick=9139` (normali 10000), yani oran 0,914. Saatin hızı bu ayardan geliyor. Bir zaman senkronizasyon servisi saati sürekli yavaşlatıyor, başka bir mekanizma da yaklaşık 30 sn'de bir 2,7 sn ileri atlatıyor. Bu iki mekanizmanın kim olduğunu doğrulamadım; Docker Desktop/WSL güncellemesi düzeltmesi beklenir.
+4. Saat kaynağını `tsc`'den `hyperv_clocksource_tsc_page`'e çevirmek oranı değiştirmedi (0,915). Bu değişiklik geri alındı.
+
+**Etkileri ve aldığım önlemler:**
+- **Adım etiketleri:** k6'nın adım etiketi önce duvar saatinden hesaplanıyordu. Saat atladığı için her adımın isteklerinin ~%10'u son adıma yazılıyordu (8 istek/sn'lik bir adımda 60 sn'de 670 istek). Etiket artık k6'nın kendi planındaki iterasyon sırasından geliyor (commit `259fb8b`); o tarihten önceki stress koşuları kullanılmadı.
+- **Gecikme ve hız:** k6 süreleri VM'in monotonic saatiyle ölçüyor. Gerçek zamanda gecikmeler ~%8,6 daha uzun, istek hızı ~%8,6 daha düşük. Tablolar VM saatinde. SLO sınırına yakın kararlarda pay bırakıldı: ölçülen p95 > 455 ms ise (500 × 0,914) SLO kırılmış sayıldı.
+- **CPU limiti:** CFS kotası VM saatiyle sayıldığı için 250m limit gerçek zamanda ~0,229 core ediyor. Prometheus'ta doymuş bir pod'un CPU'su 0,25 değil ~0,225 görünüyor.
+- **Karşılaştırma:** saat hızı ölçüm boyunca sabit kaldığı için deneylerin birbiriyle karşılaştırılması geçerli.
+
+## 3a. Test tasarımı
+
+Script'ler `perf/scripts/`, çalıştırma talimatı `perf/README.md`.
+
+| Senaryo | Executor | Soru |
+|---|---|---|
+| smoke | 1 VU, 30 sıralı istek | Prod ayakta mı, her sayfa sipariş listesini gösteriyor mu? Hata payı sıfır. |
+| load | `constant-arrival-rate` | `RATE` istek/sn'de `DURATION` boyunca SLO tutuyor mu? |
+| stress | `ramping-arrival-rate`, merdiven | SLO hangi adımda kırılıyor? Her adım ayrı değerlendiriliyor. |
+| spike | `ramping-arrival-rate` | Ani sıçramada SLO tutuyor mu, sonra toparlanıyor mu? |
+| rollout | `constant-arrival-rate` | Kapasitenin %60'ında yük varken GitOps rollout'unda kaç istek başarısız oluyor? |
+
+- **Başarı tanımı:** HTTP 200 başarı değil. `page.js` orders-api'ye ulaşamayınca da 200 dönüyor ve "ulaşılamadı" yazıyor. Bir istek ancak gövdede başlık, en az bir `ORD-` satırı ve "Toplam N" satırı varsa başarılı (`order_list_visible`). Başarısızlıklar nedene göre sayılıyor: `network`, `http_status`, `upstream_error`, `unexpected_body`.
+- **SLO threshold:** `http_req_duration p(95)<500` ve `order_list_visible rate>=0.99`. Kırılırsa k6 99 koduyla, yani kırmızı bitiyor.
+- **Yük modeli: istek hızı (open model).** Gerçek kullanıcılar birbirinin cevabını beklemeden gelir. VU tabanlı kapalı modelde sistem yavaşladıkça gönderilen yük de düşer (coordinated omission); gecikme olduğundan iyi görünür ve RPS kontrol edilen girdi olmaktan çıkıp bir sonuç olur. Kapasite sorusu "X istek/sn'de SLO tutuyor mu" olduğu için girdi istek hızı olmalı.
+
+## 3b. Kapasite
+
+### Deney 0: başlangıç ayarları
+
+İki uygulama da 1 replika, CPU 250m/250m, bellek 256Mi/512Mi. Stress merdiveni: 6-16 istek/sn, adım başına 1 dk ([sonuç](../perf/results/20261213T113113Z-stress.json)).
+
+| Adım (istek/sn) | 6 | 8 | 10 | 11 | 12 | 13 | 14 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| p95 | 34 ms | 67 ms | 79 ms | 196 ms | 164 ms | 162 ms | **3,28 sn** | 5,83 sn |
+| Başarı | %100 | %100 | %100 | %100 | %100 | %100 | **%62,7** | %32,2 |
+
+13'ten 14'e geçerken sistem uçurumdan düşüyor. Bütün hatalar `upstream_error`: web-portal orders-api'yi 3 sn bekleyip hata sayfası dönüyor.
+
+<!-- TODO(gorev3): 12 ve 13 istek/sn 5 dk sabit yuk sonuclari, surdurulebilir maksimum -->
+
+### Darboğaz: orders-api'nin CPU limiti
+
+Adım pencereleri k6'nın Prometheus'a yazdığı `phase` etiketinden alındı; değerler pencere ortalaması.
+
+| Adım | orders-api CPU (core) | orders-api throttled periyot oranı | web-portal CPU | web-portal throttled oranı |
+|---|---|---|---|---|
+| 6 | 0,080 | 0,01 | 0,064 | 0,05 |
+| 10 | 0,143 | 0,10 | 0,096 | 0,09 |
+| 12 | 0,156 | 0,14 | 0,096 | 0,08 |
+| 13 | 0,178 | 0,31 | 0,090 | 0,08 |
+| 14 | **0,225** | **0,97** | 0,108 | 0,16 |
+| 16 | **0,222** | **0,98** | 0,097 | 0,16 |
+
+- **CPU tavanda:** 14 istek/sn'den sonra orders-api CPU'su ~0,225 core'da düz kalıyor; 250m limitin VM saatindeki karşılığı bu (bkz. ortam). Throttled periyot oranı %97-98: neredeyse her 100 ms'lik CFS periyodu kota bitince durduruluyor.
+- **JVM:** canlı thread sayısı 12 istek/sn'de 31, 16'da 103 (`jvm_threads_live_threads`). CPU yetmeyince istekler Tomcat'te birikiyor, gecikme 3 sn'lik upstream timeout'u geçiyor. GC payı %0,6'dan %2,3'e çıkıyor; bellek sorun değil (512Mi limitin 178Mi'si kullanılıyor). JVM yalnız 1 CPU görüyor (`system_cpu_count=1`).
+- **web-portal darboğaz değil:** limitinin ~%40'ında.
+- **İstek başına maliyet** (JIT ısındıktan sonra): orders-api ~19 ms CPU, web-portal ~9 ms. Sebep `/api/orders/summary`: her istekte 50 sipariş × 3000 tur SHA-256.
+- **Teorik tavan:** 0,229 / 0,019 ≈ 12-13 istek/sn. Ölçülen uçurumla örtüşüyor.
+
+<!-- TODO(gorev3): deney tablosu, sonuc, 3c, 3d, 3e -->
