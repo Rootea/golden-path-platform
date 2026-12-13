@@ -128,4 +128,16 @@ Uygulama başına:
 **S1. Merkezi pipeline değişikliği 40 uygulamanın build'ini kırdı.** Önce kanamayı durdururum: değişikliği platform repo'sunda revert eder ya da sürüm tag'ini önceki release'e geri alırım, kırılan build'leri yeniden koşturur, ekiplere tek mesajla duyururum. Çalışan uygulamalar etkilenmez: CI yalnız Git'e yazar, kırık build yalnız yeni deploy'u bekletir. Kalıcı çözüm: pipeline semver ile release edilir, caller'lar `@v1` ya da commit SHA'sına pinler, kırıcı değişiklik `v2` olur ve ekipler kendisi geçer. Pipeline'ın kendi CI'ı her release'den önce örnek bir Java ve Next.js uygulamasıyla uçtan uca koşar; yeni sürüm önce birkaç pilot ekibe açılır. Bu tek repoda caller'lar yerel yolu kullanıyor (`uses: ./.github/workflows/platform-ci.yml`), sürüm pini yok; tek güvence, pipeline'ı değiştiren PR'ın iki uygulamanın pipeline'ını da tetiklemesi (caller'ların `paths` filtresi).
 
 **S2. Limit `1Gi`, `-Xmx900m`, pod sürekli `OOMKilled`.** `-Xmx` yalnız heap'i sınırlar. JVM süreci ayrıca metaspace, code cache, thread stack'leri (Tomcat varsayılanı 200 thread), direct/NIO buffer'ları, GC yapıları ve diğer native bellek kullanır. 900Mi heap bunların hepsine 124Mi bırakır; Spring Boot'ta metaspace ile code cache bile bu payı aşabilir. Heap dolmadan container limit'i aşar ve kernel süreci öldürür: `OOMKilled`, exit 137. Bu bir Java `OutOfMemoryError` değildir, logda stack trace yoktur. Çözüm: sabit `-Xmx` yerine limit'e oranlı `-XX:MaxRAMPercentage` (bu repodaki image 75 kullanıyor, `apps/orders-api/Dockerfile`), non-heap'i Native Memory Tracking ile yük altında ölçüp oranı ona göre ayarlamak, memory request'i limit'e eşitlemek (kullanım request'i aşmadığı için node bellek baskısında eviction sırasının sonunda kalır).
-<!-- TODO(gorev3): orders-api icin MaxRAMPercentage=75 degerini NMT + container_memory_working_set_bytes ile yuk altinda dogrula; chart'ta memory request (256Mi) limit'ten (512Mi) dusuk, Gorev 3 sonrasi esitleme karari. -->
+
+Bu repodaki ölçüm (Görev 3, iki pod, 40 istek/sn'ye kadar yük, Prometheus):
+
+| Metrik | Değer |
+|---|---|
+| orders-api working set tepesi | 261 MiB / 512 MiB limit |
+| Heap kullanımının tepesi | 94 MiB / 371 MiB üst sınır (512'nin %75'i) |
+| Non-heap | ~73 MiB |
+| OOMKilled | 0 |
+
+Bu uygulamada %75 güvenli, çünkü canlı veri küçük. Ama heap üst sınırına kadar dolarsa 371 + 73 = 444 MiB eder. Thread stack'leri ve GC yapılarına ~70 MiB kalır, bu da 200 dolu Tomcat thread'iyle sınırdadır. Dolu heap'li bir uygulamada oran %60-65'e iner. NMT bu turda ölçülmedi.
+
+Working set (261 MiB) memory request'i (256 MiB) aşmış durumda. Node bellek baskısında request'i aşan pod ilk tahliye edilir. Bu yüzden JVM'de memory request limit'e eşitlenmeli. Kota yalnız limit'leri saydığı için bu kotadan yemez, yalnız node'daki planlama payını kullanır.
