@@ -58,7 +58,28 @@ Script'ler `perf/scripts/`, çalıştırma talimatı `perf/README.md`.
 
 13'ten 14'e geçerken sistem uçurumdan düşüyor. Bütün hatalar `upstream_error`: web-portal orders-api'yi 3 sn bekleyip hata sayfası dönüyor.
 
-<!-- TODO(gorev3): 12 ve 13 istek/sn 5 dk sabit yuk sonuclari, surdurulebilir maksimum -->
+**Merdiven kapasiteyi olduğundan yüksek gösteriyor.** Bir dakikalık adım, birikmeleri ve probe kaynaklı restart'ları göstermeye yetmiyor. Kapasiteyi 5 dakikalık sabit yüklerle doğruladım.
+
+Her koşudan önce:
+- iki pod da Ready olmalı ve 60 sn boyunca restart olmamalı;
+- 6 istek/sn × 1 dk ısınma koşulur ve sonucu atılır (JIT).
+
+| Sabit yük (5 dk) | p95 | p99 | Başarı | orders-api restart | Sonuç |
+|---|---|---|---|---|---|
+| [7 istek/sn](../perf/results/20261213T124246Z-load.json) | 66 ms | 197 ms | %100 | 0 | **yeşil** |
+| [8 istek/sn](../perf/results/20261213T122520Z-load.json) | 469 ms | 1,12 sn | %100 | 0 | sınırda: VM saatinde yeşil, saat payıyla (455 ms) değil |
+| [9 istek/sn](../perf/results/20261213T123353Z-load.json) | 1,37 sn | 3,01 sn | %98,89 | 0 | kırmızı |
+| [10 istek/sn](../perf/results/20261213T115954Z-load.json) | 1,51 sn | 4,24 sn | %99,77 | 0 | kırmızı (p95) |
+| [11 istek/sn](../perf/results/20261213T120823Z-load.json) | 3,02 sn | 5,85 sn | %86,70 | 0 | kırmızı |
+| [12 istek/sn](../perf/results/20261213T121656Z-load.json) | 5,83 sn | 5,92 sn | %41,63 | **3** | çöküş: liveness restart'ları |
+
+**Başlangıç kapasitesi: 7 istek/sn.** 8'de p95 469 ms ile sınırda. 7 ile 8 arasındaki eşik keskin. 5 dakikalık ortalamalar:
+- 7 istek/sn: orders-api CPU'su efektif limitin %44'ü, throttled periyot %3;
+- 8 istek/sn: %70 ve %30.
+
+Throttling başlayınca p95 66 ms'den 469 ms'ye sıçrıyor.
+
+İlk denemedeki 12 ve 13 istek/sn koşuları ([12](../perf/results/20261213T114406Z-load.json), [13](../perf/results/20261213T114948Z-load.json)) merdivenden hemen sonra, liveness restart'ları süren bir pod'a denk geldi; başarı %14 ve %10. Kapasite sonucu olarak sayılmadılar, deney 1'in "önce" kanıtı oldular.
 
 ### Darboğaz: orders-api'nin CPU limiti
 
@@ -78,5 +99,7 @@ Adım pencereleri k6'nın Prometheus'a yazdığı `phase` etiketinden alındı; 
 - **web-portal darboğaz değil:** limitinin ~%40'ında.
 - **İstek başına maliyet** (JIT ısındıktan sonra): orders-api ~19 ms CPU, web-portal ~9 ms. Sebep `/api/orders/summary`: her istekte 50 sipariş × 3000 tur SHA-256.
 - **Teorik tavan:** 0,229 / 0,019 ≈ 12-13 istek/sn. Ölçülen uçurumla örtüşüyor.
+- **Sürdürülebilir kapasitenin tavanın çok altında kalma sebebi:** CFS kotası 100 ms'lik periyotlarla işliyor. 250m limitte her periyotta ~23 ms CPU hakkı var, tek bir sayfanın summary hesabı ~19 ms istiyor. Aynı periyoda iki istek denk gelince biri bir sonraki periyodu bekliyor ve birikmeler kuyruk gecikmesini katlıyor. 10 istek/sn'de CPU ortalaması ~0,18 core (%80), ama 15 sn'lik pencerelerde 0,24'e vuran patlamalar var ve throttled oranı %70-87'ye çıkıyor (`perf/results/20261213T115954Z-load.json` dönemi, Prometheus).
+- **Aşırı yükte ikinci bir arıza:** liveness probe'u 1 sn'de cevap alamayınca orders-api'yi yeniden başlatıyor. Soğuk JVM yük altında toparlanamıyor ve ölüm sarmalı başlıyor. Event: `Liveness probe failed ... context deadline exceeded`, 12 istek/sn'lik 5 dakikada 3 restart. Bu, kapasite sorununu kesintiye çeviriyor.
 
 <!-- TODO(gorev3): deney tablosu, sonuc, 3c, 3d, 3e -->
