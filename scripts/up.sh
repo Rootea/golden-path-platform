@@ -9,6 +9,9 @@ die() { echo "up: $*" >&2; exit 1; }
 
 for t in terraform docker kubectl; do command -v "$t" >/dev/null || die "missing tool: $t"; done
 docker info >/dev/null 2>&1 || die "Docker is not running"
+# Kubernetes 1.35+ kubelet refuses cgroup v1 hosts; kubeadm init then fails late with a generic error.
+[ "$(docker info --format '{{.CgroupVersion}}')" = 2 ] ||
+  die "Docker runs on cgroup v1; switch to v2 (Docker Desktop on WSL2: add 'kernelCommandLine = cgroup_no_v1=all' under [wsl2] in %UserProfile%\\.wslconfig, then 'wsl --shutdown' and restart Docker)"
 [ -f "$tfvars" ] || die "copy infra/bootstrap/terraform.tfvars.example to infra/bootstrap/terraform.tfvars first"
 if grep -Eq '^[[:space:]]*gitops_repo_private[[:space:]]*=[[:space:]]*true' "$tfvars" && [ -z "${TF_VAR_gitops_repo_token:-}" ]; then
   [ -t 0 ] || die "private GitOps repo: export TF_VAR_gitops_repo_token (read-only token, never written to disk)"
