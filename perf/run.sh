@@ -5,7 +5,7 @@ set -euo pipefail
 
 perf_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 namespace=loadtest
-prom_rw_url=http://kube-prometheus-stack-prometheus.monitoring.svc:9090/api/v1/write
+prom_rw_url=http://monitoring-kube-prometheus-prometheus.monitoring.svc:9090/api/v1/write
 
 die() {
   printf 'run.sh: %s\n' "$*" >&2
