@@ -81,7 +81,6 @@ spec:
               path: {{ $p.path }}
               port: http
             periodSeconds: {{ $p.periodSeconds }}
-            timeoutSeconds: {{ $p.timeoutSeconds | default 1 }}
             failureThreshold: {{ $p.failureThreshold }}
           {{- end }}
           {{- if gt (int $c.rollout.preStopSleepSeconds) 0 }}

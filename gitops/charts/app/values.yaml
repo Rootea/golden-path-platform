@@ -35,18 +35,18 @@ platform:
       env: {}
       metricsPath: /actuator/prometheus
       probes:
-        startup: { path: /actuator/health/liveness, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 36 }
-        readiness: { path: /actuator/health/readiness, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 3 }
-        liveness: { path: /actuator/health/liveness, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6 }
+        startup: { path: /actuator/health/liveness, periodSeconds: 5, failureThreshold: 36 }
+        readiness: { path: /actuator/health/readiness, periodSeconds: 5, failureThreshold: 3 }
+        liveness: { path: /actuator/health/liveness, periodSeconds: 10, failureThreshold: 3 }
     nextjs:
       writablePaths: [/tmp, /app/.next/cache]
       env:
         HOSTNAME: "0.0.0.0" # Next standalone binds to $HOSTNAME; the runtime may set it to the pod name
       metricsPath: ""
       probes:
-        startup: { path: /api/health, periodSeconds: 2, timeoutSeconds: 3, failureThreshold: 30 }
-        readiness: { path: /api/health, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 3 }
-        liveness: { path: /api/health, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6 }
+        startup: { path: /api/health, periodSeconds: 2, failureThreshold: 30 }
+        readiness: { path: /api/health, periodSeconds: 5, failureThreshold: 3 }
+        liveness: { path: /api/health, periodSeconds: 10, failureThreshold: 3 }
 
   # Task 3 starting point for every size; measured profiles replace these (docs/PERFORMANCE.md).
   sizes:
