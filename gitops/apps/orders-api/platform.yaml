@@ -12,6 +12,6 @@ spec:
     dev:
       replicas: 1
     prod:
-      replicas: 3
+      replicas: 2
       resources: { cpu: 300m, memoryRequest: 256Mi, memoryLimit: 512Mi }
       rollout: { maxUnavailable: 1 } # a full quota leaves no room for a surge pod
