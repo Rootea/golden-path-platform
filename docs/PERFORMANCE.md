@@ -102,4 +102,25 @@ Adım pencereleri k6'nın Prometheus'a yazdığı `phase` etiketinden alındı; 
 - **Sürdürülebilir kapasitenin tavanın çok altında kalma sebebi:** CFS kotası 100 ms'lik periyotlarla işliyor. 250m limitte her periyotta ~23 ms CPU hakkı var, tek bir sayfanın summary hesabı ~19 ms istiyor. Aynı periyoda iki istek denk gelince biri bir sonraki periyodu bekliyor ve birikmeler kuyruk gecikmesini katlıyor. 10 istek/sn'de CPU ortalaması ~0,18 core (%80), ama 15 sn'lik pencerelerde 0,24'e vuran patlamalar var ve throttled oranı %70-87'ye çıkıyor (`perf/results/20261213T115954Z-load.json` dönemi, Prometheus).
 - **Aşırı yükte ikinci bir arıza:** liveness probe'u 1 sn'de cevap alamayınca orders-api'yi yeniden başlatıyor. Soğuk JVM yük altında toparlanamıyor ve ölüm sarmalı başlıyor. Event: `Liveness probe failed ... context deadline exceeded`, 12 istek/sn'lik 5 dakikada 3 restart. Bu, kapasite sorununu kesintiye çeviriyor.
 
-<!-- TODO(gorev3): deney tablosu, sonuc, 3c, 3d, 3e -->
+### Deneyler
+
+Her deney bir commit. Argo CD rollout'u bitince ölçüm koşuldu. "Sürdürülebilir" = 5 dakikalık sabit yükte iki SLO da yeşil ve restart yok. Ölçümler VM saatinde (bkz. ortam).
+
+| # | Hipotez | Değişiklik (commit) | Beklenen | Ölçülen (RPS / p95 / başarı) | Yorum |
+|---|---|---|---|---|---|
+| 0 | — | Başlangıç ayarları | — | **7** / 66 ms / %100 (8'de 469 ms, sınırda) | Darboğaz orders-api CPU'su. Aşırı yükte liveness restart döngüsü var. |
+| 1 | Aşırı yükte health endpoint'i 1 sn'lik probe timeout'unu kaçırıyor; liveness pod'u öldürüyor, readiness Service'ten düşürüyor | Probe timeout'ları: readiness/startup 3 sn, liveness 5 sn ve 6 başarısızlık ([249057d](https://github.com/Rootea/golden-path-platform/commit/249057d)) | Kapasite değişmez (CPU sınırlı), aşırı yükte restart 0 | **12** / 150 ms / %100, restart 0 ([sonuç](../perf/results/20261213T130529Z-load.json)); merdivende 16'ya kadar restart 0 | Restart hipotezi tuttu. "Kapasite değişmez" tutmadı: 7'den en az 12'ye çıktı. |
+| 1b | Kontrol: kazanç probe'dan mı, taze ve sakin ısınmış JVM'den mi? | Probe'lar eski haline döndü, pod taze ([23c00d6](https://github.com/Rootea/golden-path-platform/commit/23c00d6)) | JVM'den geliyorsa 12 yine geçer | 10 istek/sn'de 4 restart, başarı %31 ([sonuç](../perf/results/20261213T131615Z-load.json)); liveness 6 istek/sn'lik ısınmada bile düştü | Kazanç probe'lardan. Geri alındı ([4a1b9db](https://github.com/Rootea/golden-path-platform/commit/4a1b9db)). |
+
+Deney 1'in sınırı: [13 istek/sn](../perf/results/20261213T132611Z-load.json) ve [14 istek/sn](../perf/results/20261213T133438Z-load.json) toptan çöktü (başarı %11 ve %10), restart yok. **Deney 1'in sürdürülebilir kapasitesi 12 istek/sn.** Çöküş zarif değil:
+- Gelen hız işleme hızını geçince orders-api'deki kuyruk sınırsız büyüyor ve her istek 3 sn'yi aşıyor.
+- web-portal vazgeçip hata sayfası dönüyor, orders-api ise terk edilmiş istekleri hesaplamaya devam ediyor; başarılı istek kalmıyor.
+- Kod değiştirmeden yük atmak mümkün: Tomcat'in eşzamanlılık ve kuyruk sınırları (`SERVER_TOMCAT_*` env). Sınırı aşan istek hemen reddedilir, kapasite kadarı başarılı kalır. Spike bölümüne bakın.
+
+**Deney 1'in dersi:** 250m'de kapasiteyi CPU'dan önce probe'lar sınırlıyordu. CPU %70-80'e çıkınca health endpoint'i de throttle ediliyor ve 1 sn'lik timeout kaçıyor. Bunun iki sonucu var:
+- readiness pod'u Service'ten düşürüyor: eski pod'da ölçümler sırasında 125 readiness hatası;
+- liveness pod'u yeniden başlatıyor, soğuk JVM yük altında toparlanamıyor.
+
+Probe'lar artık "yavaş" ile "ölü"yü ayırıyor. Bu ayar uygulama başına değil, chart'ın varsayılanı olarak değişti: aynı tuzak 300 uygulamanın hepsinde vardı.
+
+<!-- TODO(gorev3): deney 1c (13/14 surdurulebilir), deney 2-4, sonuc, 3c, 3d, 3e -->
