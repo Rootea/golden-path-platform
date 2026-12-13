@@ -1,0 +1,32 @@
+{{- if .Values.budgetReport }}
+{{- $c := include "app.config" . | fromYaml }}
+{{- $max := int $c.replicas }}
+{{- with $c.autoscaling }}{{ $max = int .maxReplicas }}{{ end }}
+{{- $s := toString $c.rollout.maxSurge }}
+{{- $surge := 0 }}
+{{- if hasSuffix "%" $s }}
+{{- $surge = div (add (mul (int (trimSuffix "%" $s)) $max) 99) 100 }}
+{{- else }}
+{{- $surge = int $s }}
+{{- end }}
+{{- $cpu := toString $c.resources.cpu }}
+{{- $cpuMilli := 0 }}
+{{- if regexMatch "^[0-9]+m$" $cpu }}
+{{- $cpuMilli = int (trimSuffix "m" $cpu) }}
+{{- else if regexMatch "^[0-9]+(\\.[0-9]{1,3})?$" $cpu }}
+{{- $cpuMilli = round (mulf (float64 $cpu) 1000) 0 | int }}
+{{- else }}
+{{- fail (printf "budget: cpu %q is not <n>m or <n>[.nnn]" $cpu) }}
+{{- end }}
+{{- $mem := toString $c.resources.memoryLimit }}
+{{- $memMi := 0 }}
+{{- if regexMatch "^[0-9]+Mi$" $mem }}
+{{- $memMi = int (trimSuffix "Mi" $mem) }}
+{{- else if regexMatch "^[0-9]+(\\.[0-9]+)?Gi$" $mem }}
+{{- $memMi = mulf (float64 (trimSuffix "Gi" $mem)) 1024 | ceil | int }}
+{{- else }}
+{{- fail (printf "budget: memoryLimit %q is not <n>Mi or <n>Gi" $mem) }}
+{{- end }}
+# Not a Kubernetes object, read by ci/check-quota.sh. Keep the "budget:" key: helm rejects a bare non-YAML line.
+budget: app={{ include "app.name" . }} env={{ .Values.environment }} maxReplicas={{ $max }} surge={{ $surge }} cpuMilli={{ $cpuMilli }} memMi={{ $memMi }}
+{{- end }}

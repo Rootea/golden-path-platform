@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # check-quota.sh renders the base commit too
 
       - name: Install helm and kubeconform (checksum verified)
         run: bash ci/install-tools.sh "$RUNNER_TEMP/bin" helm kubeconform && echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
@@ -39,6 +40,11 @@ jobs:
 
       - name: Validate platform and Argo CD manifests
         run: bash ci/validate-manifests.sh gitops/platform gitops/argocd
+
+      - name: Prod quota fits the worst-case rollout
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash ci/check-quota.sh prod "$BASE"
 
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

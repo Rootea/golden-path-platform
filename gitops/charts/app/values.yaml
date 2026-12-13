@@ -1,6 +1,9 @@
 # Set by the ApplicationSet (or `--set environment=<env>` when rendering by hand).
 environment: ""
 
+# CI only (ci/check-quota.sh): templates/budget.yaml prints the quota inputs instead of nothing.
+budgetReport: false
+
 # From gitops/envs/<env>/<app>.yaml.
 image:
   repository: ""
