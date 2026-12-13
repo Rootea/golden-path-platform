@@ -1,0 +1,3080 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+time="2026-12-13T13:45:05Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+     execution: local
+        script: /scripts/stress.js
+        output: Prometheus remote write (http://monitoring-kube-prometheus-prometheus.monitoring.svc:9090/api/v1/write)
+
+     scenarios: (100.00%) 1 scenario, 145 max VUs, 9m50s max duration (incl. graceful stop):
+              * stress: Up to 26.00 iterations/s for 9m20s over 16 stages (maxVUs: 145, gracefulStop: 30s)
+
+
+running (0m00.8s), 000/145 VUs, 0 complete and 0 interrupted iterations
+stress   [   0% ] 000/145 VUs  0m00.8s/9m20s  00.77 iters/s
+
+running (0m01.8s), 000/145 VUs, 1 complete and 0 interrupted iterations
+stress   [   0% ] 000/145 VUs  0m01.8s/9m20s  01.87 iters/s
+
+running (0m02.8s), 000/145 VUs, 4 complete and 0 interrupted iterations
+stress   [   1% ] 000/145 VUs  0m02.8s/9m20s  03.28 iters/s
+
+running (0m03.8s), 000/145 VUs, 8 complete and 0 interrupted iterations
+stress   [   1% ] 000/145 VUs  0m03.8s/9m20s  04.51 iters/s
+
+running (0m04.8s), 000/145 VUs, 13 complete and 0 interrupted iterations
+stress   [   1% ] 000/145 VUs  0m04.8s/9m20s  05.69 iters/s
+
+running (0m05.8s), 000/145 VUs, 20 complete and 0 interrupted iterations
+stress   [   1% ] 000/145 VUs  0m05.8s/9m20s  07.01 iters/s
+
+running (0m06.8s), 000/145 VUs, 27 complete and 0 interrupted iterations
+stress   [   1% ] 000/145 VUs  0m06.8s/9m20s  08.12 iters/s
+
+running (0m07.8s), 000/145 VUs, 36 complete and 0 interrupted iterations
+stress   [   1% ] 000/145 VUs  0m07.8s/9m20s  09.36 iters/s
+
+running (0m08.8s), 000/145 VUs, 46 complete and 0 interrupted iterations
+stress   [   2% ] 000/145 VUs  0m08.8s/9m20s  10.56 iters/s
+
+running (0m09.8s), 001/145 VUs, 56 complete and 0 interrupted iterations
+stress   [   2% ] 001/145 VUs  0m09.8s/9m20s  11.75 iters/s
+
+running (0m10.8s), 000/145 VUs, 69 complete and 0 interrupted iterations
+stress   [   2% ] 000/145 VUs  0m10.8s/9m20s  12.00 iters/s
+
+running (0m11.8s), 000/145 VUs, 81 complete and 0 interrupted iterations
+stress   [   2% ] 000/145 VUs  0m11.8s/9m20s  12.00 iters/s
+
+running (0m12.8s), 000/145 VUs, 93 complete and 0 interrupted iterations
+stress   [   2% ] 000/145 VUs  0m12.8s/9m20s  12.00 iters/s
+
+running (0m13.8s), 001/145 VUs, 104 complete and 0 interrupted iterations
+stress   [   2% ] 001/145 VUs  0m13.8s/9m20s  12.00 iters/s
+
+running (0m14.8s), 000/145 VUs, 117 complete and 0 interrupted iterations
+stress   [   3% ] 000/145 VUs  0m14.8s/9m20s  12.00 iters/s
+
+running (0m15.8s), 000/145 VUs, 129 complete and 0 interrupted iterations
+stress   [   3% ] 000/145 VUs  0m15.8s/9m20s  12.00 iters/s
+
+running (0m16.8s), 000/145 VUs, 141 complete and 0 interrupted iterations
+stress   [   3% ] 000/145 VUs  0m16.8s/9m20s  12.00 iters/s
+
+running (0m17.8s), 000/145 VUs, 153 complete and 0 interrupted iterations
+stress   [   3% ] 000/145 VUs  0m17.8s/9m20s  12.00 iters/s
+
+running (0m18.8s), 000/145 VUs, 165 complete and 0 interrupted iterations
+stress   [   3% ] 000/145 VUs  0m18.8s/9m20s  12.00 iters/s
+
+running (0m15.7s), 000/145 VUs, 177 complete and 0 interrupted iterations
+stress   [   4% ] 000/145 VUs  0m19.8s/9m20s  12.00 iters/s
+
+running (0m23.6s), 000/145 VUs, 189 complete and 0 interrupted iterations
+stress   [   4% ] 000/145 VUs  0m20.8s/9m20s  12.00 iters/s
+
+running (0m24.6s), 000/145 VUs, 201 complete and 0 interrupted iterations
+stress   [   4% ] 000/145 VUs  0m21.8s/9m20s  12.00 iters/s
+
+running (0m25.6s), 002/145 VUs, 211 complete and 0 interrupted iterations
+stress   [   4% ] 002/145 VUs  0m22.8s/9m20s  12.00 iters/s
+
+running (0m26.6s), 000/145 VUs, 225 complete and 0 interrupted iterations
+stress   [   4% ] 000/145 VUs  0m23.8s/9m20s  12.00 iters/s
+
+running (0m27.6s), 001/145 VUs, 236 complete and 0 interrupted iterations
+stress   [   4% ] 001/145 VUs  0m24.8s/9m20s  12.00 iters/s
+
+running (0m28.6s), 001/145 VUs, 248 complete and 0 interrupted iterations
+stress   [   5% ] 001/145 VUs  0m25.8s/9m20s  12.00 iters/s
+
+running (0m29.6s), 004/145 VUs, 257 complete and 0 interrupted iterations
+stress   [   5% ] 004/145 VUs  0m26.8s/9m20s  12.00 iters/s
+
+running (0m30.6s), 000/145 VUs, 273 complete and 0 interrupted iterations
+stress   [   5% ] 000/145 VUs  0m27.8s/9m20s  12.00 iters/s
+
+running (0m31.6s), 000/145 VUs, 285 complete and 0 interrupted iterations
+stress   [   5% ] 000/145 VUs  0m28.8s/9m20s  12.00 iters/s
+
+running (0m32.6s), 000/145 VUs, 297 complete and 0 interrupted iterations
+stress   [   5% ] 000/145 VUs  0m29.8s/9m20s  12.00 iters/s
+
+running (0m33.6s), 000/145 VUs, 309 complete and 0 interrupted iterations
+stress   [   6% ] 000/145 VUs  0m30.8s/9m20s  12.00 iters/s
+
+running (0m34.6s), 000/145 VUs, 321 complete and 0 interrupted iterations
+stress   [   6% ] 000/145 VUs  0m31.8s/9m20s  12.00 iters/s
+
+running (0m35.6s), 000/145 VUs, 333 complete and 0 interrupted iterations
+stress   [   6% ] 000/145 VUs  0m32.8s/9m20s  12.00 iters/s
+
+running (0m36.6s), 000/145 VUs, 345 complete and 0 interrupted iterations
+stress   [   6% ] 000/145 VUs  0m33.8s/9m20s  12.00 iters/s
+
+running (0m37.6s), 003/145 VUs, 354 complete and 0 interrupted iterations
+stress   [   6% ] 003/145 VUs  0m34.8s/9m20s  12.00 iters/s
+
+running (0m38.6s), 008/145 VUs, 361 complete and 0 interrupted iterations
+stress   [   6% ] 008/145 VUs  0m35.8s/9m20s  12.00 iters/s
+
+running (0m39.6s), 000/145 VUs, 381 complete and 0 interrupted iterations
+stress   [   7% ] 000/145 VUs  0m36.8s/9m20s  12.00 iters/s
+
+running (0m40.6s), 000/145 VUs, 393 complete and 0 interrupted iterations
+stress   [   7% ] 000/145 VUs  0m37.8s/9m20s  12.00 iters/s
+
+running (0m41.6s), 004/145 VUs, 401 complete and 0 interrupted iterations
+stress   [   7% ] 004/145 VUs  0m38.8s/9m20s  12.00 iters/s
+
+running (0m42.6s), 008/145 VUs, 409 complete and 0 interrupted iterations
+stress   [   7% ] 008/145 VUs  0m39.8s/9m20s  12.00 iters/s
+
+running (0m43.6s), 004/145 VUs, 425 complete and 0 interrupted iterations
+stress   [   7% ] 004/145 VUs  0m40.8s/9m20s  12.00 iters/s
+
+running (0m44.6s), 005/145 VUs, 436 complete and 0 interrupted iterations
+stress   [   7% ] 005/145 VUs  0m41.8s/9m20s  12.00 iters/s
+
+running (0m45.6s), 000/145 VUs, 453 complete and 0 interrupted iterations
+stress   [   8% ] 000/145 VUs  0m42.8s/9m20s  12.00 iters/s
+
+running (0m46.6s), 000/145 VUs, 465 complete and 0 interrupted iterations
+stress   [   8% ] 000/145 VUs  0m43.8s/9m20s  12.00 iters/s
+
+running (0m47.6s), 000/145 VUs, 477 complete and 0 interrupted iterations
+stress   [   8% ] 000/145 VUs  0m44.8s/9m20s  12.00 iters/s
+
+running (0m48.6s), 001/145 VUs, 488 complete and 0 interrupted iterations
+stress   [   8% ] 001/145 VUs  0m45.8s/9m20s  12.00 iters/s
+
+running (0m49.6s), 000/145 VUs, 501 complete and 0 interrupted iterations
+stress   [   8% ] 000/145 VUs  0m46.8s/9m20s  12.00 iters/s
+
+running (0m50.6s), 000/145 VUs, 513 complete and 0 interrupted iterations
+stress   [   9% ] 000/145 VUs  0m47.8s/9m20s  12.00 iters/s
+
+running (0m51.6s), 002/145 VUs, 523 complete and 0 interrupted iterations
+stress   [   9% ] 002/145 VUs  0m48.8s/9m20s  12.00 iters/s
+
+running (0m48.5s), 000/145 VUs, 537 complete and 0 interrupted iterations
+stress   [   9% ] 000/145 VUs  0m49.8s/9m20s  12.00 iters/s
+
+running (0m56.5s), 000/145 VUs, 549 complete and 0 interrupted iterations
+stress   [   9% ] 000/145 VUs  0m50.8s/9m20s  12.00 iters/s
+
+running (0m57.5s), 000/145 VUs, 561 complete and 0 interrupted iterations
+stress   [   9% ] 000/145 VUs  0m51.8s/9m20s  12.00 iters/s
+
+running (0m58.5s), 001/145 VUs, 572 complete and 0 interrupted iterations
+stress   [   9% ] 001/145 VUs  0m52.8s/9m20s  12.00 iters/s
+
+running (0m59.5s), 000/145 VUs, 585 complete and 0 interrupted iterations
+stress   [  10% ] 000/145 VUs  0m53.8s/9m20s  12.00 iters/s
+
+running (1m00.5s), 000/145 VUs, 597 complete and 0 interrupted iterations
+stress   [  10% ] 000/145 VUs  0m54.8s/9m20s  12.00 iters/s
+
+running (1m01.5s), 000/145 VUs, 609 complete and 0 interrupted iterations
+stress   [  10% ] 000/145 VUs  0m55.8s/9m20s  12.00 iters/s
+
+running (1m02.5s), 000/145 VUs, 621 complete and 0 interrupted iterations
+stress   [  10% ] 000/145 VUs  0m56.8s/9m20s  12.00 iters/s
+
+running (1m03.5s), 000/145 VUs, 633 complete and 0 interrupted iterations
+stress   [  10% ] 000/145 VUs  0m57.8s/9m20s  12.00 iters/s
+
+running (1m04.5s), 000/145 VUs, 645 complete and 0 interrupted iterations
+stress   [  11% ] 000/145 VUs  0m58.8s/9m20s  12.00 iters/s
+
+running (1m05.5s), 000/145 VUs, 657 complete and 0 interrupted iterations
+stress   [  11% ] 000/145 VUs  0m59.8s/9m20s  12.00 iters/s
+
+running (1m06.5s), 006/145 VUs, 663 complete and 0 interrupted iterations
+stress   [  11% ] 006/145 VUs  1m00.8s/9m20s  12.00 iters/s
+
+running (1m07.5s), 013/145 VUs, 668 complete and 0 interrupted iterations
+stress   [  11% ] 013/145 VUs  1m01.8s/9m20s  12.00 iters/s
+
+running (1m08.5s), 017/145 VUs, 676 complete and 0 interrupted iterations
+stress   [  11% ] 017/145 VUs  1m02.8s/9m20s  12.00 iters/s
+
+running (1m09.5s), 023/145 VUs, 682 complete and 0 interrupted iterations
+stress   [  11% ] 023/145 VUs  1m03.8s/9m20s  12.00 iters/s
+
+running (1m10.5s), 022/145 VUs, 695 complete and 0 interrupted iterations
+stress   [  12% ] 022/145 VUs  1m04.8s/9m20s  12.00 iters/s
+
+running (1m11.5s), 014/145 VUs, 715 complete and 0 interrupted iterations
+stress   [  12% ] 014/145 VUs  1m05.8s/9m20s  12.00 iters/s
+
+running (1m12.5s), 020/145 VUs, 721 complete and 0 interrupted iterations
+stress   [  12% ] 020/145 VUs  1m06.8s/9m20s  12.00 iters/s
+
+running (1m13.5s), 019/145 VUs, 734 complete and 0 interrupted iterations
+stress   [  12% ] 019/145 VUs  1m07.8s/9m20s  12.00 iters/s
+
+running (1m14.5s), 012/145 VUs, 753 complete and 0 interrupted iterations
+stress   [  12% ] 012/145 VUs  1m08.8s/9m20s  12.00 iters/s
+
+running (1m15.5s), 009/145 VUs, 768 complete and 0 interrupted iterations
+stress   [  12% ] 009/145 VUs  1m09.8s/9m20s  12.00 iters/s
+
+running (1m16.5s), 000/145 VUs, 789 complete and 0 interrupted iterations
+stress   [  13% ] 000/145 VUs  1m10.8s/9m20s  12.16 iters/s
+
+running (1m17.5s), 001/145 VUs, 801 complete and 0 interrupted iterations
+stress   [  13% ] 001/145 VUs  1m11.8s/9m20s  12.37 iters/s
+
+running (1m18.5s), 004/145 VUs, 810 complete and 0 interrupted iterations
+stress   [  13% ] 004/145 VUs  1m12.8s/9m20s  12.56 iters/s
+
+running (1m19.5s), 001/145 VUs, 826 complete and 0 interrupted iterations
+stress   [  13% ] 001/145 VUs  1m13.8s/9m20s  12.77 iters/s
+
+running (1m20.5s), 001/145 VUs, 839 complete and 0 interrupted iterations
+stress   [  13% ] 001/145 VUs  1m14.8s/9m20s  12.97 iters/s
+
+running (1m21.5s), 001/145 VUs, 852 complete and 0 interrupted iterations
+stress   [  14% ] 001/145 VUs  1m15.8s/9m20s  13.17 iters/s
+
+running (1m22.5s), 003/145 VUs, 863 complete and 0 interrupted iterations
+stress   [  14% ] 003/145 VUs  1m16.8s/9m20s  13.36 iters/s
+
+running (1m23.5s), 000/145 VUs, 879 complete and 0 interrupted iterations
+stress   [  14% ] 000/145 VUs  1m17.8s/9m20s  13.56 iters/s
+
+running (1m24.5s), 000/145 VUs, 893 complete and 0 interrupted iterations
+stress   [  14% ] 000/145 VUs  1m18.8s/9m20s  13.76 iters/s
+
+running (1m21.4s), 001/145 VUs, 906 complete and 0 interrupted iterations
+stress   [  14% ] 001/145 VUs  1m19.8s/9m20s  13.96 iters/s
+
+running (1m29.3s), 005/145 VUs, 916 complete and 0 interrupted iterations
+stress   [  14% ] 005/145 VUs  1m20.8s/9m20s  14.00 iters/s
+
+running (1m30.3s), 001/145 VUs, 934 complete and 0 interrupted iterations
+stress   [  15% ] 001/145 VUs  1m21.8s/9m20s  14.00 iters/s
+
+running (1m31.3s), 001/145 VUs, 948 complete and 0 interrupted iterations
+stress   [  15% ] 001/145 VUs  1m22.8s/9m20s  14.00 iters/s
+
+running (1m32.3s), 001/145 VUs, 962 complete and 0 interrupted iterations
+stress   [  15% ] 001/145 VUs  1m23.8s/9m20s  14.00 iters/s
+
+running (1m33.3s), 001/145 VUs, 976 complete and 0 interrupted iterations
+stress   [  15% ] 001/145 VUs  1m24.8s/9m20s  14.00 iters/s
+
+running (1m34.3s), 000/145 VUs, 991 complete and 0 interrupted iterations
+stress   [  15% ] 000/145 VUs  1m25.8s/9m20s  14.00 iters/s
+
+running (1m35.3s), 000/145 VUs, 1005 complete and 0 interrupted iterations
+stress   [  16% ] 000/145 VUs  1m26.8s/9m20s  14.00 iters/s
+
+running (1m36.3s), 002/145 VUs, 1017 complete and 0 interrupted iterations
+stress   [  16% ] 002/145 VUs  1m27.8s/9m20s  14.00 iters/s
+
+running (1m37.3s), 000/145 VUs, 1033 complete and 0 interrupted iterations
+stress   [  16% ] 000/145 VUs  1m28.8s/9m20s  14.00 iters/s
+
+running (1m38.3s), 000/145 VUs, 1047 complete and 0 interrupted iterations
+stress   [  16% ] 000/145 VUs  1m29.8s/9m20s  14.00 iters/s
+
+running (1m39.3s), 000/145 VUs, 1061 complete and 0 interrupted iterations
+stress   [  16% ] 000/145 VUs  1m30.8s/9m20s  14.00 iters/s
+
+running (1m40.3s), 002/145 VUs, 1073 complete and 0 interrupted iterations
+stress   [  16% ] 002/145 VUs  1m31.8s/9m20s  14.00 iters/s
+
+running (1m41.3s), 000/145 VUs, 1089 complete and 0 interrupted iterations
+stress   [  17% ] 000/145 VUs  1m32.8s/9m20s  14.00 iters/s
+
+running (1m42.3s), 000/145 VUs, 1103 complete and 0 interrupted iterations
+stress   [  17% ] 000/145 VUs  1m33.8s/9m20s  14.00 iters/s
+
+running (1m43.3s), 000/145 VUs, 1117 complete and 0 interrupted iterations
+stress   [  17% ] 000/145 VUs  1m34.8s/9m20s  14.00 iters/s
+
+running (1m44.3s), 001/145 VUs, 1130 complete and 0 interrupted iterations
+stress   [  17% ] 001/145 VUs  1m35.8s/9m20s  14.00 iters/s
+
+running (1m45.3s), 001/145 VUs, 1144 complete and 0 interrupted iterations
+stress   [  17% ] 001/145 VUs  1m36.8s/9m20s  14.00 iters/s
+
+running (1m46.3s), 000/145 VUs, 1159 complete and 0 interrupted iterations
+stress   [  17% ] 000/145 VUs  1m37.8s/9m20s  14.00 iters/s
+
+running (1m47.3s), 000/145 VUs, 1173 complete and 0 interrupted iterations
+stress   [  18% ] 000/145 VUs  1m38.8s/9m20s  14.00 iters/s
+
+running (1m48.3s), 000/145 VUs, 1187 complete and 0 interrupted iterations
+stress   [  18% ] 000/145 VUs  1m39.8s/9m20s  14.00 iters/s
+
+running (1m49.3s), 001/145 VUs, 1200 complete and 0 interrupted iterations
+stress   [  18% ] 001/145 VUs  1m40.8s/9m20s  14.00 iters/s
+
+running (1m50.3s), 000/145 VUs, 1215 complete and 0 interrupted iterations
+stress   [  18% ] 000/145 VUs  1m41.8s/9m20s  14.00 iters/s
+
+running (1m51.3s), 001/145 VUs, 1228 complete and 0 interrupted iterations
+stress   [  18% ] 001/145 VUs  1m42.8s/9m20s  14.00 iters/s
+
+running (1m52.3s), 001/145 VUs, 1242 complete and 0 interrupted iterations
+stress   [  19% ] 001/145 VUs  1m43.8s/9m20s  14.00 iters/s
+
+running (1m53.3s), 000/145 VUs, 1257 complete and 0 interrupted iterations
+stress   [  19% ] 000/145 VUs  1m44.8s/9m20s  14.00 iters/s
+
+running (1m54.3s), 000/145 VUs, 1271 complete and 0 interrupted iterations
+stress   [  19% ] 000/145 VUs  1m45.8s/9m20s  14.00 iters/s
+
+running (1m55.3s), 001/145 VUs, 1284 complete and 0 interrupted iterations
+stress   [  19% ] 001/145 VUs  1m46.8s/9m20s  14.00 iters/s
+
+running (1m56.3s), 001/145 VUs, 1298 complete and 0 interrupted iterations
+stress   [  19% ] 001/145 VUs  1m47.8s/9m20s  14.00 iters/s
+
+running (1m57.3s), 000/145 VUs, 1313 complete and 0 interrupted iterations
+stress   [  19% ] 000/145 VUs  1m48.8s/9m20s  14.00 iters/s
+
+running (1m54.2s), 004/145 VUs, 1323 complete and 0 interrupted iterations
+stress   [  20% ] 004/145 VUs  1m49.8s/9m20s  14.00 iters/s
+
+running (2m02.1s), 005/145 VUs, 1336 complete and 0 interrupted iterations
+stress   [  20% ] 005/145 VUs  1m50.8s/9m20s  14.00 iters/s
+
+running (2m03.1s), 001/145 VUs, 1354 complete and 0 interrupted iterations
+stress   [  20% ] 001/145 VUs  1m51.8s/9m20s  14.00 iters/s
+
+running (2m04.1s), 001/145 VUs, 1368 complete and 0 interrupted iterations
+stress   [  20% ] 001/145 VUs  1m52.8s/9m20s  14.00 iters/s
+
+running (2m05.1s), 000/145 VUs, 1383 complete and 0 interrupted iterations
+stress   [  20% ] 000/145 VUs  1m53.8s/9m20s  14.00 iters/s
+
+running (2m06.1s), 000/145 VUs, 1397 complete and 0 interrupted iterations
+stress   [  21% ] 000/145 VUs  1m54.8s/9m20s  14.00 iters/s
+
+running (2m07.1s), 001/145 VUs, 1410 complete and 0 interrupted iterations
+stress   [  21% ] 001/145 VUs  1m55.8s/9m20s  14.00 iters/s
+
+running (2m08.1s), 004/145 VUs, 1421 complete and 0 interrupted iterations
+stress   [  21% ] 004/145 VUs  1m56.8s/9m20s  14.00 iters/s
+
+running (2m09.1s), 000/145 VUs, 1439 complete and 0 interrupted iterations
+stress   [  21% ] 000/145 VUs  1m57.8s/9m20s  14.00 iters/s
+
+running (2m10.1s), 000/145 VUs, 1453 complete and 0 interrupted iterations
+stress   [  21% ] 000/145 VUs  1m58.8s/9m20s  14.00 iters/s
+
+running (2m11.1s), 000/145 VUs, 1467 complete and 0 interrupted iterations
+stress   [  21% ] 000/145 VUs  1m59.8s/9m20s  14.00 iters/s
+
+running (2m12.1s), 004/145 VUs, 1477 complete and 0 interrupted iterations
+stress   [  22% ] 004/145 VUs  2m00.8s/9m20s  14.00 iters/s
+
+running (2m13.1s), 001/145 VUs, 1494 complete and 0 interrupted iterations
+stress   [  22% ] 001/145 VUs  2m01.8s/9m20s  14.00 iters/s
+
+running (2m14.1s), 000/145 VUs, 1509 complete and 0 interrupted iterations
+stress   [  22% ] 000/145 VUs  2m02.8s/9m20s  14.00 iters/s
+
+running (2m15.1s), 000/145 VUs, 1523 complete and 0 interrupted iterations
+stress   [  22% ] 000/145 VUs  2m03.8s/9m20s  14.00 iters/s
+
+running (2m16.1s), 001/145 VUs, 1536 complete and 0 interrupted iterations
+stress   [  22% ] 001/145 VUs  2m04.8s/9m20s  14.00 iters/s
+
+running (2m17.1s), 000/145 VUs, 1551 complete and 0 interrupted iterations
+stress   [  22% ] 000/145 VUs  2m05.8s/9m20s  14.00 iters/s
+
+running (2m18.1s), 000/145 VUs, 1565 complete and 0 interrupted iterations
+stress   [  23% ] 000/145 VUs  2m06.8s/9m20s  14.00 iters/s
+
+running (2m19.1s), 000/145 VUs, 1579 complete and 0 interrupted iterations
+stress   [  23% ] 000/145 VUs  2m07.8s/9m20s  14.00 iters/s
+
+running (2m20.1s), 000/145 VUs, 1593 complete and 0 interrupted iterations
+stress   [  23% ] 000/145 VUs  2m08.8s/9m20s  14.00 iters/s
+
+running (2m21.1s), 000/145 VUs, 1607 complete and 0 interrupted iterations
+stress   [  23% ] 000/145 VUs  2m09.8s/9m20s  14.00 iters/s
+
+running (2m22.1s), 000/145 VUs, 1621 complete and 0 interrupted iterations
+stress   [  23% ] 000/145 VUs  2m10.8s/9m20s  14.00 iters/s
+
+running (2m23.1s), 002/145 VUs, 1633 complete and 0 interrupted iterations
+stress   [  24% ] 002/145 VUs  2m11.8s/9m20s  14.00 iters/s
+
+running (2m24.1s), 001/145 VUs, 1648 complete and 0 interrupted iterations
+stress   [  24% ] 001/145 VUs  2m12.8s/9m20s  14.00 iters/s
+
+running (2m25.1s), 001/145 VUs, 1662 complete and 0 interrupted iterations
+stress   [  24% ] 001/145 VUs  2m13.8s/9m20s  14.00 iters/s
+
+running (2m26.1s), 000/145 VUs, 1677 complete and 0 interrupted iterations
+stress   [  24% ] 000/145 VUs  2m14.8s/9m20s  14.00 iters/s
+
+running (2m27.1s), 000/145 VUs, 1691 complete and 0 interrupted iterations
+stress   [  24% ] 000/145 VUs  2m15.8s/9m20s  14.00 iters/s
+
+running (2m28.1s), 000/145 VUs, 1705 complete and 0 interrupted iterations
+stress   [  24% ] 000/145 VUs  2m16.8s/9m20s  14.00 iters/s
+
+running (2m29.1s), 000/145 VUs, 1719 complete and 0 interrupted iterations
+stress   [  25% ] 000/145 VUs  2m17.8s/9m20s  14.00 iters/s
+
+running (2m30.1s), 000/145 VUs, 1733 complete and 0 interrupted iterations
+stress   [  25% ] 000/145 VUs  2m18.8s/9m20s  14.00 iters/s
+
+running (2m27.0s), 000/145 VUs, 1747 complete and 0 interrupted iterations
+stress   [  25% ] 000/145 VUs  2m19.8s/9m20s  14.00 iters/s
+
+running (2m34.9s), 000/145 VUs, 1761 complete and 0 interrupted iterations
+stress   [  25% ] 000/145 VUs  2m20.8s/9m20s  14.16 iters/s
+
+running (2m35.9s), 000/145 VUs, 1775 complete and 0 interrupted iterations
+stress   [  25% ] 000/145 VUs  2m21.8s/9m20s  14.36 iters/s
+
+running (2m36.9s), 001/145 VUs, 1789 complete and 0 interrupted iterations
+stress   [  26% ] 001/145 VUs  2m22.8s/9m20s  14.57 iters/s
+
+running (2m37.9s), 000/145 VUs, 1804 complete and 0 interrupted iterations
+stress   [  26% ] 000/145 VUs  2m23.8s/9m20s  14.76 iters/s
+
+running (2m38.9s), 001/145 VUs, 1818 complete and 0 interrupted iterations
+stress   [  26% ] 001/145 VUs  2m24.8s/9m20s  14.96 iters/s
+
+running (2m39.9s), 000/145 VUs, 1834 complete and 0 interrupted iterations
+stress   [  26% ] 000/145 VUs  2m25.8s/9m20s  15.16 iters/s
+
+running (2m40.9s), 003/145 VUs, 1846 complete and 0 interrupted iterations
+stress   [  26% ] 003/145 VUs  2m26.8s/9m20s  15.36 iters/s
+
+running (2m41.9s), 000/145 VUs, 1865 complete and 0 interrupted iterations
+stress   [  26% ] 000/145 VUs  2m27.8s/9m20s  15.56 iters/s
+
+running (2m42.9s), 001/145 VUs, 1880 complete and 0 interrupted iterations
+stress   [  27% ] 001/145 VUs  2m28.8s/9m20s  15.77 iters/s
+
+running (2m43.9s), 000/145 VUs, 1896 complete and 0 interrupted iterations
+stress   [  27% ] 000/145 VUs  2m29.8s/9m20s  15.96 iters/s
+
+running (2m44.9s), 000/145 VUs, 1912 complete and 0 interrupted iterations
+stress   [  27% ] 000/145 VUs  2m30.8s/9m20s  16.00 iters/s
+
+running (2m45.9s), 000/145 VUs, 1928 complete and 0 interrupted iterations
+stress   [  27% ] 000/145 VUs  2m31.8s/9m20s  16.00 iters/s
+
+running (2m46.9s), 000/145 VUs, 1944 complete and 0 interrupted iterations
+stress   [  27% ] 000/145 VUs  2m32.8s/9m20s  16.00 iters/s
+
+running (2m47.9s), 000/145 VUs, 1960 complete and 0 interrupted iterations
+stress   [  27% ] 000/145 VUs  2m33.8s/9m20s  16.00 iters/s
+
+running (2m48.9s), 000/145 VUs, 1976 complete and 0 interrupted iterations
+stress   [  28% ] 000/145 VUs  2m34.8s/9m20s  16.00 iters/s
+
+running (2m49.9s), 000/145 VUs, 1992 complete and 0 interrupted iterations
+stress   [  28% ] 000/145 VUs  2m35.8s/9m20s  16.00 iters/s
+
+running (2m50.9s), 003/145 VUs, 2005 complete and 0 interrupted iterations
+stress   [  28% ] 003/145 VUs  2m36.8s/9m20s  16.00 iters/s
+
+running (2m51.9s), 000/145 VUs, 2024 complete and 0 interrupted iterations
+stress   [  28% ] 000/145 VUs  2m37.8s/9m20s  16.00 iters/s
+
+running (2m52.9s), 000/145 VUs, 2040 complete and 0 interrupted iterations
+stress   [  28% ] 000/145 VUs  2m38.8s/9m20s  16.00 iters/s
+
+running (2m53.9s), 000/145 VUs, 2056 complete and 0 interrupted iterations
+stress   [  29% ] 000/145 VUs  2m39.8s/9m20s  16.00 iters/s
+
+running (2m54.9s), 000/145 VUs, 2072 complete and 0 interrupted iterations
+stress   [  29% ] 000/145 VUs  2m40.8s/9m20s  16.00 iters/s
+
+running (2m55.9s), 000/145 VUs, 2088 complete and 0 interrupted iterations
+stress   [  29% ] 000/145 VUs  2m41.8s/9m20s  16.00 iters/s
+
+running (2m56.9s), 000/145 VUs, 2104 complete and 0 interrupted iterations
+stress   [  29% ] 000/145 VUs  2m42.8s/9m20s  16.00 iters/s
+
+running (2m57.9s), 000/145 VUs, 2120 complete and 0 interrupted iterations
+stress   [  29% ] 000/145 VUs  2m43.8s/9m20s  16.00 iters/s
+
+running (2m58.9s), 000/145 VUs, 2136 complete and 0 interrupted iterations
+stress   [  29% ] 000/145 VUs  2m44.8s/9m20s  16.00 iters/s
+
+running (2m59.9s), 000/145 VUs, 2152 complete and 0 interrupted iterations
+stress   [  30% ] 000/145 VUs  2m45.8s/9m20s  16.00 iters/s
+
+running (3m00.9s), 002/145 VUs, 2166 complete and 0 interrupted iterations
+stress   [  30% ] 002/145 VUs  2m46.8s/9m20s  16.00 iters/s
+
+running (3m01.9s), 000/145 VUs, 2184 complete and 0 interrupted iterations
+stress   [  30% ] 000/145 VUs  2m47.8s/9m20s  16.00 iters/s
+
+running (3m02.9s), 000/145 VUs, 2200 complete and 0 interrupted iterations
+stress   [  30% ] 000/145 VUs  2m48.8s/9m20s  16.00 iters/s
+
+running (2m59.8s), 000/145 VUs, 2216 complete and 0 interrupted iterations
+stress   [  30% ] 000/145 VUs  2m49.8s/9m20s  16.00 iters/s
+
+running (3m07.8s), 000/145 VUs, 2232 complete and 0 interrupted iterations
+stress   [  31% ] 000/145 VUs  2m50.8s/9m20s  16.00 iters/s
+
+running (3m08.8s), 000/145 VUs, 2248 complete and 0 interrupted iterations
+stress   [  31% ] 000/145 VUs  2m51.8s/9m20s  16.00 iters/s
+
+running (3m09.8s), 000/145 VUs, 2264 complete and 0 interrupted iterations
+stress   [  31% ] 000/145 VUs  2m52.8s/9m20s  16.00 iters/s
+
+running (3m10.8s), 000/145 VUs, 2280 complete and 0 interrupted iterations
+stress   [  31% ] 000/145 VUs  2m53.8s/9m20s  16.00 iters/s
+
+running (3m11.8s), 000/145 VUs, 2296 complete and 0 interrupted iterations
+stress   [  31% ] 000/145 VUs  2m54.8s/9m20s  16.00 iters/s
+
+running (3m12.8s), 000/145 VUs, 2312 complete and 0 interrupted iterations
+stress   [  31% ] 000/145 VUs  2m55.8s/9m20s  16.00 iters/s
+
+running (3m13.8s), 000/145 VUs, 2328 complete and 0 interrupted iterations
+stress   [  32% ] 000/145 VUs  2m56.8s/9m20s  16.00 iters/s
+
+running (3m14.8s), 000/145 VUs, 2344 complete and 0 interrupted iterations
+stress   [  32% ] 000/145 VUs  2m57.8s/9m20s  16.00 iters/s
+
+running (3m15.8s), 000/145 VUs, 2360 complete and 0 interrupted iterations
+stress   [  32% ] 000/145 VUs  2m58.8s/9m20s  16.00 iters/s
+
+running (3m16.8s), 003/145 VUs, 2373 complete and 0 interrupted iterations
+stress   [  32% ] 003/145 VUs  2m59.8s/9m20s  16.00 iters/s
+
+running (3m17.8s), 000/145 VUs, 2392 complete and 0 interrupted iterations
+stress   [  32% ] 000/145 VUs  3m00.8s/9m20s  16.00 iters/s
+
+running (3m18.8s), 000/145 VUs, 2408 complete and 0 interrupted iterations
+stress   [  32% ] 000/145 VUs  3m01.8s/9m20s  16.00 iters/s
+
+running (3m19.8s), 000/145 VUs, 2424 complete and 0 interrupted iterations
+stress   [  33% ] 000/145 VUs  3m02.8s/9m20s  16.00 iters/s
+
+running (3m20.8s), 000/145 VUs, 2440 complete and 0 interrupted iterations
+stress   [  33% ] 000/145 VUs  3m03.8s/9m20s  16.00 iters/s
+
+running (3m21.8s), 000/145 VUs, 2456 complete and 0 interrupted iterations
+stress   [  33% ] 000/145 VUs  3m04.8s/9m20s  16.00 iters/s
+
+running (3m22.8s), 000/145 VUs, 2472 complete and 0 interrupted iterations
+stress   [  33% ] 000/145 VUs  3m05.8s/9m20s  16.00 iters/s
+
+running (3m23.8s), 000/145 VUs, 2488 complete and 0 interrupted iterations
+stress   [  33% ] 000/145 VUs  3m06.8s/9m20s  16.00 iters/s
+
+running (3m24.8s), 000/145 VUs, 2504 complete and 0 interrupted iterations
+stress   [  34% ] 000/145 VUs  3m07.8s/9m20s  16.00 iters/s
+
+running (3m25.8s), 000/145 VUs, 2520 complete and 0 interrupted iterations
+stress   [  34% ] 000/145 VUs  3m08.8s/9m20s  16.00 iters/s
+
+running (3m26.8s), 005/145 VUs, 2531 complete and 0 interrupted iterations
+stress   [  34% ] 005/145 VUs  3m09.8s/9m20s  16.00 iters/s
+
+running (3m27.8s), 000/145 VUs, 2552 complete and 0 interrupted iterations
+stress   [  34% ] 000/145 VUs  3m10.8s/9m20s  16.00 iters/s
+
+running (3m28.8s), 000/145 VUs, 2568 complete and 0 interrupted iterations
+stress   [  34% ] 000/145 VUs  3m11.8s/9m20s  16.00 iters/s
+
+running (3m29.8s), 000/145 VUs, 2584 complete and 0 interrupted iterations
+stress   [  34% ] 000/145 VUs  3m12.8s/9m20s  16.00 iters/s
+
+running (3m30.8s), 000/145 VUs, 2600 complete and 0 interrupted iterations
+stress   [  35% ] 000/145 VUs  3m13.8s/9m20s  16.00 iters/s
+
+running (3m31.8s), 000/145 VUs, 2616 complete and 0 interrupted iterations
+stress   [  35% ] 000/145 VUs  3m14.8s/9m20s  16.00 iters/s
+
+running (3m32.8s), 000/145 VUs, 2632 complete and 0 interrupted iterations
+stress   [  35% ] 000/145 VUs  3m15.8s/9m20s  16.00 iters/s
+
+running (3m33.8s), 000/145 VUs, 2648 complete and 0 interrupted iterations
+stress   [  35% ] 000/145 VUs  3m16.8s/9m20s  16.00 iters/s
+
+running (3m34.8s), 000/145 VUs, 2664 complete and 0 interrupted iterations
+stress   [  35% ] 000/145 VUs  3m17.8s/9m20s  16.00 iters/s
+
+running (3m35.8s), 000/145 VUs, 2680 complete and 0 interrupted iterations
+stress   [  36% ] 000/145 VUs  3m18.8s/9m20s  16.00 iters/s
+
+running (3m32.7s), 003/145 VUs, 2693 complete and 0 interrupted iterations
+stress   [  36% ] 003/145 VUs  3m19.8s/9m20s  16.00 iters/s
+
+running (3m40.6s), 000/145 VUs, 2712 complete and 0 interrupted iterations
+stress   [  36% ] 000/145 VUs  3m20.8s/9m20s  16.00 iters/s
+
+running (3m41.6s), 000/145 VUs, 2728 complete and 0 interrupted iterations
+stress   [  36% ] 000/145 VUs  3m21.8s/9m20s  16.00 iters/s
+
+running (3m42.6s), 000/145 VUs, 2744 complete and 0 interrupted iterations
+stress   [  36% ] 000/145 VUs  3m22.8s/9m20s  16.00 iters/s
+
+running (3m43.6s), 000/145 VUs, 2760 complete and 0 interrupted iterations
+stress   [  36% ] 000/145 VUs  3m23.8s/9m20s  16.00 iters/s
+
+running (3m44.6s), 000/145 VUs, 2776 complete and 0 interrupted iterations
+stress   [  37% ] 000/145 VUs  3m24.8s/9m20s  16.00 iters/s
+
+running (3m45.6s), 000/145 VUs, 2792 complete and 0 interrupted iterations
+stress   [  37% ] 000/145 VUs  3m25.8s/9m20s  16.00 iters/s
+
+running (3m46.6s), 000/145 VUs, 2808 complete and 0 interrupted iterations
+stress   [  37% ] 000/145 VUs  3m26.8s/9m20s  16.00 iters/s
+
+running (3m47.6s), 000/145 VUs, 2824 complete and 0 interrupted iterations
+stress   [  37% ] 000/145 VUs  3m27.8s/9m20s  16.00 iters/s
+
+running (3m48.6s), 000/145 VUs, 2840 complete and 0 interrupted iterations
+stress   [  37% ] 000/145 VUs  3m28.8s/9m20s  16.00 iters/s
+
+running (3m49.6s), 000/145 VUs, 2856 complete and 0 interrupted iterations
+stress   [  37% ] 000/145 VUs  3m29.8s/9m20s  16.00 iters/s
+
+running (3m50.6s), 001/145 VUs, 2872 complete and 0 interrupted iterations
+stress   [  38% ] 001/145 VUs  3m30.8s/9m20s  16.17 iters/s
+
+running (3m51.6s), 001/145 VUs, 2888 complete and 0 interrupted iterations
+stress   [  38% ] 001/145 VUs  3m31.8s/9m20s  16.36 iters/s
+
+running (3m52.6s), 003/145 VUs, 2902 complete and 0 interrupted iterations
+stress   [  38% ] 003/145 VUs  3m32.8s/9m20s  16.56 iters/s
+
+running (3m53.6s), 000/145 VUs, 2922 complete and 0 interrupted iterations
+stress   [  38% ] 000/145 VUs  3m33.8s/9m20s  16.76 iters/s
+
+running (3m54.6s), 001/145 VUs, 2938 complete and 0 interrupted iterations
+stress   [  38% ] 001/145 VUs  3m34.8s/9m20s  16.96 iters/s
+
+running (3m55.6s), 004/145 VUs, 2952 complete and 0 interrupted iterations
+stress   [  39% ] 004/145 VUs  3m35.8s/9m20s  17.16 iters/s
+
+running (3m56.6s), 000/145 VUs, 2973 complete and 0 interrupted iterations
+stress   [  39% ] 000/145 VUs  3m36.8s/9m20s  17.36 iters/s
+
+running (3m57.6s), 001/145 VUs, 2990 complete and 0 interrupted iterations
+stress   [  39% ] 001/145 VUs  3m37.8s/9m20s  17.57 iters/s
+
+running (3m58.6s), 002/145 VUs, 3006 complete and 0 interrupted iterations
+stress   [  39% ] 002/145 VUs  3m38.8s/9m20s  17.76 iters/s
+
+running (3m59.6s), 000/145 VUs, 3026 complete and 0 interrupted iterations
+stress   [  39% ] 000/145 VUs  3m39.8s/9m20s  17.96 iters/s
+
+running (4m00.6s), 002/145 VUs, 3042 complete and 0 interrupted iterations
+stress   [  39% ] 002/145 VUs  3m40.8s/9m20s  18.00 iters/s
+
+running (4m01.6s), 008/145 VUs, 3054 complete and 0 interrupted iterations
+stress   [  40% ] 008/145 VUs  3m41.8s/9m20s  18.00 iters/s
+
+running (4m02.6s), 009/145 VUs, 3071 complete and 0 interrupted iterations
+stress   [  40% ] 009/145 VUs  3m42.8s/9m20s  18.00 iters/s
+
+running (4m03.6s), 005/145 VUs, 3093 complete and 0 interrupted iterations
+stress   [  40% ] 005/145 VUs  3m43.8s/9m20s  18.00 iters/s
+
+running (4m04.6s), 011/145 VUs, 3105 complete and 0 interrupted iterations
+stress   [  40% ] 011/145 VUs  3m44.8s/9m20s  18.00 iters/s
+
+running (4m05.6s), 000/145 VUs, 3134 complete and 0 interrupted iterations
+stress   [  40% ] 000/145 VUs  3m45.8s/9m20s  18.00 iters/s
+
+running (4m06.6s), 005/145 VUs, 3147 complete and 0 interrupted iterations
+stress   [  41% ] 005/145 VUs  3m46.8s/9m20s  18.00 iters/s
+
+running (4m07.6s), 000/145 VUs, 3170 complete and 0 interrupted iterations
+stress   [  41% ] 000/145 VUs  3m47.8s/9m20s  18.00 iters/s
+
+running (4m08.6s), 000/145 VUs, 3188 complete and 0 interrupted iterations
+stress   [  41% ] 000/145 VUs  3m48.8s/9m20s  18.00 iters/s
+
+running (4m05.5s), 006/145 VUs, 3200 complete and 0 interrupted iterations
+stress   [  41% ] 006/145 VUs  3m49.8s/9m20s  18.00 iters/s
+
+running (4m13.4s), 000/145 VUs, 3224 complete and 0 interrupted iterations
+stress   [  41% ] 000/145 VUs  3m50.8s/9m20s  18.00 iters/s
+
+running (4m14.4s), 000/145 VUs, 3242 complete and 0 interrupted iterations
+stress   [  41% ] 000/145 VUs  3m51.8s/9m20s  18.00 iters/s
+
+running (4m15.4s), 006/145 VUs, 3254 complete and 0 interrupted iterations
+stress   [  42% ] 006/145 VUs  3m52.8s/9m20s  18.00 iters/s
+
+running (4m16.4s), 000/145 VUs, 3278 complete and 0 interrupted iterations
+stress   [  42% ] 000/145 VUs  3m53.8s/9m20s  18.00 iters/s
+
+running (4m17.4s), 000/145 VUs, 3296 complete and 0 interrupted iterations
+stress   [  42% ] 000/145 VUs  3m54.8s/9m20s  18.00 iters/s
+
+running (4m18.4s), 001/145 VUs, 3313 complete and 0 interrupted iterations
+stress   [  42% ] 001/145 VUs  3m55.8s/9m20s  18.00 iters/s
+
+running (4m19.4s), 000/145 VUs, 3332 complete and 0 interrupted iterations
+stress   [  42% ] 000/145 VUs  3m56.8s/9m20s  18.00 iters/s
+
+running (4m20.4s), 000/145 VUs, 3350 complete and 0 interrupted iterations
+stress   [  42% ] 000/145 VUs  3m57.8s/9m20s  18.00 iters/s
+
+running (4m21.4s), 009/145 VUs, 3359 complete and 0 interrupted iterations
+stress   [  43% ] 009/145 VUs  3m58.8s/9m20s  18.00 iters/s
+
+running (4m22.4s), 001/145 VUs, 3385 complete and 0 interrupted iterations
+stress   [  43% ] 001/145 VUs  3m59.8s/9m20s  18.00 iters/s
+
+running (4m23.4s), 000/145 VUs, 3404 complete and 0 interrupted iterations
+stress   [  43% ] 000/145 VUs  4m00.8s/9m20s  18.00 iters/s
+
+running (4m24.4s), 002/145 VUs, 3420 complete and 0 interrupted iterations
+stress   [  43% ] 002/145 VUs  4m01.8s/9m20s  18.00 iters/s
+
+running (4m25.4s), 000/145 VUs, 3440 complete and 0 interrupted iterations
+stress   [  43% ] 000/145 VUs  4m02.8s/9m20s  18.00 iters/s
+
+running (4m26.4s), 002/145 VUs, 3456 complete and 0 interrupted iterations
+stress   [  44% ] 002/145 VUs  4m03.8s/9m20s  18.00 iters/s
+
+running (4m27.4s), 000/145 VUs, 3476 complete and 0 interrupted iterations
+stress   [  44% ] 000/145 VUs  4m04.8s/9m20s  18.00 iters/s
+
+running (4m28.4s), 000/145 VUs, 3494 complete and 0 interrupted iterations
+stress   [  44% ] 000/145 VUs  4m05.8s/9m20s  18.00 iters/s
+
+running (4m29.4s), 003/145 VUs, 3509 complete and 0 interrupted iterations
+stress   [  44% ] 003/145 VUs  4m06.8s/9m20s  18.00 iters/s
+
+running (4m30.4s), 000/145 VUs, 3530 complete and 0 interrupted iterations
+stress   [  44% ] 000/145 VUs  4m07.8s/9m20s  18.00 iters/s
+
+running (4m31.4s), 000/145 VUs, 3548 complete and 0 interrupted iterations
+stress   [  44% ] 000/145 VUs  4m08.8s/9m20s  18.00 iters/s
+
+running (4m32.4s), 005/145 VUs, 3561 complete and 0 interrupted iterations
+stress   [  45% ] 005/145 VUs  4m09.8s/9m20s  18.00 iters/s
+
+running (4m33.4s), 000/145 VUs, 3584 complete and 0 interrupted iterations
+stress   [  45% ] 000/145 VUs  4m10.8s/9m20s  18.00 iters/s
+
+running (4m34.4s), 000/145 VUs, 3602 complete and 0 interrupted iterations
+stress   [  45% ] 000/145 VUs  4m11.8s/9m20s  18.00 iters/s
+
+running (4m35.4s), 007/145 VUs, 3613 complete and 0 interrupted iterations
+stress   [  45% ] 007/145 VUs  4m12.8s/9m20s  18.00 iters/s
+
+running (4m36.4s), 001/145 VUs, 3637 complete and 0 interrupted iterations
+stress   [  45% ] 001/145 VUs  4m13.8s/9m20s  18.00 iters/s
+
+running (4m37.4s), 002/145 VUs, 3654 complete and 0 interrupted iterations
+stress   [  46% ] 002/145 VUs  4m14.8s/9m20s  18.00 iters/s
+
+running (4m38.4s), 006/145 VUs, 3668 complete and 0 interrupted iterations
+stress   [  46% ] 006/145 VUs  4m15.8s/9m20s  18.00 iters/s
+
+running (4m39.4s), 000/145 VUs, 3692 complete and 0 interrupted iterations
+stress   [  46% ] 000/145 VUs  4m16.8s/9m20s  18.00 iters/s
+
+running (4m40.4s), 000/145 VUs, 3710 complete and 0 interrupted iterations
+stress   [  46% ] 000/145 VUs  4m17.8s/9m20s  18.00 iters/s
+
+running (4m41.4s), 005/145 VUs, 3723 complete and 0 interrupted iterations
+stress   [  46% ] 005/145 VUs  4m18.8s/9m20s  18.00 iters/s
+
+running (4m38.3s), 000/145 VUs, 3746 complete and 0 interrupted iterations
+stress   [  46% ] 000/145 VUs  4m19.8s/9m20s  18.00 iters/s
+
+running (4m46.3s), 001/145 VUs, 3763 complete and 0 interrupted iterations
+stress   [  47% ] 001/145 VUs  4m20.8s/9m20s  18.00 iters/s
+
+running (4m47.3s), 000/145 VUs, 3782 complete and 0 interrupted iterations
+stress   [  47% ] 000/145 VUs  4m21.8s/9m20s  18.00 iters/s
+
+running (4m48.3s), 000/145 VUs, 3800 complete and 0 interrupted iterations
+stress   [  47% ] 000/145 VUs  4m22.8s/9m20s  18.00 iters/s
+
+running (4m49.3s), 002/145 VUs, 3816 complete and 0 interrupted iterations
+stress   [  47% ] 002/145 VUs  4m23.8s/9m20s  18.00 iters/s
+
+running (4m50.3s), 000/145 VUs, 3836 complete and 0 interrupted iterations
+stress   [  47% ] 000/145 VUs  4m24.8s/9m20s  18.00 iters/s
+
+running (4m51.3s), 000/145 VUs, 3854 complete and 0 interrupted iterations
+stress   [  47% ] 000/145 VUs  4m25.8s/9m20s  18.00 iters/s
+
+running (4m52.3s), 004/145 VUs, 3868 complete and 0 interrupted iterations
+stress   [  48% ] 004/145 VUs  4m26.8s/9m20s  18.00 iters/s
+
+running (4m53.3s), 000/145 VUs, 3890 complete and 0 interrupted iterations
+stress   [  48% ] 000/145 VUs  4m27.8s/9m20s  18.00 iters/s
+
+running (4m54.3s), 000/145 VUs, 3908 complete and 0 interrupted iterations
+stress   [  48% ] 000/145 VUs  4m28.8s/9m20s  18.00 iters/s
+
+running (4m55.3s), 001/145 VUs, 3925 complete and 0 interrupted iterations
+stress   [  48% ] 001/145 VUs  4m29.8s/9m20s  18.00 iters/s
+
+running (4m56.3s), 000/145 VUs, 3944 complete and 0 interrupted iterations
+stress   [  48% ] 000/145 VUs  4m30.8s/9m20s  18.00 iters/s
+
+running (4m57.3s), 000/145 VUs, 3962 complete and 0 interrupted iterations
+stress   [  49% ] 000/145 VUs  4m31.8s/9m20s  18.00 iters/s
+
+running (4m58.3s), 003/145 VUs, 3977 complete and 0 interrupted iterations
+stress   [  49% ] 003/145 VUs  4m32.8s/9m20s  18.00 iters/s
+
+running (4m59.3s), 000/145 VUs, 3998 complete and 0 interrupted iterations
+stress   [  49% ] 000/145 VUs  4m33.8s/9m20s  18.00 iters/s
+
+running (5m00.3s), 000/145 VUs, 4016 complete and 0 interrupted iterations
+stress   [  49% ] 000/145 VUs  4m34.8s/9m20s  18.00 iters/s
+
+running (5m01.3s), 003/145 VUs, 4031 complete and 0 interrupted iterations
+stress   [  49% ] 003/145 VUs  4m35.8s/9m20s  18.00 iters/s
+
+running (5m02.3s), 000/145 VUs, 4052 complete and 0 interrupted iterations
+stress   [  49% ] 000/145 VUs  4m36.8s/9m20s  18.00 iters/s
+
+running (5m03.3s), 000/145 VUs, 4070 complete and 0 interrupted iterations
+stress   [  50% ] 000/145 VUs  4m37.8s/9m20s  18.00 iters/s
+
+running (5m04.3s), 005/145 VUs, 4083 complete and 0 interrupted iterations
+stress   [  50% ] 005/145 VUs  4m38.8s/9m20s  18.00 iters/s
+
+running (5m05.3s), 000/145 VUs, 4106 complete and 0 interrupted iterations
+stress   [  50% ] 000/145 VUs  4m39.8s/9m20s  18.00 iters/s
+
+running (5m06.3s), 000/145 VUs, 4124 complete and 0 interrupted iterations
+stress   [  50% ] 000/145 VUs  4m40.8s/9m20s  18.16 iters/s
+
+running (5m07.3s), 003/145 VUs, 4139 complete and 0 interrupted iterations
+stress   [  50% ] 003/145 VUs  4m41.8s/9m20s  18.36 iters/s
+
+running (5m08.3s), 001/145 VUs, 4160 complete and 0 interrupted iterations
+stress   [  51% ] 001/145 VUs  4m42.8s/9m20s  18.56 iters/s
+
+running (5m09.3s), 001/145 VUs, 4179 complete and 0 interrupted iterations
+stress   [  51% ] 001/145 VUs  4m43.8s/9m20s  18.77 iters/s
+
+running (5m10.3s), 003/145 VUs, 4195 complete and 0 interrupted iterations
+stress   [  51% ] 003/145 VUs  4m44.8s/9m20s  18.96 iters/s
+
+running (5m11.3s), 000/145 VUs, 4217 complete and 0 interrupted iterations
+stress   [  51% ] 000/145 VUs  4m45.8s/9m20s  19.16 iters/s
+
+running (5m12.3s), 001/145 VUs, 4236 complete and 0 interrupted iterations
+stress   [  51% ] 001/145 VUs  4m46.8s/9m20s  19.36 iters/s
+
+running (5m13.3s), 005/145 VUs, 4251 complete and 0 interrupted iterations
+stress   [  51% ] 005/145 VUs  4m47.8s/9m20s  19.56 iters/s
+
+running (5m14.3s), 001/145 VUs, 4275 complete and 0 interrupted iterations
+stress   [  52% ] 001/145 VUs  4m48.8s/9m20s  19.76 iters/s
+
+running (5m11.1s), 001/145 VUs, 4295 complete and 0 interrupted iterations
+stress   [  52% ] 001/145 VUs  4m49.8s/9m20s  19.96 iters/s
+
+running (5m19.1s), 007/145 VUs, 4309 complete and 0 interrupted iterations
+stress   [  52% ] 007/145 VUs  4m50.8s/9m20s  20.00 iters/s
+
+running (5m20.1s), 001/145 VUs, 4335 complete and 0 interrupted iterations
+stress   [  52% ] 001/145 VUs  4m51.8s/9m20s  20.00 iters/s
+
+running (5m21.1s), 003/145 VUs, 4353 complete and 0 interrupted iterations
+stress   [  52% ] 003/145 VUs  4m52.8s/9m20s  20.00 iters/s
+
+running (5m22.1s), 001/145 VUs, 4375 complete and 0 interrupted iterations
+stress   [  52% ] 001/145 VUs  4m53.8s/9m20s  20.00 iters/s
+
+running (5m23.1s), 001/145 VUs, 4395 complete and 0 interrupted iterations
+stress   [  53% ] 001/145 VUs  4m54.8s/9m20s  20.00 iters/s
+
+running (5m24.1s), 003/145 VUs, 4413 complete and 0 interrupted iterations
+stress   [  53% ] 003/145 VUs  4m55.8s/9m20s  20.00 iters/s
+
+running (5m25.1s), 001/145 VUs, 4435 complete and 0 interrupted iterations
+stress   [  53% ] 001/145 VUs  4m56.8s/9m20s  20.00 iters/s
+
+running (5m26.1s), 001/145 VUs, 4455 complete and 0 interrupted iterations
+stress   [  53% ] 001/145 VUs  4m57.8s/9m20s  20.00 iters/s
+
+running (5m27.1s), 001/145 VUs, 4475 complete and 0 interrupted iterations
+stress   [  53% ] 001/145 VUs  4m58.8s/9m20s  20.00 iters/s
+
+running (5m28.1s), 001/145 VUs, 4495 complete and 0 interrupted iterations
+stress   [  54% ] 001/145 VUs  4m59.8s/9m20s  20.00 iters/s
+
+running (5m29.1s), 006/145 VUs, 4510 complete and 0 interrupted iterations
+stress   [  54% ] 006/145 VUs  5m00.8s/9m20s  20.00 iters/s
+
+running (5m30.1s), 001/145 VUs, 4535 complete and 0 interrupted iterations
+stress   [  54% ] 001/145 VUs  5m01.8s/9m20s  20.00 iters/s
+
+running (5m31.1s), 002/145 VUs, 4554 complete and 0 interrupted iterations
+stress   [  54% ] 002/145 VUs  5m02.8s/9m20s  20.00 iters/s
+
+running (5m32.1s), 001/145 VUs, 4575 complete and 0 interrupted iterations
+stress   [  54% ] 001/145 VUs  5m03.8s/9m20s  20.00 iters/s
+
+running (5m33.1s), 001/145 VUs, 4595 complete and 0 interrupted iterations
+stress   [  54% ] 001/145 VUs  5m04.8s/9m20s  20.00 iters/s
+
+running (5m34.1s), 001/145 VUs, 4615 complete and 0 interrupted iterations
+stress   [  55% ] 001/145 VUs  5m05.8s/9m20s  20.00 iters/s
+
+running (5m35.1s), 001/145 VUs, 4635 complete and 0 interrupted iterations
+stress   [  55% ] 001/145 VUs  5m06.8s/9m20s  20.00 iters/s
+
+running (5m36.1s), 001/145 VUs, 4655 complete and 0 interrupted iterations
+stress   [  55% ] 001/145 VUs  5m07.8s/9m20s  20.00 iters/s
+
+running (5m37.1s), 006/145 VUs, 4670 complete and 0 interrupted iterations
+stress   [  55% ] 006/145 VUs  5m08.8s/9m20s  20.00 iters/s
+
+running (5m38.1s), 003/145 VUs, 4693 complete and 0 interrupted iterations
+stress   [  55% ] 003/145 VUs  5m09.8s/9m20s  20.00 iters/s
+
+running (5m39.1s), 001/145 VUs, 4715 complete and 0 interrupted iterations
+stress   [  56% ] 001/145 VUs  5m10.8s/9m20s  20.00 iters/s
+
+running (5m40.1s), 001/145 VUs, 4735 complete and 0 interrupted iterations
+stress   [  56% ] 001/145 VUs  5m11.8s/9m20s  20.00 iters/s
+
+running (5m41.1s), 001/145 VUs, 4755 complete and 0 interrupted iterations
+stress   [  56% ] 001/145 VUs  5m12.8s/9m20s  20.00 iters/s
+
+running (5m42.1s), 006/145 VUs, 4770 complete and 0 interrupted iterations
+stress   [  56% ] 006/145 VUs  5m13.8s/9m20s  20.00 iters/s
+
+running (5m43.1s), 001/145 VUs, 4795 complete and 0 interrupted iterations
+stress   [  56% ] 001/145 VUs  5m14.8s/9m20s  20.00 iters/s
+
+running (5m44.1s), 001/145 VUs, 4815 complete and 0 interrupted iterations
+stress   [  56% ] 001/145 VUs  5m15.8s/9m20s  20.00 iters/s
+
+running (5m45.1s), 001/145 VUs, 4835 complete and 0 interrupted iterations
+stress   [  57% ] 001/145 VUs  5m16.8s/9m20s  20.00 iters/s
+
+running (5m46.1s), 001/145 VUs, 4855 complete and 0 interrupted iterations
+stress   [  57% ] 001/145 VUs  5m17.8s/9m20s  20.00 iters/s
+
+running (5m47.1s), 001/145 VUs, 4875 complete and 0 interrupted iterations
+stress   [  57% ] 001/145 VUs  5m18.8s/9m20s  20.00 iters/s
+
+running (5m44.0s), 001/145 VUs, 4895 complete and 0 interrupted iterations
+stress   [  57% ] 001/145 VUs  5m19.8s/9m20s  20.00 iters/s
+
+running (5m51.9s), 001/145 VUs, 4915 complete and 0 interrupted iterations
+stress   [  57% ] 001/145 VUs  5m20.8s/9m20s  20.00 iters/s
+
+running (5m52.9s), 007/145 VUs, 4929 complete and 0 interrupted iterations
+stress   [  57% ] 007/145 VUs  5m21.8s/9m20s  20.00 iters/s
+
+running (5m53.9s), 001/145 VUs, 4955 complete and 0 interrupted iterations
+stress   [  58% ] 001/145 VUs  5m22.8s/9m20s  20.00 iters/s
+
+running (5m54.9s), 001/145 VUs, 4975 complete and 0 interrupted iterations
+stress   [  58% ] 001/145 VUs  5m23.8s/9m20s  20.00 iters/s
+
+running (5m55.9s), 010/145 VUs, 4986 complete and 0 interrupted iterations
+stress   [  58% ] 010/145 VUs  5m24.8s/9m20s  20.00 iters/s
+
+running (5m56.9s), 001/145 VUs, 5015 complete and 0 interrupted iterations
+stress   [  58% ] 001/145 VUs  5m25.8s/9m20s  20.00 iters/s
+
+running (5m57.9s), 004/145 VUs, 5032 complete and 0 interrupted iterations
+stress   [  58% ] 004/145 VUs  5m26.8s/9m20s  20.00 iters/s
+
+running (5m58.9s), 001/145 VUs, 5055 complete and 0 interrupted iterations
+stress   [  59% ] 001/145 VUs  5m27.8s/9m20s  20.00 iters/s
+
+running (5m59.9s), 001/145 VUs, 5075 complete and 0 interrupted iterations
+stress   [  59% ] 001/145 VUs  5m28.8s/9m20s  20.00 iters/s
+
+running (6m00.9s), 008/145 VUs, 5088 complete and 0 interrupted iterations
+stress   [  59% ] 008/145 VUs  5m29.8s/9m20s  20.00 iters/s
+
+running (6m01.9s), 001/145 VUs, 5115 complete and 0 interrupted iterations
+stress   [  59% ] 001/145 VUs  5m30.8s/9m20s  20.00 iters/s
+
+running (6m02.9s), 001/145 VUs, 5135 complete and 0 interrupted iterations
+stress   [  59% ] 001/145 VUs  5m31.8s/9m20s  20.00 iters/s
+
+running (6m03.9s), 003/145 VUs, 5153 complete and 0 interrupted iterations
+stress   [  59% ] 003/145 VUs  5m32.8s/9m20s  20.00 iters/s
+
+running (6m04.9s), 001/145 VUs, 5175 complete and 0 interrupted iterations
+stress   [  60% ] 001/145 VUs  5m33.8s/9m20s  20.00 iters/s
+
+running (6m05.9s), 007/145 VUs, 5189 complete and 0 interrupted iterations
+stress   [  60% ] 007/145 VUs  5m34.8s/9m20s  20.00 iters/s
+
+running (6m06.9s), 001/145 VUs, 5215 complete and 0 interrupted iterations
+stress   [  60% ] 001/145 VUs  5m35.8s/9m20s  20.00 iters/s
+
+running (6m07.9s), 001/145 VUs, 5235 complete and 0 interrupted iterations
+stress   [  60% ] 001/145 VUs  5m36.8s/9m20s  20.00 iters/s
+
+running (6m08.9s), 001/145 VUs, 5255 complete and 0 interrupted iterations
+stress   [  60% ] 001/145 VUs  5m37.8s/9m20s  20.00 iters/s
+
+running (6m09.9s), 001/145 VUs, 5275 complete and 0 interrupted iterations
+stress   [  61% ] 001/145 VUs  5m38.8s/9m20s  20.00 iters/s
+
+running (6m10.9s), 001/145 VUs, 5295 complete and 0 interrupted iterations
+stress   [  61% ] 001/145 VUs  5m39.8s/9m20s  20.00 iters/s
+
+running (6m11.9s), 001/145 VUs, 5315 complete and 0 interrupted iterations
+stress   [  61% ] 001/145 VUs  5m40.8s/9m20s  20.00 iters/s
+
+running (6m12.9s), 001/145 VUs, 5335 complete and 0 interrupted iterations
+stress   [  61% ] 001/145 VUs  5m41.8s/9m20s  20.00 iters/s
+
+running (6m13.9s), 006/145 VUs, 5350 complete and 0 interrupted iterations
+stress   [  61% ] 006/145 VUs  5m42.8s/9m20s  20.00 iters/s
+
+running (6m14.9s), 001/145 VUs, 5375 complete and 0 interrupted iterations
+stress   [  61% ] 001/145 VUs  5m43.8s/9m20s  20.00 iters/s
+
+running (6m15.9s), 001/145 VUs, 5395 complete and 0 interrupted iterations
+stress   [  62% ] 001/145 VUs  5m44.8s/9m20s  20.00 iters/s
+
+running (6m16.9s), 008/145 VUs, 5408 complete and 0 interrupted iterations
+stress   [  62% ] 008/145 VUs  5m45.8s/9m20s  20.00 iters/s
+
+running (6m17.9s), 001/145 VUs, 5435 complete and 0 interrupted iterations
+stress   [  62% ] 001/145 VUs  5m46.8s/9m20s  20.00 iters/s
+
+running (6m18.9s), 005/145 VUs, 5451 complete and 0 interrupted iterations
+stress   [  62% ] 005/145 VUs  5m47.8s/9m20s  20.00 iters/s
+
+running (6m19.9s), 001/145 VUs, 5475 complete and 0 interrupted iterations
+stress   [  62% ] 001/145 VUs  5m48.8s/9m20s  20.00 iters/s
+
+running (6m16.8s), 001/145 VUs, 5495 complete and 0 interrupted iterations
+stress   [  62% ] 001/145 VUs  5m49.8s/9m20s  20.00 iters/s
+
+running (6m24.7s), 007/145 VUs, 5509 complete and 0 interrupted iterations
+stress   [  63% ] 007/145 VUs  5m50.8s/9m20s  20.16 iters/s
+
+running (6m25.7s), 000/145 VUs, 5536 complete and 0 interrupted iterations
+stress   [  63% ] 000/145 VUs  5m51.8s/9m20s  20.36 iters/s
+
+running (6m26.7s), 000/145 VUs, 5556 complete and 0 interrupted iterations
+stress   [  63% ] 001/145 VUs  5m52.8s/9m20s  20.57 iters/s
+
+running (6m27.7s), 000/145 VUs, 5577 complete and 0 interrupted iterations
+stress   [  63% ] 000/145 VUs  5m53.8s/9m20s  20.76 iters/s
+
+running (6m28.7s), 000/145 VUs, 5598 complete and 0 interrupted iterations
+stress   [  63% ] 000/145 VUs  5m54.8s/9m20s  20.96 iters/s
+
+running (6m29.7s), 008/145 VUs, 5611 complete and 0 interrupted iterations
+stress   [  64% ] 008/145 VUs  5m55.8s/9m20s  21.16 iters/s
+
+running (6m30.7s), 000/145 VUs, 5640 complete and 0 interrupted iterations
+stress   [  64% ] 000/145 VUs  5m56.8s/9m20s  21.36 iters/s
+
+running (6m31.7s), 001/145 VUs, 5661 complete and 0 interrupted iterations
+stress   [  64% ] 001/145 VUs  5m57.8s/9m20s  21.56 iters/s
+
+running (6m32.7s), 001/145 VUs, 5682 complete and 0 interrupted iterations
+stress   [  64% ] 001/145 VUs  5m58.8s/9m20s  21.76 iters/s
+
+running (6m33.7s), 000/145 VUs, 5705 complete and 0 interrupted iterations
+stress   [  64% ] 000/145 VUs  5m59.8s/9m20s  21.96 iters/s
+
+running (6m34.7s), 000/145 VUs, 5727 complete and 0 interrupted iterations
+stress   [  64% ] 000/145 VUs  6m00.8s/9m20s  22.00 iters/s
+
+running (6m35.7s), 000/145 VUs, 5749 complete and 0 interrupted iterations
+stress   [  65% ] 000/145 VUs  6m01.8s/9m20s  22.00 iters/s
+
+running (6m36.7s), 006/145 VUs, 5765 complete and 0 interrupted iterations
+stress   [  65% ] 006/145 VUs  6m02.8s/9m20s  22.00 iters/s
+
+running (6m37.7s), 007/145 VUs, 5786 complete and 0 interrupted iterations
+stress   [  65% ] 007/145 VUs  6m03.8s/9m20s  22.00 iters/s
+
+running (6m38.7s), 007/145 VUs, 5808 complete and 0 interrupted iterations
+stress   [  65% ] 007/145 VUs  6m04.8s/9m20s  22.00 iters/s
+
+running (6m39.7s), 011/145 VUs, 5826 complete and 0 interrupted iterations
+stress   [  65% ] 011/145 VUs  6m05.8s/9m20s  22.00 iters/s
+
+running (6m40.7s), 008/145 VUs, 5851 complete and 0 interrupted iterations
+stress   [  66% ] 008/145 VUs  6m06.8s/9m20s  22.00 iters/s
+
+running (6m41.7s), 009/145 VUs, 5872 complete and 0 interrupted iterations
+stress   [  66% ] 009/145 VUs  6m07.8s/9m20s  22.00 iters/s
+
+running (6m42.7s), 014/145 VUs, 5889 complete and 0 interrupted iterations
+stress   [  66% ] 014/145 VUs  6m08.8s/9m20s  22.00 iters/s
+
+running (6m43.7s), 017/145 VUs, 5908 complete and 0 interrupted iterations
+stress   [  66% ] 017/145 VUs  6m09.8s/9m20s  22.00 iters/s
+
+running (6m44.7s), 020/145 VUs, 5927 complete and 0 interrupted iterations
+stress   [  66% ] 020/145 VUs  6m10.8s/9m20s  22.00 iters/s
+
+running (6m45.7s), 035/145 VUs, 5934 complete and 0 interrupted iterations
+stress   [  66% ] 035/145 VUs  6m11.8s/9m20s  22.00 iters/s
+
+running (6m46.7s), 023/145 VUs, 5968 complete and 0 interrupted iterations
+stress   [  67% ] 023/145 VUs  6m12.8s/9m20s  22.00 iters/s
+
+running (6m47.7s), 036/145 VUs, 5977 complete and 0 interrupted iterations
+stress   [  67% ] 036/145 VUs  6m13.8s/9m20s  22.00 iters/s
+
+running (6m48.7s), 025/145 VUs, 6010 complete and 0 interrupted iterations
+stress   [  67% ] 025/145 VUs  6m14.8s/9m20s  22.00 iters/s
+
+running (6m49.7s), 034/145 VUs, 6023 complete and 0 interrupted iterations
+stress   [  67% ] 034/145 VUs  6m15.8s/9m20s  22.00 iters/s
+
+running (6m50.7s), 027/145 VUs, 6052 complete and 0 interrupted iterations
+stress   [  67% ] 027/145 VUs  6m16.8s/9m20s  22.00 iters/s
+
+running (6m51.7s), 029/145 VUs, 6072 complete and 0 interrupted iterations
+stress   [  67% ] 029/145 VUs  6m17.8s/9m20s  22.00 iters/s
+
+running (6m52.7s), 017/145 VUs, 6106 complete and 0 interrupted iterations
+stress   [  68% ] 017/145 VUs  6m18.8s/9m20s  22.00 iters/s
+
+running (6m49.6s), 022/145 VUs, 6123 complete and 0 interrupted iterations
+stress   [  68% ] 022/145 VUs  6m19.8s/9m20s  22.00 iters/s
+
+running (6m57.6s), 011/145 VUs, 6156 complete and 0 interrupted iterations
+stress   [  68% ] 011/145 VUs  6m20.8s/9m20s  22.00 iters/s
+
+running (6m58.6s), 018/145 VUs, 6171 complete and 0 interrupted iterations
+stress   [  68% ] 018/145 VUs  6m21.8s/9m20s  22.00 iters/s
+
+running (6m59.6s), 010/145 VUs, 6201 complete and 0 interrupted iterations
+stress   [  68% ] 010/145 VUs  6m22.8s/9m20s  22.00 iters/s
+
+running (7m00.6s), 014/145 VUs, 6219 complete and 0 interrupted iterations
+stress   [  69% ] 014/145 VUs  6m23.8s/9m20s  22.00 iters/s
+
+running (7m01.6s), 025/145 VUs, 6230 complete and 0 interrupted iterations
+stress   [  69% ] 025/145 VUs  6m24.8s/9m20s  22.00 iters/s
+
+running (7m02.6s), 016/145 VUs, 6261 complete and 0 interrupted iterations
+stress   [  69% ] 016/145 VUs  6m25.8s/9m20s  22.00 iters/s
+
+running (7m03.6s), 017/145 VUs, 6282 complete and 0 interrupted iterations
+stress   [  69% ] 017/145 VUs  6m26.8s/9m20s  22.00 iters/s
+
+running (7m04.6s), 017/145 VUs, 6304 complete and 0 interrupted iterations
+stress   [  69% ] 017/145 VUs  6m27.8s/9m20s  22.00 iters/s
+
+running (7m05.6s), 012/145 VUs, 6331 complete and 0 interrupted iterations
+stress   [  69% ] 012/145 VUs  6m28.8s/9m20s  22.00 iters/s
+
+running (7m06.6s), 001/145 VUs, 6364 complete and 0 interrupted iterations
+stress   [  70% ] 001/145 VUs  6m29.8s/9m20s  22.00 iters/s
+
+running (7m07.6s), 003/145 VUs, 6384 complete and 0 interrupted iterations
+stress   [  70% ] 003/145 VUs  6m30.8s/9m20s  22.00 iters/s
+
+running (7m08.6s), 000/145 VUs, 6409 complete and 0 interrupted iterations
+stress   [  70% ] 000/145 VUs  6m31.8s/9m20s  22.00 iters/s
+
+running (7m09.6s), 003/145 VUs, 6428 complete and 0 interrupted iterations
+stress   [  70% ] 003/145 VUs  6m32.8s/9m20s  22.00 iters/s
+
+running (7m10.6s), 000/145 VUs, 6453 complete and 0 interrupted iterations
+stress   [  70% ] 000/145 VUs  6m33.8s/9m20s  22.00 iters/s
+
+running (7m11.6s), 005/145 VUs, 6470 complete and 0 interrupted iterations
+stress   [  71% ] 005/145 VUs  6m34.8s/9m20s  22.00 iters/s
+
+running (7m12.6s), 001/145 VUs, 6496 complete and 0 interrupted iterations
+stress   [  71% ] 001/145 VUs  6m35.8s/9m20s  22.00 iters/s
+
+running (7m13.6s), 001/145 VUs, 6518 complete and 0 interrupted iterations
+stress   [  71% ] 001/145 VUs  6m36.8s/9m20s  22.00 iters/s
+
+running (7m14.6s), 002/145 VUs, 6539 complete and 0 interrupted iterations
+stress   [  71% ] 002/145 VUs  6m37.8s/9m20s  22.00 iters/s
+
+running (7m15.6s), 000/145 VUs, 6563 complete and 0 interrupted iterations
+stress   [  71% ] 000/145 VUs  6m38.8s/9m20s  22.00 iters/s
+
+running (7m16.6s), 010/145 VUs, 6575 complete and 0 interrupted iterations
+stress   [  71% ] 010/145 VUs  6m39.8s/9m20s  22.00 iters/s
+
+running (7m17.6s), 002/145 VUs, 6605 complete and 0 interrupted iterations
+stress   [  72% ] 002/145 VUs  6m40.8s/9m20s  22.00 iters/s
+
+running (7m18.6s), 008/145 VUs, 6621 complete and 0 interrupted iterations
+stress   [  72% ] 008/145 VUs  6m41.8s/9m20s  22.00 iters/s
+
+running (7m19.6s), 002/145 VUs, 6649 complete and 0 interrupted iterations
+stress   [  72% ] 002/145 VUs  6m42.8s/9m20s  22.00 iters/s
+
+running (7m20.6s), 007/145 VUs, 6666 complete and 0 interrupted iterations
+stress   [  72% ] 007/145 VUs  6m43.8s/9m20s  22.00 iters/s
+
+running (7m21.6s), 004/145 VUs, 6691 complete and 0 interrupted iterations
+stress   [  72% ] 004/145 VUs  6m44.8s/9m20s  22.00 iters/s
+
+running (7m22.6s), 004/145 VUs, 6713 complete and 0 interrupted iterations
+stress   [  72% ] 004/145 VUs  6m45.8s/9m20s  22.00 iters/s
+
+running (7m23.6s), 000/145 VUs, 6739 complete and 0 interrupted iterations
+stress   [  73% ] 000/145 VUs  6m46.8s/9m20s  22.00 iters/s
+
+running (7m24.6s), 000/145 VUs, 6761 complete and 0 interrupted iterations
+stress   [  73% ] 000/145 VUs  6m47.8s/9m20s  22.00 iters/s
+
+running (7m25.6s), 005/145 VUs, 6778 complete and 0 interrupted iterations
+stress   [  73% ] 005/145 VUs  6m48.8s/9m20s  22.00 iters/s
+
+running (7m22.4s), 010/145 VUs, 6795 complete and 0 interrupted iterations
+stress   [  73% ] 010/145 VUs  6m49.8s/9m20s  22.00 iters/s
+
+running (7m30.4s), 015/145 VUs, 6812 complete and 0 interrupted iterations
+stress   [  73% ] 015/145 VUs  6m50.8s/9m20s  22.00 iters/s
+
+running (7m31.4s), 011/145 VUs, 6838 complete and 0 interrupted iterations
+stress   [  74% ] 011/145 VUs  6m51.8s/9m20s  22.00 iters/s
+
+running (7m32.4s), 013/145 VUs, 6858 complete and 0 interrupted iterations
+stress   [  74% ] 013/145 VUs  6m52.8s/9m20s  22.00 iters/s
+
+running (7m33.4s), 010/145 VUs, 6883 complete and 0 interrupted iterations
+stress   [  74% ] 010/145 VUs  6m53.8s/9m20s  22.00 iters/s
+
+running (7m34.4s), 011/145 VUs, 6904 complete and 0 interrupted iterations
+stress   [  74% ] 011/145 VUs  6m54.8s/9m20s  22.00 iters/s
+
+running (7m35.4s), 010/145 VUs, 6927 complete and 0 interrupted iterations
+stress   [  74% ] 010/145 VUs  6m55.8s/9m20s  22.00 iters/s
+
+running (7m36.4s), 006/145 VUs, 6953 complete and 0 interrupted iterations
+stress   [  74% ] 006/145 VUs  6m56.8s/9m20s  22.00 iters/s
+
+running (7m37.4s), 005/145 VUs, 6976 complete and 0 interrupted iterations
+stress   [  75% ] 005/145 VUs  6m57.8s/9m20s  22.00 iters/s
+
+running (7m38.4s), 000/145 VUs, 7003 complete and 0 interrupted iterations
+stress   [  75% ] 000/145 VUs  6m58.8s/9m20s  22.00 iters/s
+
+running (7m39.4s), 006/145 VUs, 7019 complete and 0 interrupted iterations
+stress   [  75% ] 006/145 VUs  6m59.8s/9m20s  22.00 iters/s
+
+running (7m40.4s), 001/145 VUs, 7046 complete and 0 interrupted iterations
+stress   [  75% ] 001/145 VUs  7m00.8s/9m20s  22.16 iters/s
+
+running (7m41.4s), 010/145 VUs, 7060 complete and 0 interrupted iterations
+stress   [  75% ] 010/145 VUs  7m01.8s/9m20s  22.37 iters/s
+
+running (7m42.4s), 003/145 VUs, 7089 complete and 0 interrupted iterations
+stress   [  76% ] 003/145 VUs  7m02.8s/9m20s  22.56 iters/s
+
+running (7m43.4s), 011/145 VUs, 7104 complete and 0 interrupted iterations
+stress   [  76% ] 011/145 VUs  7m03.8s/9m20s  22.76 iters/s
+
+running (7m44.4s), 008/145 VUs, 7130 complete and 0 interrupted iterations
+stress   [  76% ] 008/145 VUs  7m04.8s/9m20s  22.97 iters/s
+
+running (7m45.4s), 013/145 VUs, 7148 complete and 0 interrupted iterations
+stress   [  76% ] 013/145 VUs  7m05.8s/9m20s  23.16 iters/s
+
+running (7m46.4s), 010/145 VUs, 7174 complete and 0 interrupted iterations
+stress   [  76% ] 010/145 VUs  7m06.8s/9m20s  23.36 iters/s
+
+running (7m47.4s), 024/145 VUs, 7183 complete and 0 interrupted iterations
+stress   [  76% ] 024/145 VUs  7m07.8s/9m20s  23.56 iters/s
+
+running (7m48.4s), 011/145 VUs, 7220 complete and 0 interrupted iterations
+stress   [  77% ] 011/145 VUs  7m08.8s/9m20s  23.76 iters/s
+
+running (7m49.4s), 026/145 VUs, 7229 complete and 0 interrupted iterations
+stress   [  77% ] 026/145 VUs  7m09.8s/9m20s  23.96 iters/s
+
+running (7m50.4s), 017/145 VUs, 7262 complete and 0 interrupted iterations
+stress   [  77% ] 017/145 VUs  7m10.8s/9m20s  24.00 iters/s
+
+running (7m51.4s), 035/145 VUs, 7268 complete and 0 interrupted iterations
+stress   [  77% ] 035/145 VUs  7m11.8s/9m20s  24.00 iters/s
+
+running (7m52.4s), 020/145 VUs, 7307 complete and 0 interrupted iterations
+stress   [  77% ] 020/145 VUs  7m12.8s/9m20s  24.00 iters/s
+
+running (7m53.4s), 040/145 VUs, 7311 complete and 0 interrupted iterations
+stress   [  77% ] 040/145 VUs  7m13.8s/9m20s  24.00 iters/s
+
+running (7m54.4s), 024/145 VUs, 7351 complete and 0 interrupted iterations
+stress   [  78% ] 024/145 VUs  7m14.8s/9m20s  24.00 iters/s
+
+running (7m55.4s), 041/145 VUs, 7358 complete and 0 interrupted iterations
+stress   [  78% ] 041/145 VUs  7m15.8s/9m20s  24.00 iters/s
+
+running (7m56.4s), 016/145 VUs, 7407 complete and 0 interrupted iterations
+stress   [  78% ] 016/145 VUs  7m16.8s/9m20s  24.00 iters/s
+
+running (7m57.4s), 039/145 VUs, 7408 complete and 0 interrupted iterations
+stress   [  78% ] 039/145 VUs  7m17.8s/9m20s  24.00 iters/s
+
+running (7m58.4s), 016/145 VUs, 7455 complete and 0 interrupted iterations
+stress   [  78% ] 016/145 VUs  7m18.8s/9m20s  24.00 iters/s
+
+running (7m55.3s), 034/145 VUs, 7461 complete and 0 interrupted iterations
+stress   [  79% ] 034/145 VUs  7m19.8s/9m20s  24.00 iters/s
+
+running (8m03.2s), 022/145 VUs, 7497 complete and 0 interrupted iterations
+stress   [  79% ] 022/145 VUs  7m20.8s/9m20s  24.00 iters/s
+
+running (8m04.2s), 021/145 VUs, 7522 complete and 0 interrupted iterations
+stress   [  79% ] 021/145 VUs  7m21.8s/9m20s  24.00 iters/s
+
+running (8m05.2s), 025/145 VUs, 7542 complete and 0 interrupted iterations
+stress   [  79% ] 025/145 VUs  7m22.8s/9m20s  24.00 iters/s
+
+running (8m06.2s), 044/145 VUs, 7547 complete and 0 interrupted iterations
+stress   [  79% ] 044/145 VUs  7m23.8s/9m20s  24.00 iters/s
+
+running (8m07.2s), 034/145 VUs, 7581 complete and 0 interrupted iterations
+stress   [  79% ] 034/145 VUs  7m24.8s/9m20s  24.00 iters/s
+
+running (8m08.2s), 055/145 VUs, 7584 complete and 0 interrupted iterations
+stress   [  80% ] 055/145 VUs  7m25.8s/9m20s  24.00 iters/s
+
+running (8m09.2s), 037/145 VUs, 7626 complete and 0 interrupted iterations
+stress   [  80% ] 037/145 VUs  7m26.8s/9m20s  24.00 iters/s
+
+running (8m10.2s), 055/145 VUs, 7632 complete and 0 interrupted iterations
+stress   [  80% ] 055/145 VUs  7m27.8s/9m20s  24.00 iters/s
+
+running (8m11.2s), 043/145 VUs, 7668 complete and 0 interrupted iterations
+stress   [  80% ] 043/145 VUs  7m28.8s/9m20s  24.00 iters/s
+
+running (8m12.2s), 057/145 VUs, 7678 complete and 0 interrupted iterations
+stress   [  80% ] 057/145 VUs  7m29.8s/9m20s  24.00 iters/s
+
+running (8m13.2s), 048/145 VUs, 7711 complete and 0 interrupted iterations
+stress   [  81% ] 048/145 VUs  7m30.8s/9m20s  24.00 iters/s
+
+running (8m14.2s), 057/145 VUs, 7726 complete and 0 interrupted iterations
+stress   [  81% ] 057/145 VUs  7m31.8s/9m20s  24.00 iters/s
+
+running (8m15.2s), 035/145 VUs, 7772 complete and 0 interrupted iterations
+stress   [  81% ] 035/145 VUs  7m32.8s/9m20s  24.00 iters/s
+
+running (8m16.2s), 052/145 VUs, 7779 complete and 0 interrupted iterations
+stress   [  81% ] 052/145 VUs  7m33.8s/9m20s  24.00 iters/s
+
+running (8m17.2s), 054/145 VUs, 7801 complete and 0 interrupted iterations
+stress   [  81% ] 054/145 VUs  7m34.8s/9m20s  24.00 iters/s
+
+running (8m18.2s), 051/145 VUs, 7828 complete and 0 interrupted iterations
+stress   [  81% ] 051/145 VUs  7m35.8s/9m20s  24.00 iters/s
+
+running (8m19.2s), 072/145 VUs, 7831 complete and 0 interrupted iterations
+stress   [  82% ] 072/145 VUs  7m36.8s/9m20s  24.00 iters/s
+
+running (8m20.2s), 053/145 VUs, 7874 complete and 0 interrupted iterations
+stress   [  82% ] 053/145 VUs  7m37.8s/9m20s  24.00 iters/s
+
+running (8m21.2s), 074/145 VUs, 7877 complete and 0 interrupted iterations
+stress   [  82% ] 074/145 VUs  7m38.8s/9m20s  24.00 iters/s
+
+running (8m22.2s), 057/145 VUs, 7918 complete and 0 interrupted iterations
+stress   [  82% ] 057/145 VUs  7m39.8s/9m20s  24.00 iters/s
+
+running (8m23.2s), 069/145 VUs, 7930 complete and 0 interrupted iterations
+stress   [  82% ] 069/145 VUs  7m40.8s/9m20s  24.00 iters/s
+
+running (8m24.2s), 093/145 VUs, 7930 complete and 0 interrupted iterations
+stress   [  82% ] 093/145 VUs  7m41.8s/9m20s  24.00 iters/s
+time="2026-12-13T13:53:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m25.2s), 103/145 VUs, 7944 complete and 0 interrupted iterations
+stress   [  83% ] 103/145 VUs  7m42.8s/9m20s  24.00 iters/s
+time="2026-12-13T13:53:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m26.2s), 108/145 VUs, 7963 complete and 0 interrupted iterations
+stress   [  83% ] 108/145 VUs  7m43.8s/9m20s  24.00 iters/s
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:32Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:32Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:32Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:32Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m27.2s), 095/145 VUs, 8000 complete and 0 interrupted iterations
+stress   [  83% ] 095/145 VUs  7m44.8s/9m20s  24.00 iters/s
+
+running (8m28.2s), 085/145 VUs, 8034 complete and 0 interrupted iterations
+stress   [  83% ] 085/145 VUs  7m45.8s/9m20s  24.00 iters/s
+
+running (8m29.2s), 075/145 VUs, 8068 complete and 0 interrupted iterations
+stress   [  83% ] 075/145 VUs  7m46.8s/9m20s  24.00 iters/s
+
+running (8m30.2s), 091/145 VUs, 8076 complete and 0 interrupted iterations
+stress   [  84% ] 091/145 VUs  7m47.8s/9m20s  24.00 iters/s
+
+running (8m31.2s), 074/145 VUs, 8117 complete and 0 interrupted iterations
+stress   [  84% ] 074/145 VUs  7m48.8s/9m20s  24.00 iters/s
+
+running (8m28.1s), 086/145 VUs, 8129 complete and 0 interrupted iterations
+stress   [  84% ] 086/145 VUs  7m49.8s/9m20s  24.00 iters/s
+
+running (8m36.0s), 069/145 VUs, 8170 complete and 0 interrupted iterations
+stress   [  84% ] 069/145 VUs  7m50.8s/9m20s  24.00 iters/s
+
+running (8m37.0s), 069/145 VUs, 8194 complete and 0 interrupted iterations
+stress   [  84% ] 069/145 VUs  7m51.8s/9m20s  24.00 iters/s
+
+running (8m38.0s), 093/145 VUs, 8194 complete and 0 interrupted iterations
+stress   [  84% ] 093/145 VUs  7m52.8s/9m20s  24.00 iters/s
+
+running (8m39.0s), 067/145 VUs, 8244 complete and 0 interrupted iterations
+stress   [  85% ] 067/145 VUs  7m53.8s/9m20s  24.00 iters/s
+
+running (8m40.0s), 081/145 VUs, 8254 complete and 0 interrupted iterations
+stress   [  85% ] 081/145 VUs  7m54.8s/9m20s  24.00 iters/s
+
+running (8m41.0s), 068/145 VUs, 8291 complete and 0 interrupted iterations
+stress   [  85% ] 068/145 VUs  7m55.8s/9m20s  24.00 iters/s
+
+running (8m42.0s), 067/145 VUs, 8316 complete and 0 interrupted iterations
+stress   [  85% ] 067/145 VUs  7m56.8s/9m20s  24.00 iters/s
+
+running (8m43.0s), 091/145 VUs, 8316 complete and 0 interrupted iterations
+stress   [  85% ] 091/145 VUs  7m57.8s/9m20s  24.00 iters/s
+
+running (8m44.0s), 062/145 VUs, 8369 complete and 0 interrupted iterations
+stress   [  86% ] 062/145 VUs  7m58.8s/9m20s  24.00 iters/s
+
+running (8m45.0s), 082/145 VUs, 8373 complete and 0 interrupted iterations
+stress   [  86% ] 082/145 VUs  7m59.8s/9m20s  24.00 iters/s
+
+running (8m46.0s), 074/145 VUs, 8405 complete and 0 interrupted iterations
+stress   [  86% ] 074/145 VUs  8m00.8s/9m20s  24.00 iters/s
+
+running (8m47.0s), 070/145 VUs, 8433 complete and 0 interrupted iterations
+stress   [  86% ] 070/145 VUs  8m01.8s/9m20s  24.00 iters/s
+
+running (8m48.0s), 094/145 VUs, 8433 complete and 0 interrupted iterations
+stress   [  86% ] 094/145 VUs  8m02.8s/9m20s  24.00 iters/s
+
+running (8m49.0s), 105/145 VUs, 8446 complete and 0 interrupted iterations
+stress   [  86% ] 105/145 VUs  8m03.8s/9m20s  24.00 iters/s
+
+running (8m50.0s), 088/145 VUs, 8487 complete and 0 interrupted iterations
+stress   [  87% ] 088/145 VUs  8m04.8s/9m20s  24.00 iters/s
+
+running (8m51.0s), 110/145 VUs, 8489 complete and 0 interrupted iterations
+stress   [  87% ] 110/145 VUs  8m05.8s/9m20s  24.00 iters/s
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m52.0s), 120/145 VUs, 8503 complete and 0 interrupted iterations
+stress   [  87% ] 120/145 VUs  8m06.8s/9m20s  24.00 iters/s
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m53.0s), 116/145 VUs, 8531 complete and 0 interrupted iterations
+stress   [  87% ] 116/145 VUs  8m07.8s/9m20s  24.00 iters/s
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:53:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m54.0s), 104/145 VUs, 8567 complete and 0 interrupted iterations
+stress   [  87% ] 104/145 VUs  8m08.8s/9m20s  24.00 iters/s
+
+running (8m55.0s), 089/145 VUs, 8606 complete and 0 interrupted iterations
+stress   [  87% ] 089/145 VUs  8m09.8s/9m20s  24.00 iters/s
+
+running (8m56.0s), 089/145 VUs, 8630 complete and 0 interrupted iterations
+stress   [  88% ] 089/145 VUs  8m10.8s/9m20s  24.16 iters/s
+
+running (8m57.0s), 107/145 VUs, 8636 complete and 0 interrupted iterations
+stress   [  88% ] 107/145 VUs  8m11.8s/9m20s  24.36 iters/s
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m58.0s), 113/145 VUs, 8655 complete and 0 interrupted iterations
+stress   [  88% ] 113/145 VUs  8m12.8s/9m20s  24.56 iters/s
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (8m59.0s), 111/145 VUs, 8681 complete and 0 interrupted iterations
+stress   [  88% ] 111/145 VUs  8m13.8s/9m20s  24.76 iters/s
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m00.0s), 098/145 VUs, 8719 complete and 0 interrupted iterations
+stress   [  88% ] 098/145 VUs  8m14.8s/9m20s  24.96 iters/s
+
+running (9m01.0s), 082/145 VUs, 8760 complete and 0 interrupted iterations
+stress   [  89% ] 082/145 VUs  8m15.8s/9m20s  25.16 iters/s
+
+running (9m02.0s), 106/145 VUs, 8762 complete and 0 interrupted iterations
+stress   [  89% ] 106/145 VUs  8m16.8s/9m20s  25.37 iters/s
+
+running (9m03.0s), 112/145 VUs, 8781 complete and 0 interrupted iterations
+stress   [  89% ] 112/145 VUs  8m17.8s/9m20s  25.56 iters/s
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m04.0s), 122/145 VUs, 8797 complete and 0 interrupted iterations
+stress   [  89% ] 122/145 VUs  8m18.8s/9m20s  25.76 iters/s
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m00.9s), 108/145 VUs, 8837 complete and 0 interrupted iterations
+stress   [  89% ] 108/145 VUs  8m19.8s/9m20s  25.97 iters/s
+time="2026-12-13T13:54:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m08.9s), 122/145 VUs, 8849 complete and 0 interrupted iterations
+stress   [  89% ] 122/145 VUs  8m20.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:15Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m09.9s), 110/145 VUs, 8887 complete and 0 interrupted iterations
+stress   [  90% ] 110/145 VUs  8m21.8s/9m20s  26.00 iters/s
+
+running (9m10.9s), 123/145 VUs, 8900 complete and 0 interrupted iterations
+stress   [  90% ] 123/145 VUs  8m22.8s/9m20s  26.00 iters/s
+
+running (9m11.9s), 102/145 VUs, 8947 complete and 0 interrupted iterations
+stress   [  90% ] 102/145 VUs  8m23.8s/9m20s  26.00 iters/s
+
+running (9m12.9s), 114/145 VUs, 8961 complete and 0 interrupted iterations
+stress   [  90% ] 114/145 VUs  8m24.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:18Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:18Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:18Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:18Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:18Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:18Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:18Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m13.9s), 121/145 VUs, 8980 complete and 0 interrupted iterations
+stress   [  90% ] 121/145 VUs  8m25.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m14.9s), 090/145 VUs, 9037 complete and 0 interrupted iterations
+stress   [  91% ] 090/145 VUs  8m26.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m15.9s), 105/145 VUs, 9048 complete and 0 interrupted iterations
+stress   [  91% ] 105/145 VUs  8m27.8s/9m20s  26.00 iters/s
+
+running (9m16.9s), 097/145 VUs, 9082 complete and 0 interrupted iterations
+stress   [  91% ] 097/145 VUs  8m28.8s/9m20s  26.00 iters/s
+
+running (9m17.9s), 103/145 VUs, 9102 complete and 0 interrupted iterations
+stress   [  91% ] 103/145 VUs  8m29.8s/9m20s  26.00 iters/s
+
+running (9m18.9s), 119/145 VUs, 9112 complete and 0 interrupted iterations
+stress   [  91% ] 119/145 VUs  8m30.8s/9m20s  26.00 iters/s
+
+running (9m19.9s), 098/145 VUs, 9159 complete and 0 interrupted iterations
+stress   [  91% ] 098/145 VUs  8m31.8s/9m20s  26.00 iters/s
+
+running (9m20.9s), 117/145 VUs, 9166 complete and 0 interrupted iterations
+stress   [  92% ] 117/145 VUs  8m32.8s/9m20s  26.00 iters/s
+
+running (9m21.9s), 090/145 VUs, 9219 complete and 0 interrupted iterations
+stress   [  92% ] 090/145 VUs  8m33.8s/9m20s  26.00 iters/s
+
+running (9m22.9s), 095/145 VUs, 9240 complete and 0 interrupted iterations
+stress   [  92% ] 095/145 VUs  8m34.8s/9m20s  26.00 iters/s
+
+running (9m23.9s), 121/145 VUs, 9240 complete and 0 interrupted iterations
+stress   [  92% ] 121/145 VUs  8m35.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:29Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:29Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:29Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:29Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:29Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:29Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:29Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m24.9s), 130/145 VUs, 9257 complete and 0 interrupted iterations
+stress   [  92% ] 130/145 VUs  8m36.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:30Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m25.9s), 130/145 VUs, 9283 complete and 0 interrupted iterations
+stress   [  92% ] 130/145 VUs  8m37.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:31Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m26.9s), 108/145 VUs, 9331 complete and 0 interrupted iterations
+stress   [  93% ] 108/145 VUs  8m38.8s/9m20s  26.00 iters/s
+
+running (9m27.9s), 108/145 VUs, 9357 complete and 0 interrupted iterations
+stress   [  93% ] 108/145 VUs  8m39.8s/9m20s  26.00 iters/s
+
+running (9m28.9s), 118/145 VUs, 9373 complete and 0 interrupted iterations
+stress   [  93% ] 118/145 VUs  8m40.8s/9m20s  26.00 iters/s
+
+running (9m29.9s), 129/145 VUs, 9388 complete and 0 interrupted iterations
+stress   [  93% ] 129/145 VUs  8m41.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:35Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m30.9s), 108/145 VUs, 9435 complete and 0 interrupted iterations
+stress   [  93% ] 108/145 VUs  8m42.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:36Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:37Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:37Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m31.9s), 111/145 VUs, 9458 complete and 0 interrupted iterations
+stress   [  94% ] 111/145 VUs  8m43.8s/9m20s  26.00 iters/s
+
+running (9m32.9s), 092/145 VUs, 9503 complete and 0 interrupted iterations
+stress   [  94% ] 092/145 VUs  8m44.8s/9m20s  26.00 iters/s
+
+running (9m33.9s), 117/145 VUs, 9504 complete and 0 interrupted iterations
+stress   [  94% ] 117/145 VUs  8m45.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m34.9s), 130/145 VUs, 9517 complete and 0 interrupted iterations
+stress   [  94% ] 130/145 VUs  8m46.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:40Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m35.9s), 130/145 VUs, 9543 complete and 0 interrupted iterations
+stress   [  94% ] 130/145 VUs  8m47.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:41Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m36.9s), 115/145 VUs, 9584 complete and 0 interrupted iterations
+stress   [  94% ] 115/145 VUs  8m48.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:42Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:42Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:42Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:42Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:42Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:42Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:42Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:43Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:43Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:43Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:43Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m33.7s), 129/145 VUs, 9596 complete and 0 interrupted iterations
+stress   [  95% ] 129/145 VUs  8m49.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:46Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m41.7s), 116/145 VUs, 9635 complete and 0 interrupted iterations
+stress   [  95% ] 116/145 VUs  8m50.8s/9m20s  26.00 iters/s
+
+running (9m42.7s), 121/145 VUs, 9656 complete and 0 interrupted iterations
+stress   [  95% ] 121/145 VUs  8m51.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:48Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m43.7s), 130/145 VUs, 9673 complete and 0 interrupted iterations
+stress   [  95% ] 130/145 VUs  8m52.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:49Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:50Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m44.7s), 094/145 VUs, 9735 complete and 0 interrupted iterations
+stress   [  95% ] 094/145 VUs  8m53.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:50Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:50Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:50Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+
+running (9m45.7s), 113/145 VUs, 9742 complete and 0 interrupted iterations
+stress   [  96% ] 113/145 VUs  8m54.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:51Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:52Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:52Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:52Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m46.7s), 088/145 VUs, 9793 complete and 0 interrupted iterations
+stress   [  96% ] 088/145 VUs  8m55.8s/9m20s  26.00 iters/s
+
+running (9m47.7s), 092/145 VUs, 9815 complete and 0 interrupted iterations
+stress   [  96% ] 092/145 VUs  8m56.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m48.7s), 116/145 VUs, 9817 complete and 0 interrupted iterations
+stress   [  96% ] 116/145 VUs  8m57.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:54Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m49.7s), 098/145 VUs, 9861 complete and 0 interrupted iterations
+stress   [  96% ] 098/145 VUs  8m58.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:55Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m50.7s), 114/145 VUs, 9871 complete and 0 interrupted iterations
+stress   [  96% ] 114/145 VUs  8m59.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:56Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:56Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:56Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m51.7s), 121/145 VUs, 9890 complete and 0 interrupted iterations
+stress   [  97% ] 121/145 VUs  9m00.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:57Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m52.7s), 098/145 VUs, 9939 complete and 0 interrupted iterations
+stress   [  97% ] 098/145 VUs  9m01.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:58Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m53.7s), 103/145 VUs, 9960 complete and 0 interrupted iterations
+stress   [  97% ] 103/145 VUs  9m02.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:54:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:54:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m54.7s), 106/145 VUs, 9983 complete and 0 interrupted iterations
+stress   [  97% ] 106/145 VUs  9m03.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m55.7s), 109/145 VUs, 10006 complete and 0 interrupted iterations
+stress   [  97% ] 109/145 VUs  9m04.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m56.7s), 082/145 VUs, 10059 complete and 0 interrupted iterations
+stress   [  97% ] 082/145 VUs  9m05.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m57.7s), 094/145 VUs, 10073 complete and 0 interrupted iterations
+stress   [  98% ] 094/145 VUs  9m06.8s/9m20s  26.00 iters/s
+
+running (9m58.7s), 082/145 VUs, 10111 complete and 0 interrupted iterations
+stress   [  98% ] 082/145 VUs  9m07.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:04Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (9m59.7s), 088/145 VUs, 10131 complete and 0 interrupted iterations
+stress   [  98% ] 088/145 VUs  9m08.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m00.7s), 092/145 VUs, 10153 complete and 0 interrupted iterations
+stress   [  98% ] 092/145 VUs  9m09.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m01.7s), 095/145 VUs, 10176 complete and 0 interrupted iterations
+stress   [  98% ] 095/145 VUs  9m10.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m02.7s), 102/145 VUs, 10195 complete and 0 interrupted iterations
+stress   [  99% ] 102/145 VUs  9m11.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+
+running (10m03.7s), 094/145 VUs, 10229 complete and 0 interrupted iterations
+stress   [  99% ] 094/145 VUs  9m12.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m04.7s), 067/145 VUs, 10282 complete and 0 interrupted iterations
+stress   [  99% ] 067/145 VUs  9m13.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+
+running (10m05.7s), 077/145 VUs, 10298 complete and 0 interrupted iterations
+stress   [  99% ] 077/145 VUs  9m14.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:11Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:12Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:12Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m06.7s), 092/145 VUs, 10309 complete and 0 interrupted iterations
+stress   [  99% ] 092/145 VUs  9m15.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:12Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:12Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:12Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m07.7s), 100/145 VUs, 10327 complete and 0 interrupted iterations
+stress   [  99% ] 100/145 VUs  9m16.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:13Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m08.7s), 100/145 VUs, 10353 complete and 0 interrupted iterations
+stress   [ 100% ] 100/145 VUs  9m17.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:14Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:15Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:15Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:15Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m09.7s), 097/145 VUs, 10382 complete and 0 interrupted iterations
+stress   [ 100% ] 097/145 VUs  9m18.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:15Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:12Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m06.6s), 084/145 VUs, 10421 complete and 0 interrupted iterations
+stress   [ 100% ] 084/145 VUs  9m19.8s/9m20s  26.00 iters/s
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": dial tcp 10.96.129.105:8080: connect: connection refused"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:19Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m14.5s), 047/145 VUs, 10462 complete and 0 interrupted iterations
+stress ↓ [ 100% ] 085/145 VUs  9m20s  26.00 iters/s
+time="2026-12-13T13:55:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:20Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m15.5s), 024/145 VUs, 10485 complete and 0 interrupted iterations
+stress ↓ [ 100% ] 085/145 VUs  9m20s  26.00 iters/s
+time="2026-12-13T13:55:21Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:22Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+running (10m16.5s), 014/145 VUs, 10495 complete and 0 interrupted iterations
+stress ↓ [ 100% ] 085/145 VUs  9m20s  26.00 iters/s
+time="2026-12-13T13:55:22Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-13T13:55:22Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+
+== k6 stress  testid=20261213T134457Z-stress
+target    http://web-portal.prod.svc.cluster.local:8080/
+run       617s, 10509 requests (17.04/s), dropped iterations 0
+latency   avg 1.31s  med 186ms  p90 4.42s  p95 5.00s  p99 7.59s  max 11.09s
+success   order list visible 81.40% (8554 of 10509)
+failed    1955: network 555, http_status 0, upstream_error 1400, unexpected_body 0
+checks    status 200 9954/10509, order list visible 8554/10509
+
+phase       requests  req/s   p95       visible   SLO
+12rps       720       12.00   1.57s     100.00%   FAIL
+14rps       840       14.00   259ms     100.00%   ok
+16rps       960       16.00   227ms     100.00%   ok
+18rps       1080      18.00   495ms     100.00%   ok
+20rps       1200      20.00   380ms     100.00%   ok
+22rps       1320      22.00   1.84s     100.00%   FAIL
+24rps       1440      24.00   5.84s     60.97%    FAIL
+26rps       1559      25.98   7.45s     26.49%    FAIL
+
+thresholds
+  ok    dropped_iterations                          count==0
+  FAIL  http_req_duration                           p(95)<500
+  FAIL  http_req_duration{phase:12rps}              p(95)<500
+  ok    http_req_duration{phase:14rps}              p(95)<500
+  ok    http_req_duration{phase:16rps}              p(95)<500
+  ok    http_req_duration{phase:18rps}              p(95)<500
+  ok    http_req_duration{phase:20rps}              p(95)<500
+  FAIL  http_req_duration{phase:22rps}              p(95)<500
+  FAIL  http_req_duration{phase:24rps}              p(95)<500
+  FAIL  http_req_duration{phase:26rps}              p(95)<500
+  FAIL  order_list_visible                          rate>=0.99
+  ok    order_list_visible{phase:12rps}             rate>=0.99
+  ok    order_list_visible{phase:14rps}             rate>=0.99
+  ok    order_list_visible{phase:16rps}             rate>=0.99
+  ok    order_list_visible{phase:18rps}             rate>=0.99
+  ok    order_list_visible{phase:20rps}             rate>=0.99
+  ok    order_list_visible{phase:22rps}             rate>=0.99
+  FAIL  order_list_visible{phase:24rps}             rate>=0.99
+  FAIL  order_list_visible{phase:26rps}             rate>=0.99
+
+RESULT: FAIL (8 of 19 thresholds crossed)
+K6_SUMMARY_JSON_BEGIN
+{
+  "scenario": "stress",
+  "testid": "20261213T134457Z-stress",
+  "target": "http://web-portal.prod.svc.cluster.local:8080/",
+  "finishedAt": "2026-12-13T13:55:22.310Z",
+  "passed": false,
+  "slo": {
+    "p95Ms": 500,
+    "orderListVisible": 0.99
+  },
+  "params": {
+    "timeoutS": 5,
+    "steps": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "rampS": 10,
+    "stepS": 60,
+    "vus": 145
+  },
+  "durationS": 616.796355082,
+  "requests": 10509,
+  "rps": 17.038038427777156,
+  "droppedIterations": 0,
+  "latencyMs": {
+    "avg": 1306.4755033899507,
+    "med": 185.604019,
+    "p90": 4417.101656600004,
+    "p95": 5000.3189738,
+    "p99": 7594.579956720001,
+    "max": 11090.606895
+  },
+  "orderListVisible": {
+    "rate": 0.8139689789704063,
+    "passes": 8554,
+    "fails": 1955
+  },
+  "failures": {
+    "network": 555,
+    "http_status": 0,
+    "upstream_error": 1400,
+    "unexpected_body": 0
+  },
+  "checks": [
+    {
+      "name": "status 200",
+      "passes": 9954,
+      "fails": 555
+    },
+    {
+      "name": "order list visible",
+      "passes": 8554,
+      "fails": 1955
+    }
+  ],
+  "breakdown": [
+    {
+      "phase": "12rps",
+      "seconds": 60,
+      "requests": 720,
+      "rps": 12,
+      "p95Ms": 1565.6878558999997,
+      "orderListVisible": 1,
+      "failed": 0,
+      "ok": false
+    },
+    {
+      "phase": "14rps",
+      "seconds": 60,
+      "requests": 840,
+      "rps": 14,
+      "p95Ms": 258.66670169999986,
+      "orderListVisible": 1,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "phase": "16rps",
+      "seconds": 60,
+      "requests": 960,
+      "rps": 16,
+      "p95Ms": 227.48801114999983,
+      "orderListVisible": 1,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "phase": "18rps",
+      "seconds": 60,
+      "requests": 1080,
+      "rps": 18,
+      "p95Ms": 494.72779284999996,
+      "orderListVisible": 1,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "phase": "20rps",
+      "seconds": 60,
+      "requests": 1200,
+      "rps": 20,
+      "p95Ms": 379.5353533,
+      "orderListVisible": 1,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "phase": "22rps",
+      "seconds": 60,
+      "requests": 1320,
+      "rps": 22,
+      "p95Ms": 1836.4460459999998,
+      "orderListVisible": 1,
+      "failed": 0,
+      "ok": false
+    },
+    {
+      "phase": "24rps",
+      "seconds": 60,
+      "requests": 1440,
+      "rps": 24,
+      "p95Ms": 5843.33705395,
+      "orderListVisible": 0.6097222222222223,
+      "failed": 562,
+      "ok": false
+    },
+    {
+      "phase": "26rps",
+      "seconds": 60,
+      "requests": 1559,
+      "rps": 25.983333333333334,
+      "p95Ms": 7450.006316,
+      "orderListVisible": 0.2649134060295061,
+      "failed": 1146,
+      "ok": false
+time="2026-12-13T13:55:22Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{phase:12rps}, http_req_duration{phase:22rps}, http_req_duration{phase:24rps}, http_req_duration{phase:26rps}, order_list_visible, order_list_visible{phase:24rps}, order_list_visible{phase:26rps}' have been crossed"
+    }
+  ],
+  "thresholds": [
+    {
+      "metric": "dropped_iterations",
+      "threshold": "count==0",
+      "ok": true
+    },
+    {
+      "metric": "http_req_duration",
+      "threshold": "p(95)<500",
+      "ok": false
+    },
+    {
+      "metric": "http_req_duration{phase:12rps}",
+      "threshold": "p(95)<500",
+      "ok": false
+    },
+    {
+      "metric": "http_req_duration{phase:14rps}",
+      "threshold": "p(95)<500",
+      "ok": true
+    },
+    {
+      "metric": "http_req_duration{phase:16rps}",
+      "threshold": "p(95)<500",
+      "ok": true
+    },
+    {
+      "metric": "http_req_duration{phase:18rps}",
+      "threshold": "p(95)<500",
+      "ok": true
+    },
+    {
+      "metric": "http_req_duration{phase:20rps}",
+      "threshold": "p(95)<500",
+      "ok": true
+    },
+    {
+      "metric": "http_req_duration{phase:22rps}",
+      "threshold": "p(95)<500",
+      "ok": false
+    },
+    {
+      "metric": "http_req_duration{phase:24rps}",
+      "threshold": "p(95)<500",
+      "ok": false
+    },
+    {
+      "metric": "http_req_duration{phase:26rps}",
+      "threshold": "p(95)<500",
+      "ok": false
+    },
+    {
+      "metric": "order_list_visible",
+      "threshold": "rate>=0.99",
+      "ok": false
+    },
+    {
+      "metric": "order_list_visible{phase:12rps}",
+      "threshold": "rate>=0.99",
+      "ok": true
+    },
+    {
+      "metric": "order_list_visible{phase:14rps}",
+      "threshold": "rate>=0.99",
+      "ok": true
+    },
+    {
+      "metric": "order_list_visible{phase:16rps}",
+      "threshold": "rate>=0.99",
+      "ok": true
+    },
+    {
+      "metric": "order_list_visible{phase:18rps}",
+      "threshold": "rate>=0.99",
+      "ok": true
+    },
+    {
+      "metric": "order_list_visible{phase:20rps}",
+      "threshold": "rate>=0.99",
+      "ok": true
+    },
+    {
+      "metric": "order_list_visible{phase:22rps}",
+      "threshold": "rate>=0.99",
+      "ok": true
+    },
+    {
+      "metric": "order_list_visible{phase:24rps}",
+      "threshold": "rate>=0.99",
+      "ok": false
+    },
+    {
+      "metric": "order_list_visible{phase:26rps}",
+      "threshold": "rate>=0.99",
+      "ok": false
+    }
+  ],
+  "k6": {
+    "metrics": {
+      "http_req_failed": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 0.052811875535255494,
+          "passes": 555,
+          "fails": 9954
+        }
+      },
+      "dropped_iterations": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 0,
+          "rate": 0
+        },
+        "thresholds": {
+          "count==0": {
+            "ok": true
+          }
+        }
+      },
+      "order_list_visible{phase:16rps}": {
+        "values": {
+          "rate": 1,
+          "passes": 960,
+          "fails": 0
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": true
+          }
+        },
+        "type": "rate",
+        "contains": "default"
+      },
+      "http_req_blocked": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "count": 10509,
+          "avg": 17.728388571985914,
+          "min": 0,
+          "med": 0.270054,
+          "p(90)": 0.3905236,
+          "p(95)": 0.4400084,
+          "p(99)": 0.7903514000000004,
+          "max": 10055.603246
+        }
+      },
+      "order_list_visible{phase:14rps}": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 1,
+          "passes": 840,
+          "fails": 0
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_duration{phase:24rps}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "max": 10287.916587,
+          "count": 1440,
+          "avg": 3060.4904205590306,
+          "min": 129.702787,
+          "med": 3065.182121,
+          "p(90)": 5000.2924448,
+          "p(95)": 5843.33705395,
+          "p(99)": 6722.674585449998
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": false
+          }
+        }
+      },
+      "http_req_duration{phase:16rps}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(95)": 227.48801114999983,
+          "p(99)": 353.4137231299997,
+          "max": 7198.095576,
+          "count": 960,
+          "avg": 72.00148009583336,
+          "min": 15.609982,
+          "med": 20.134183,
+          "p(90)": 136.0505779
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": true
+          }
+        }
+      },
+      "order_list_visible{phase:26rps}": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 0.2649134060295061,
+          "passes": 413,
+          "fails": 1146
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": false
+          }
+        }
+      },
+      "iterations": {
+        "contains": "default",
+        "values": {
+          "count": 10509,
+          "rate": 17.038038427777156
+        },
+        "type": "counter"
+      },
+      "http_reqs": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 10509,
+          "rate": 17.038038427777156
+        }
+      },
+      "http_req_duration": {
+        "contains": "time",
+        "values": {
+          "count": 10509,
+          "avg": 1306.4755033899507,
+          "min": 0,
+          "med": 185.604019,
+          "p(90)": 4417.101656600004,
+          "p(95)": 5000.3189738,
+          "p(99)": 7594.579956720001,
+          "max": 11090.606895
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": false
+          }
+        },
+        "type": "trend"
+      },
+      "http_req_duration{phase:26rps}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(95)": 7450.006316,
+          "p(99)": 7823.93467866,
+          "max": 10618.632196,
+          "count": 1559,
+          "avg": 4047.7316794708167,
+          "min": 0,
+          "med": 4074.274405,
+          "p(90)": 5553.3867456
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": false
+          }
+        }
+      },
+      "http_req_connecting": {
+        "values": {
+          "med": 0.17138,
+          "p(90)": 0.2532308,
+          "p(95)": 0.2846958,
+          "p(99)": 0.5334909600000014,
+          "max": 10055.492675,
+          "count": 10509,
+          "avg": 17.643169843372352,
+          "min": 0
+        },
+        "type": "trend",
+        "contains": "time"
+      },
+      "checks": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "fails": 2510,
+          "rate": 0.8805785517175754,
+          "passes": 18508
+        }
+      },
+      "order_list_visible{phase:22rps}": {
+        "values": {
+          "rate": 1,
+          "passes": 1320,
+          "fails": 0
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": true
+          }
+        },
+        "type": "rate",
+        "contains": "default"
+      },
+      "http_req_waiting": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "max": 11090.452322,
+          "count": 10509,
+          "avg": 1305.8541278671632,
+          "min": 0,
+          "med": 183.806575,
+          "p(90)": 4414.314992200002,
+          "p(95)": 5000.2763398,
+          "p(99)": 7594.406752040001
+        }
+      },
+      "http_req_duration{expected_response:true}": {
+        "values": {
+          "med": 149.127104,
+          "p(90)": 3934.6227046000017,
+          "p(95)": 4572.8387153,
+          "p(99)": 7348.370918379999,
+          "max": 11090.606895,
+          "count": 9954,
+          "avg": 1126.4151246995173,
+          "min": 0.171591
+        },
+        "type": "trend",
+        "contains": "time"
+      },
+      "failed_network": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 555,
+          "rate": 0.8998107648126674
+        }
+      },
+      "data_received": {
+        "type": "counter",
+        "contains": "data",
+        "values": {
+          "count": 88719048,
+          "rate": 143838.4764582554
+        }
+      },
+      "order_list_visible{phase:24rps}": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 0.6097222222222223,
+          "passes": 878,
+          "fails": 562
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": false
+          }
+        }
+      },
+      "http_req_duration{phase:18rps}": {
+        "contains": "time",
+        "values": {
+          "avg": 132.89984884629604,
+          "min": 15.868895,
+          "med": 22.867987499999998,
+          "p(90)": 378.9070838,
+          "p(95)": 494.72779284999996,
+          "p(99)": 656.0035239400003,
+          "max": 7141.547515,
+          "count": 1080
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": true
+          }
+        },
+        "type": "trend"
+      },
+      "http_req_duration{phase:20rps}": {
+        "thresholds": {
+          "p(95)<500": {
+            "ok": true
+          }
+        },
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "min": 15.875636,
+          "med": 22.994169,
+          "p(90)": 323.95555770000004,
+          "p(95)": 379.5353533,
+          "p(99)": 517.28729498,
+          "max": 6974.701724,
+          "count": 1200,
+          "avg": 101.24940766500006
+        }
+      },
+      "http_req_tls_handshaking": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "min": 0,
+          "med": 0,
+          "p(90)": 0,
+          "p(95)": 0,
+          "p(99)": 0,
+          "max": 0,
+          "count": 10509,
+          "avg": 0
+        }
+      },
+      "http_req_duration{phase:14rps}": {
+        "values": {
+          "count": 840,
+          "avg": 84.68642131071432,
+          "min": 15.873876,
+          "med": 21.9516885,
+          "p(90)": 166.8077929,
+          "p(95)": 258.66670169999986,
+          "p(99)": 484.91185951000006,
+          "max": 7333.708118
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": true
+          }
+        },
+        "type": "trend",
+        "contains": "time"
+      },
+      "http_req_sending": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "med": 0.03958,
+          "p(90)": 0.060194000000000004,
+          "p(95)": 0.068096,
+          "p(99)": 0.10222556000000001,
+          "max": 1.43045,
+          "count": 10509,
+          "avg": 0.043215608335712315,
+          "min": 0
+        }
+      },
+      "iteration_duration": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(99)": 5001.147500960001,
+          "max": 5014.006424,
+          "count": 10509,
+          "avg": 1215.10885309525,
+          "min": 0.48464,
+          "med": 198.662348,
+          "p(90)": 4279.3523000000005,
+          "p(95)": 5000.3535448
+        }
+      },
+      "vus_max": {
+        "type": "gauge",
+        "contains": "default",
+        "values": {
+          "value": 145,
+          "min": 145,
+          "max": 145
+        }
+      },
+      "failed_upstream_error": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 1400,
+          "rate": 2.26979292024817
+        }
+      },
+      "order_list_visible{phase:18rps}": {
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": true
+          }
+        },
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 1,
+          "passes": 1080,
+          "fails": 0
+        }
+      },
+      "data_sent": {
+        "type": "counter",
+        "contains": "data",
+        "values": {
+          "count": 992076,
+          "rate": 1608.433629391517
+        }
+      },
+      "order_list_visible": {
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": false
+          }
+        },
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 0.8139689789704063,
+          "passes": 8554,
+          "fails": 1955
+        }
+      },
+      "vus": {
+        "type": "gauge",
+        "contains": "default",
+        "values": {
+          "value": 14,
+          "min": 0,
+          "max": 130
+        }
+      },
+      "order_list_visible{phase:20rps}": {
+        "values": {
+          "rate": 1,
+          "passes": 1200,
+          "fails": 0
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": true
+          }
+        },
+        "type": "rate",
+        "contains": "default"
+      },
+      "http_req_duration{phase:12rps}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "med": 39.617947,
+          "p(90)": 1232.6648005,
+          "p(95)": 1565.6878558999997,
+          "p(99)": 2315.1762722899816,
+          "max": 3285.868171,
+          "count": 720,
+          "avg": 312.5360722805553,
+          "min": 0.189614
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": false
+          }
+        }
+      },
+      "order_list_visible{phase:12rps}": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "fails": 0,
+          "rate": 1,
+          "passes": 720
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": true
+          }
+        }
+      },
+      "http_req_receiving": {
+        "values": {
+          "max": 190.447418,
+          "count": 10509,
+          "avg": 0.5781599144542791,
+          "min": 0,
+          "med": 0.116012,
+          "p(90)": 0.19385940000000002,
+          "p(95)": 0.26698940000000015,
+          "p(99)": 1.3188498800000013
+        },
+        "type": "trend",
+        "contains": "time"
+      },
+      "http_req_duration{phase:22rps}": {
+        "thresholds": {
+          "p(95)<500": {
+            "ok": false
+          }
+        },
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(90)": 1357.6400943000015,
+          "p(95)": 1836.4460459999998,
+          "p(99)": 3710.323556109998,
+          "max": 7612.373229,
+          "count": 1320,
+          "avg": 604.2405884992418,
+          "min": 15.393848,
+          "med": 419.1822765
+        }
+      }
+    },
+    "root_group": {
+      "checks": [
+        {
+          "passes": 9954,
+          "fails": 555,
+          "name": "status 200",
+          "path": "::status 200",
+          "id": "fad9fa412b86fcb03bee97c80dcd61f1"
+        },
+        {
+          "passes": 8554,
+          "fails": 1955,
+          "name": "order list visible",
+          "path": "::order list visible",
+          "id": "c035055de486ef77f7d45717c21704b0"
+        }
+      ],
+      "name": "",
+      "path": "",
+      "id": "d41d8cd98f00b204e9800998ecf8427e",
+      "groups": []
+    }
+  }
+}
+K6_SUMMARY_JSON_END
+
+running (10m16.8s), 000/145 VUs, 10509 complete and 0 interrupted iterations
+stress ✓ [ 100% ] 000/145 VUs  9m20s  26.00 iters/s
