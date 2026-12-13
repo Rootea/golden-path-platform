@@ -122,12 +122,17 @@ export function rampingArrival(startRps, segments) {
   };
 }
 
-export function phaseAt(segments) {
-  const elapsed = (Date.now() - exec.scenario.startTime) / 1000;
-  let end = 0;
+// Phase from the iteration's place in k6's own schedule, never the wall clock: Docker Desktop's VM clock
+// jumps when it resyncs, which moved whole seconds of requests into the next phase.
+export function phaseAt(segments, startRps = 0) {
+  const n = exec.scenario.iterationInTest + 1;
+  let prev = perMinute(startRps) / 60;
+  let scheduled = 0;
   for (const s of segments) {
-    end += s.sec;
-    if (elapsed < end) return s.label;
+    const rate = perMinute(s.rps) / 60;
+    scheduled += ((prev + rate) / 2) * s.sec;
+    prev = rate;
+    if (n <= scheduled + 0.5) return s.label;
   }
   return segments[segments.length - 1].label;
 }

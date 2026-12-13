@@ -20,7 +20,7 @@ const scenario = rampingArrival(BASE_RATE, segments);
 export const options = buildOptions('spike', scenario, sloThresholds({ phases }));
 
 export default function () {
-  visit({ phase: phaseAt(segments) }, LOG_FAILURES);
+  visit({ phase: phaseAt(segments, BASE_RATE) }, LOG_FAILURES);
 }
 
 export function handleSummary(data) {
