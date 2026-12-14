@@ -104,7 +104,7 @@ Adım pencereleri k6'nın Prometheus'a yazdığı `phase` etiketinden alındı; 
 
 ### Deneyler
 
-Her deney bir commit. Argo CD rollout'u bitince ölçüm koşuldu. "Sürdürülebilir" = 5 dakikalık sabit yükte iki SLO da yeşil ve restart yok. Ölçümler VM saatinde (bkz. ortam).
+Her deney bir commit. Ölçüm, Argo CD rollout'u bitince koşuldu. "Sürdürülebilir": 5 dakikalık sabit yükte iki SLO da yeşil, p95 ≤ 455 ms (saat payı), restart yok. Ölçümler VM saatinde (bkz. ortam). Deney 4'ten itibaren ısınma 15 istek/sn × 1-3 dk, çünkü kapasite büyüdükçe ısınma yükü de büyütüldü.
 
 | # | Hipotez | Değişiklik (commit) | Beklenen | Ölçülen (RPS / p95 / başarı) | Yorum |
 |---|---|---|---|---|---|
@@ -160,6 +160,21 @@ Deney 3 commit'i orders-api'yi tek seferde 1×500m'den 3×300m'ye geçirdi. Prod
 - **İstek başına maliyet:** orders-api'nin sayfa başına 12,8 ms CPU'sunun çoğu `/api/orders/summary`'deki SHA-256 döngüsü. Değişmeyen veri için önbellek kapasiteyi katlar. Bu uygulama kodu: geliştirici ekibine öneri, platformun işi değil.
 - **CFS periyodu:** kubelet'te `cpuCFSQuotaPeriod` 100 ms yerine 10 ms. Throttle kuyruğu kısalır, node seviyesinde bir ayar (öneri, ölçmedim).
 - **Aşırı yükte zarif davranış:** Tomcat eşzamanlılık sınırı. Kapasiteyi artırmaz, sınırı aşınca çöküş yerine fazlasını reddettirir (öneri).
+
+### Bellek: orders-api
+
+İki pod, 40 istek/sn'ye kadar yük (Prometheus). Soru `docs/PLATFORM_DESIGN.md` S2'de: JVM'in limit içindeki payı yetiyor mu?
+
+| Metrik | Değer |
+|---|---|
+| orders-api working set tepesi | 261 MiB / 512 MiB limit |
+| Heap kullanımının tepesi | 94 MiB / 371 MiB üst sınır (512'nin %75'i) |
+| Non-heap | ~73 MiB |
+| OOMKilled | 0 |
+
+Bu uygulamada %75 güvenli, çünkü canlı veri küçük. Ama heap üst sınırına kadar dolarsa 371 + 73 = 444 MiB eder. Thread stack'leri ve GC yapılarına ~70 MiB kalır, bu da 200 dolu Tomcat thread'iyle sınırdadır. Heap'i gerçekten dolan bir uygulamada oranı %60-65'e indirmek gerekir (öneri; NMT bu turda ölçülmedi).
+
+Working set (261 MiB) memory request'i (256 MiB) aşmış durumda. Node bellek baskısında request'i aşan pod ilk tahliye edilir. Bu yüzden JVM'de memory request limit'e eşitlenmeli. Kota yalnız limit'leri saydığı için bu kotadan yemez, yalnız node'daki planlama payını kullanır.
 
 ## 3c. Spike ve otomatik ölçekleme
 
