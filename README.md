@@ -13,6 +13,7 @@ Brief: [`docs/CASE.md`](docs/CASE.md).
 | [`docs/IMAGES.md`](docs/IMAGES.md) | Görev 1: image boyutu, Trivy, hadolint, rebuild süresi, rastgele UID + salt-okunur çalıştırma, Next.js build-once |
 | [`docs/demo/`](docs/demo/README.md) | Görev 2: Synced/Healthy, promotion ve rollback PR'ları, drift ve selfHeal |
 | [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | Görev 3: test tasarımı, kapasite deneyleri, HPA, yük altında deploy |
+| [`docs/PLATFORM_YAML.md`](docs/PLATFORM_YAML.md) | Görev 5a: `platform.yaml` kontratı, Görev 3'ün dosyayı nasıl değiştirdiği, `size: small`'ın anlamı |
 | [`docs/PLATFORM_DESIGN.md`](docs/PLATFORM_DESIGN.md) | Görev 5b: 300 uygulama / 40 ekip tasarımı, AI SRE agent, S1/S2 |
 | [`docs/AI_KULLANIMI.md`](docs/AI_KULLANIMI.md) | Görev 5c |
 | [`perf/README.md`](perf/README.md) | k6 senaryoları ve çalıştırma |

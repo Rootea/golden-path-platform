@@ -85,8 +85,17 @@ flowchart LR
 
 OpenShift'te admission katmanı `restricted-v2` SCC artı Kyverno ya da Gatekeeper'dır (**öneri**): image yalnız iç registry'den ve digest ile, `team` etiketi ve request/limit zorunlu. Aynı policy dosyası pipeline'da CLI ile koşar, cluster'da enforce eder; yeni kural önce bir dalga boyunca audit modunda izlenir. Chart OpenShift hedefinde UID sabitlemez, UID'yi SCC atar. Default-deny NetworkPolicy namespace'e platformdan gelir (`default-deny.yaml`); chart yalnız `allowFrom`, `expose` ve metrik scrape için açar.
 
-**Bütçeler.** 300 uygulamada namespace ekip × ortam olur (**öneri**; bu repoda `dev`/`prod`). ResourceQuota ekip bütçesidir; LimitRange limit unutan container'a varsayılan verir (**öneri**, bu repoda yok). Bütçe platformundur: `apps` AppProject ResourceQuota ve LimitRange oluşturamaz (`projects.yaml`), ekip kendi kotasını yükseltemez. Pipeline en kötü durumu (HPA max × limit + surge pod'ları) kotayla karşılaştırır ve sığmayanı merge'den önce reddeder (**öneri**); yoksa rollout kotaya takılıp sessizce durur. `size` profilleri kopyalanmış değil, ölçülmüş değerlerdir.
-<!-- TODO(gorev3): size: small/medium/large icin docs/PERFORMANCE.md'den olculen CPU/memory/replica degerleri ve SLO'yu saglayan RPS; values.yaml'daki profiller hala brief'in baslangic ayari. -->
+**Bütçeler.** 300 uygulamada namespace ekip × ortam olur (**öneri**; bu repoda `dev`/`prod`). ResourceQuota ekip bütçesidir; LimitRange limit unutan container'a varsayılan verir (**öneri**, bu repoda yok). Bütçe platformundur: `apps` AppProject ResourceQuota ve LimitRange oluşturamaz (`projects.yaml`), ekip kendi kotasını yükseltemez. Pipeline en kötü durumu (HPA max × limit + surge pod'ları) kotayla karşılaştırır ve sığmayanı merge'den önce reddeder (`ci/check-quota.sh`, GitOps PR check'i); yoksa rollout kotaya takılıp sessizce durur (Görev 3, deney 3). `size` profilleri kopyalanmış değil, ölçülmüş değerlerdir.
+
+Bu repoda ölçülen pod başına sürdürülebilir yük (Görev 3, `docs/PERFORMANCE.md`; p95 < 500 ms, başarı ≥ %99):
+
+| CPU limiti | orders-api (Java, 12,8 ms CPU/istek) | web-portal (Next.js, 7,8 ms CPU/istek) |
+|---|---|---|
+| 250m, başlangıç probe'ları | 7 istek/sn | — |
+| 250m, platformun probe'ları | 12 istek/sn | ≥ 17 istek/sn (iki pod 34'ü taşıdı, darboğaz değildi) |
+| 400m | 17 istek/sn | — |
+
+Kural: pod, CPU limitinin %60-70'inden sonra CFS throttling yüzünden kuyruk üretiyor. Pod başına kapasite ≈ 0,65 × limit / istek başına CPU. İstek başına CPU'yu uygulamanın yük testi ölçer, katsayıyı platform. Boyut profili ve `size: small`'ın anlamı: `docs/PLATFORM_YAML.md`.
 
 ## 5. Geçiş planı
 
@@ -108,8 +117,8 @@ Uygulama başına:
 - Golden path'teki uygulama oranı; Jenkins'in deploy yetkisi kalan namespace sayısı (hedef 0).
 - Taşınan uygulamalarda haftalık OutOfSync/selfHeal olayı (drift).
 - Deploy sırasında başarısız istek oranı.
+  Bu repodaki taban: Kubernetes varsayılanlarıyla deploy sırasında isteklerin %10'u (981 / 9.792) başarısız oldu, platform varsayılanlarıyla 0 (`docs/PERFORMANCE.md` 3d). Taşınan her uygulama bu varsayılanları chart'tan kendiliğinden alır.
 - DORA: lead time (commit → prod), deploy sıklığı, change failure rate, MTTR.
-<!-- TODO(gorev3): deploy sirasinda basarisiz istek icin Gorev 3d'nin once/sonra olcumu baseline olarak buraya; hedef sifir, kalici cozum chart rollout varsayilanlarina (values.yaml platform.rollout) girer. -->
 
 ## 6. AI SRE agent'ı
 
