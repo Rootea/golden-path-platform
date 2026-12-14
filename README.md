@@ -57,7 +57,7 @@ Bu laptop'ta ölçülen süre: cluster 2,5 dk, bootstrap ve senkronizasyon 9 dk.
 ```bash
 export KUBECONFIG=~/.kube/kind-case
 bash perf/run.sh smoke                          # prod ayakta ve doğru mu
-bash perf/run.sh load RATE=8 DURATION=5m        # sabit yük, SLO threshold'ları
+bash perf/run.sh load RATE=32 DURATION=5m       # son ayarın kapasitesi, SLO threshold'ları
 # Prod'a çıkış: Actions > promote > Run workflow (app, isteğe bağlı tag) -> PR -> merge
 bash scripts/down.sh                            # her şeyi kaldır
 ```

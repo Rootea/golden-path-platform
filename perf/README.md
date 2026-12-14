@@ -22,10 +22,10 @@ k6 scenarios against the prod `web-portal` home page (`/`), run inside the clust
 
 ```bash
 bash perf/run.sh smoke
-bash perf/run.sh load RATE=4 DURATION=5m
-bash perf/run.sh stress STEPS=2,4,6,8,10 STEP_DURATION=1m
-bash perf/run.sh spike BASE_RATE=2 SPIKE_RATE=20
-bash perf/run.sh rollout CAPACITY=8 DURATION=10m
+bash perf/run.sh load RATE=32 DURATION=5m             # measured capacity of the final config
+bash perf/run.sh stress STEPS=16,20,24,28,32,36 STEP_DURATION=1m
+bash perf/run.sh spike BASE_RATE=6 SPIKE_RATE=30 BASE_DURATION=2m SPIKE_DURATION=3m RECOVERY_DURATION=2m
+bash perf/run.sh rollout CAPACITY=32 DURATION=8m
 bash perf/run.sh load RATE=4 PROM_RW=1        # or: PROM_RW=1 bash perf/run.sh load RATE=4
 ```
 
