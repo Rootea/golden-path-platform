@@ -1,5 +1,5 @@
 # Written by ci/update-pointer.sh: dev by platform-ci on main, prod by a promotion PR.
 image:
   repository: ghcr.io/rootea/golden-path-platform/orders-api
-  tag: sha-941c153c8827
-  digest: sha256:38b2a98e80cbaf7b32682c3869e625cdb3ad0d7d5d2b3d64b114c34bb82c5a93
+  tag: sha-7c51c46a17ff
+  digest: sha256:bbdc366e9c5cbcc55a93ef77384e2195144f1550365ba02907d67c1863ac5ca5
