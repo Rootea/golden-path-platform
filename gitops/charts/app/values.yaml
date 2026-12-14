@@ -57,9 +57,10 @@ platform:
     medium: { cpu: 500m, memoryRequest: 512Mi, memoryLimit: 1Gi }
     large: { cpu: "1", memoryRequest: 1Gi, memoryLimit: 2Gi }
 
-  # Kubernetes defaults on purpose: task 3d measures them first, fixes land as commits.
+  # Measured in docs/PERFORMANCE.md (3d). maxUnavailable 0 needs quota room for the surge pod: ci/check-quota.sh.
   rollout:
     maxSurge: 25%
-    maxUnavailable: 25%
-    preStopSleepSeconds: 0
+    maxUnavailable: 0
+    preStopSleepSeconds: 10
     terminationGracePeriodSeconds: 30
+    minReadySeconds: 0

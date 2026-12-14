@@ -25,7 +25,8 @@
         "maxSurge": { "type": ["string", "integer"] },
         "maxUnavailable": { "type": ["string", "integer"] },
         "preStopSleepSeconds": { "type": "integer", "minimum": 0, "maximum": 60 },
-        "terminationGracePeriodSeconds": { "type": "integer", "minimum": 1, "maximum": 120 }
+        "terminationGracePeriodSeconds": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "minReadySeconds": { "type": "integer", "minimum": 0, "maximum": 120 }
       }
     }
   },

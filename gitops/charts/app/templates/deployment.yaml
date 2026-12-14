@@ -11,6 +11,7 @@ spec:
   replicas: {{ $c.replicas }}
   {{- end }}
   revisionHistoryLimit: 3
+  minReadySeconds: {{ $c.rollout.minReadySeconds }}
   selector:
     matchLabels:
       {{- include "app.selectorLabels" . | nindent 6 }}
