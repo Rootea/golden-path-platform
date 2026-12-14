@@ -92,8 +92,8 @@ Bu repoda ölçülen pod başına sürdürülebilir yük (Görev 3, `docs/PERFOR
 | CPU limiti | orders-api (Java, 12,8 ms CPU/istek) | web-portal (Next.js, 7,8 ms CPU/istek) |
 |---|---|---|
 | 250m, başlangıç probe'ları | 7 istek/sn | — |
-| 250m, platformun probe'ları | 12 istek/sn | ≥ 17 istek/sn (iki pod 34'ü taşıdı, darboğaz değildi) |
-| 400m | 17 istek/sn | — |
+| 250m, platformun probe'ları | 12 istek/sn | ≥ 16 istek/sn (iki pod 32-34'ü taşıdı, darboğaz değildi) |
+| 400m | 16-17 istek/sn | — |
 
 Kural: pod, CPU limitinin %60-70'inden sonra CFS throttling yüzünden kuyruk üretiyor. Pod başına kapasite ≈ 0,65 × limit / istek başına CPU. İstek başına CPU'yu uygulamanın yük testi ölçer, katsayıyı platform. Boyut profili ve `size: small`'ın anlamı: `docs/PLATFORM_YAML.md`.
 

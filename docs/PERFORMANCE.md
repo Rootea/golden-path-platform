@@ -143,16 +143,25 @@ Deney 3 commit'i orders-api'yi tek seferde 1×500m'den 3×300m'ye geçirdi. Prod
 
 ### Sonuç
 
-**Son ayar:** orders-api 2×400m, web-portal 2×250m, ikisinde de memory 512Mi limit. Sabit kullanım 1,3 CPU. Rollout'ta iki uygulamanın da surge pod'u açıkken en kötü durum 1,95 CPU, kota 2 (`ci/check-quota.sh prod`).
+**Son ayar:** orders-api 2×400m, web-portal 2×250m, ikisinde de memory limiti 512Mi. Replikalar sabit; HPA'nın neden kaldırıldığı 3c'de. Rollout ayarları platformun varsayılanı (3d). Sabit kullanım 1,3 CPU. Rollout'ta iki uygulamanın da surge pod'u açıkken en kötü durum 1,95 CPU, kota 2 (`ci/check-quota.sh prod`).
 
-**Kapasite: 34 istek/sn** (p95 355 ms, başarı %100, 5 dakika). Başlangıçta 7'ydi, aynı kotayla 4,9 kat. Kazancın kaynakları:
+**Kapasite: 32 istek/sn** ([sonuç](../perf/results/20261214T013305Z-load.json): p95 411 ms, başarı %100, 5 dakika). Başlangıçta 7'ydi; aynı kotayla 4,6 kat.
+
+Deney 4'te aynı kaynaklarla 34 geçmişti (355 ms, tek koşu). Son ayarla 34 iki kez koşuldu: [487 ms](../perf/results/20261214T011311Z-load.json) ve [640 ms](../perf/results/20261214T012325Z-load.json). İkisi de saat payının (455 ms) üstünde. Aynı ayarla iki koşu arasında 150 ms fark var: 34, eşiğin tam üstünde.
+
+Sayfa başı CPU da yükseldi: orders-api 12,8 ms'den 13,5-14,0 ms'ye, web-portal 7,8'den 8,1-8,3'e (%5-10). Sebebi ayrıştırılmadı. İki aday var:
+- **Yeni JVM'ler:** deney 4'ün pod'ları saatlerdir yük alıyordu, son ayarınkiler 20-60 dakikalıktı. 3c'de pod'un ısınmasının dakikalar sürdüğü görüldü.
+- **Keep-alive devri:** her 20 istekte yeni TCP bağlantısı. Kaba tahminle farkın onda birini bile açıklamıyor, ama ölçülmedi.
+
+Kazancın kaynakları:
 
 | Adım | Kapasite | Ne değişti |
 |---|---|---|
 | Deney 0 | 7 | Başlangıç ayarı |
 | Deney 1 | 12 | Probe timeout'ları: CPU değişmedi, sağlıklı pod'u öldürmek bitti |
 | Deney 2 | 16 | orders-api CPU'su 2 katına çıktı (500m) |
-| Deney 4 | 34 | Bütçe iki uygulamaya ölçülen maliyete göre dağıtıldı, iki pod × iki uygulama |
+| Deney 4 | 34 | Bütçe iki uygulamaya ölçülen maliyete göre dağıtıldı: iki uygulama, ikişer pod |
+| Son ayar | 32 | Deney 4 + kesintisiz deploy varsayılanları (3d); 34'ü iki koşuda geçemedi |
 
 **Darboğaz şimdi:** Yine orders-api'nin CPU'su, ama web-portal hemen arkasında. 36 istek/sn'de orders-api efektif limitinin %67'sinde (throttled %47), web-portal %63'te (%31). İkisi de CFS'nin kuyruk ürettiği %60-70 bandında. Bütçe dengeli dağılmış: birine CPU eklemek diğerini darboğaz yapar.
 
@@ -182,7 +191,7 @@ Working set (261 MiB) memory request'i (256 MiB) aşmış durumda. Node bellek b
 
 **Bütçe:** HPA'nın max'ı kotadan geliyor. orders-api 400m'de max 2 replika: 2 pod ve 1 surge pod'u, web-portal'ın 2+1'iyle birlikte 1,95 / 2 CPU (`ci/check-quota.sh`). Kota, HPA'ya sabit 2 replikanın ötesinde kapasite vermiyor. HPA burada yalnız düşük yükte CPU'yu geri veriyor.
 
-**Senaryo:** `perf/run.sh spike BASE_RATE=6 SPIKE_RATE=30`: 2 dk 6 istek/sn, 10 sn'de 30'a çıkış, 3 dk 30 istek/sn, 2 dk 6 istek/sn. 30 istek/sn, iki pod'un kapasitesinin (34) %88'i, tek pod'unkinin (17) 1,8 katı.
+**Senaryo:** `perf/run.sh spike BASE_RATE=6 SPIKE_RATE=30`: 2 dk 6 istek/sn, 10 sn'de 30'a çıkış, 3 dk 30 istek/sn, 2 dk 6 istek/sn. 30 istek/sn, iki pod'un kapasitesinin (32-34) ~%90'ı, tek pod'unkinin (16-17) 1,8 katı.
 
 | Koşu | orders-api | Başarısız istek | Spike fazında p95 / başarı | Sonuç |
 |---|---|---|---|---|
@@ -211,7 +220,7 @@ Zaman çizelgesi: HPA durumu ve pod'lar 5 sn'de bir (`kubectl`), faz sınırlar�
 **Neden ikinci pod gelince hemen düzelmedi:**
 - Yeni JVM soğuk: 3d'de ölçüldüğü gibi ilk ~45 sn limitine yapışık.
 - Aşırı yükte readiness düşüyor ve kapasiteyi tam gerektiği anda azaltıyor.
-- orders-api, web-portal'ın 3 sn'de vazgeçtiği istekleri hesaplamaya devam ediyor. Kuyruk, kapasitenin %88'inde çalışan iki pod'da yavaş eriyor (deney 1'deki metastable çöküşün aynısı).
+- orders-api, web-portal'ın 3 sn'de vazgeçtiği istekleri hesaplamaya devam ediyor. Kuyruk, kapasitenin ~%90'ında çalışan iki pod'da yavaş eriyor (deney 1'deki metastable çöküşün aynısı).
 
 **Kontrol 1'in dersi:** Aynı sabit 2 replika, rollout'tan ~10 dakika sonra ilk spike'ta 7 hata ve 2 sn p95 verdi. Bir spike gördükten sonra temiz geçti. Yeni açılmış bir pod saniyeler değil dakikalar içinde ısınıyor. Kampanyadan hemen önce deploy riskli: ya deploy dondurulur ya da yeni pod'lar trafiğe açılmadan ısıtılır.
 
@@ -225,7 +234,7 @@ Zaman çizelgesi: HPA durumu ve pod'lar 5 sn'de bir (`kubectl`), faz sınırlar�
 
 ## 3d. Yük altında kesintisiz deploy
 
-**Yöntem:** `perf/run.sh rollout CAPACITY=34` kapasitenin %60'ında, 20,4 istek/sn sabit yük uyguluyor (8 dk). Yükün 90. saniyesinde iki uygulamanın prod ortamına aynı commit'le bir ortam değişkeni (`ROLLOUT_ID`) ekleniyor ya da değiştiriliyor. Argo CD Git'i 30 sn'de bir yokluyor; rollout'u commit tetikliyor, `kubectl` değil. Pod'ların hazır olma durumu 5 sn'de bir kaydedildi. k6 başarısız her isteğin sebebini logluyor (`LOG_FAILURES`). Her ölçümden önce pod'lar 15 istek/sn'de ısıtıldı.
+**Yöntem:** `perf/run.sh rollout CAPACITY=34` kapasitenin %60'ında, 20,4 istek/sn sabit yük uyguluyor (8 dk). O sırada kapasite deney 4'ün 34'üydü; son ayarın 32'sinin %64'ü. Yükün 90. saniyesinde iki uygulamanın prod ortamına aynı commit'le bir ortam değişkeni (`ROLLOUT_ID`) ekleniyor ya da değiştiriliyor. Argo CD Git'i 30 sn'de bir yokluyor; rollout'u commit tetikliyor, `kubectl` değil. Pod'ların hazır olma durumu 5 sn'de bir kaydedildi. k6 başarısız her isteğin sebebini logluyor (`LOG_FAILURES`). Her ölçümden önce pod'lar 15 istek/sn'de ısıtıldı.
 
 | Koşu | Ayar (commit) | Başarısız istek | p95 (tüm koşu) | Sonuç |
 |---|---|---|---|---|
@@ -287,7 +296,7 @@ Gecikme için sıradaki adımlar (ölçmedim):
 - **Arıza modları:** liveness ölüm sarmalı, terk edilmiş istekleri işlemeye devam eden metastable çöküş, rollout'un kota kilidi, deploy sırasındaki hata kaynakları. Bunlar prod'da da olur, laptop'ta ucuza yakalandı.
 
 **Söylemez:**
-- **Mutlak RPS:** Ölçümler tek node'da, host'la paylaşılan 8 vCPU'da yapıldı. VM saati %8,6 yavaş. Host yükü sonucu bozabiliyor: host'ta başlayan ağır bir iş ölçümleri geçersiz kıldı. Prod node'unun CPU'su, turbo davranışı ve komşu yükü farklı. Buradaki "24 istek/sn" prod'da bir sayı değil, bir yöntem.
+- **Mutlak RPS:** Ölçümler tek node'da, host'la paylaşılan 8 vCPU'da yapıldı. VM saati %8,6 yavaş. Host yükü sonucu bozabiliyor: host'ta başlayan ağır bir iş ölçümleri geçersiz kıldı. Prod node'unun CPU'su, turbo davranışı ve komşu yükü farklı. Buradaki "32 istek/sn" prod'da bir sayı değil, bir yöntem.
 - **Gerçek trafik:** Tek sayfa, sabit 50 sipariş, cache yok, oturum yok. Gerçek veritabanı, ağ gecikmesi, TLS ve OpenShift router yok; k6 doğrudan ClusterIP'ye gidiyor. Gerçek kullanıcı karışımı başka bir endpoint'i darboğaz yapabilir.
 - **Çok node ve zaman:** Node kaybı, pod'ların node'lara dağılımı, node'lar arası ağ yok. Koşular 5 dakika; saatlerce süren bellek sızıntısı ve GC davranışı (soak) ölçülmedi.
 

@@ -30,7 +30,7 @@ spec:
 
 ## Görev 3 bu dosyayı nasıl değiştirdi
 
-**`size: small` artık "250m CPU" demek değil.** Aynı 250m'lik Java pod'u başlangıç probe'larıyla 7 istek/sn taşıdı, yalnız probe timeout'ları değişince 12. CPU aynıydı; farkı ayarın yanındaki platform varsayılanları yarattı. 400m'de pod başına 17 istek/sn ölçüldü (34 / 2). Yani bir boyut tek başına kapasite söylemez. Kapasite şunların toplamı:
+**`size: small` artık "250m CPU" demek değil.** Aynı 250m'lik Java pod'u başlangıç probe'larıyla 7 istek/sn taşıdı, yalnız probe timeout'ları değişince 12. CPU aynıydı; farkı ayarın yanındaki platform varsayılanları yarattı. 400m'de pod başına 16-17 istek/sn ölçüldü (iki pod 32-34). Yani bir boyut tek başına kapasite söylemez. Kapasite şunların toplamı:
 - CPU ve memory;
 - probe zamanlaması, rollout stratejisi, runtime ayarları;
 - uygulamanın istek başına maliyeti: orders-api 12,8 ms, web-portal 7,8 ms.
