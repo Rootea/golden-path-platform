@@ -114,6 +114,7 @@ Her deney bir commit. Argo CD rollout'u bitince ölçüm koşuldu. "Sürdürüle
 | 2 | Darboğaz orders-api; CPU'su 2 katına çıkarsa tavanı da 2 katına çıkar ve darboğaz web-portal'a (250m, ~9 ms/sayfa) geçer | orders-api prod CPU 500m ([e6080c6](https://github.com/Rootea/golden-path-platform/commit/e6080c6)) | ~20 istek/sn, darboğaz web-portal | **16** / 397 ms / %100 ([sonuç](../perf/results/20261213T141601Z-load.json)); 18'de p95 1,38 sn ([sonuç](../perf/results/20261213T135842Z-load.json)) | Yarı tuttu. ~24 istek/sn'de ikisi birden doyuyor ([merdiven](../perf/results/20261213T134457Z-stress.json)): orders-api 0,458 core / throttled %98, web-portal 0,23 core / throttled %86. web-portal biraz önce doyuyor (k6 timeout'ları, `network` hatası). Darboğaz paylaşılıyor. |
 | 3 | Bütçeyi ölçülen maliyete göre bölüp yatay ölçekleme: ikisi ~50'de birlikte doyar | orders-api 3×300m, web-portal 2×250m ([5e1d709](https://github.com/Rootea/golden-path-platform/commit/5e1d709)) | ~30 istek/sn (pod limitinin %60-70'i) | **< 20**: merdivende 20'de p95 743 ms, 25'te başarı %96, 30 ve üstü çöküş ([merdiven](../perf/results/20261213T144043Z-stress.json)) | Tutmadı. Merdivende küçük JVM'ler sayfa başına daha pahalı göründü: 20 istek/sn'de orders-api 24,5 ms, web-portal 12 ms; deney 2'de 16,5 ve 8,8 ms. 1,4 CPU ile 0,75 CPU'luk deney 2'yi geçemedi. Bu açıklama zayıf. web-portal'ın ayarı deney 4'te aynıydı (2×250m) ve 5 dakikalık koşularda 7,8 ms tuttu. 1 dakikalık basamak pencereleri ±%30 oynuyor ve deney 3 sonradan 5 dakikalık koşularla ölçülmedi. 25 istek/sn × 5 dk koşusu ([sonuç](../perf/results/20261213T154101Z-load.json)) geçersiz: başladığı dakikada host'ta ağır bir iş başladı (host CPU %76). Rollout'u kota kilidine takıldı (aşağıda). |
 | 4 | Az ama büyük JVM. Deney 3'te üç küçük pod sayfa başına pahalıydı. 2×400m, orders-api'ye deney 2'nin 1,6 katı CPU veriyor; iki uygulamanın surge pod'u da kotaya sığıyor (1,95 / 2 CPU) | orders-api 2×400m ([4fa0612](https://github.com/Rootea/golden-path-platform/commit/4fa0612)); web-portal deney 3'teki gibi 2×250m | ~26 istek/sn | **34** / 355 ms / %100 ([sonuç](../perf/results/20261213T231959Z-load.json)). 36'da p95 572 ms ([sonuç](../perf/results/20261213T232841Z-load.json)); 40'ta 606 ms, başarı %100, restart 0 ([merdiven](../perf/results/20261213T222638Z-stress.json)) | Beklentiyi aştı. İstek başına CPU: orders-api 12,8 ms, web-portal 7,8 ms (30-34 istek/sn'lik 5 dk koşuları). 36'da önce orders-api doyuyor (efektif limitin %67'si, throttled %47), web-portal hemen arkasında (%63, %31). Aşırı yükte çöküş yok: gecikme artıyor, ama istekler başarılı kalıyor. Ara adım 2×300m ([f660342](https://github.com/Rootea/golden-path-platform/commit/f660342)) ölçülemedi: ölçümler host'un yüklü olduğu saate denk geldi. |
+| 5 | HPA: düşük yükte 1 pod yeter, spike'ı HPA ~1 dk içinde yakalar | orders-api HPA min 1, max 2, CPU %50 ([6cb7bcd](https://github.com/Rootea/golden-path-platform/commit/6cb7bcd)) | Spike'ın ilk dakikasında birkaç hata | Spike'ta (6 → 30 istek/sn) 3.617 / 7.199 hata, spike fazında başarı %33 ([sonuç](../perf/results/20261214T005829Z-spike.json)); sabit 2 replika: 0 hata | Tutmadı. Kotada max = sabit replika, HPA kapasite eklemiyor; geri alındı ([4643e19](https://github.com/Rootea/golden-path-platform/commit/4643e19)). Ayrıntı 3c'de. |
 
 Deney 1'in sınırı: [13 istek/sn](../perf/results/20261213T132611Z-load.json) ve [14 istek/sn](../perf/results/20261213T133438Z-load.json) toptan çöktü (başarı %11 ve %10), restart yok. **Deney 1'in sürdürülebilir kapasitesi 12 istek/sn.** Çöküş zarif değil:
 - Gelen hız işleme hızını geçince orders-api'deki kuyruk sınırsız büyüyor ve her istek 3 sn'yi aşıyor.
@@ -160,7 +161,52 @@ Deney 3 commit'i orders-api'yi tek seferde 1×500m'den 3×300m'ye geçirdi. Prod
 - **CFS periyodu:** kubelet'te `cpuCFSQuotaPeriod` 100 ms yerine 10 ms. Throttle kuyruğu kısalır, node seviyesinde bir ayar (öneri, ölçmedim).
 - **Aşırı yükte zarif davranış:** Tomcat eşzamanlılık sınırı. Kapasiteyi artırmaz, sınırı aşınca çöküş yerine fazlasını reddettirir (öneri).
 
-<!-- TODO(gorev3): 3c -->
+## 3c. Spike ve otomatik ölçekleme
+
+**Kurulum:** metrics-server Argo CD'den geliyor (`gitops/platform/metrics-server/values.yaml`; `--kubelet-insecure-tls`, ölçüm aralığı 15 sn). HPA chart'ta (`templates/hpa.yaml`): `environments.<env>.autoscaling` verilince chart Deployment'ta `replicas`'ı hiç render etmiyor, böylece Argo CD ile HPA çekişmiyor. `ignoreDifferences` kullanılmadı: HPA'sız uygulamada elle yapılan replika değişikliği drift olarak görünmeye devam ediyor. HPA controller'ı varsayılan ayarlarda: 15 sn senkron, ölçek büyütmede bekleme yok, küçültmede 5 dk.
+
+**Bütçe:** HPA'nın max'ı kotadan geliyor. orders-api 400m'de max 2 replika: 2 pod ve 1 surge pod'u, web-portal'ın 2+1'iyle birlikte 1,95 / 2 CPU (`ci/check-quota.sh`). Kota, HPA'ya sabit 2 replikanın ötesinde kapasite vermiyor. HPA burada yalnız düşük yükte CPU'yu geri veriyor.
+
+**Senaryo:** `perf/run.sh spike BASE_RATE=6 SPIKE_RATE=30`: 2 dk 6 istek/sn, 10 sn'de 30'a çıkış, 3 dk 30 istek/sn, 2 dk 6 istek/sn. 30 istek/sn, iki pod'un kapasitesinin (34) %88'i, tek pod'unkinin (17) 1,8 katı.
+
+| Koşu | orders-api | Başarısız istek | Spike fazında p95 / başarı | Sonuç |
+|---|---|---|---|---|
+| Kontrol 1 | Sabit 2 replika, pod'lar 3d rollout'undan ~10 dk sonra | 7 / 7.199 | 2,03 sn / %99,87 | [sonuç](../perf/results/20261214T003844Z-spike.json) |
+| Kontrol 2 | Sabit 2 replika, aynı pod'lar bir spike görmüş | **0** / 7.199 | 406 ms / %100 | [sonuç](../perf/results/20261214T004815Z-spike.json) |
+| HPA | min 1, max 2, CPU hedefi %50 ([6cb7bcd](https://github.com/Rootea/golden-path-platform/commit/6cb7bcd)) | **3.617** / 7.199 | 6,34 sn / **%33** | [sonuç](../perf/results/20261214T005829Z-spike.json) |
+
+### Ölçekleme sırasında ne oldu
+
+HPA kurulur kurulmaz orders-api'yi 21 sn içinde 1 pod'a indirdi. Yeni HPA'nın geçmişi olmadığı için 5 dakikalık küçültme beklemesi işlemedi. Kalan pod 28 dakikalıktı, sıcaktı.
+
+Zaman çizelgesi: HPA durumu ve pod'lar 5 sn'de bir (`kubectl`), faz sınırları k6'nın Prometheus metriklerinden, hatalar k6 logundan.
+
+| UTC | Ne oldu |
+|---|---|
+| 01:00:57 | Yük 6'dan 30 istek/sn'ye çıkmaya başlıyor (10 sn) |
+| 01:01:10 | 30 istek/sn. Tek pod'un kapasitesi ~17. İlk 10 sn'de 227 hata, sonra saniyede 20-36 |
+| 01:01:19 | HPA'nın gördüğü CPU %52. metrics-server 15 sn'lik pencereyle ölçüyor, HPA 15 sn'de bir bakıyor |
+| ~01:01:37 | HPA 2 replika istiyor (`SuccessfulRescale`): yükün başlamasından ~40 sn sonra |
+| 01:02:13 | Yeni pod hazır: açılış ~35 sn. Hatalar sürüyor |
+| 01:02:07-01:03:10 | İki pod'un readiness'ı sırayla düşüp geliyor. Biri düşünce 30 istek/sn'nin tamamı diğerine gidiyor. Eski pod'da liveness timeout'ları da var (restart yok) |
+| ~01:03:35 | Hatalar bitiyor: spike başladıktan ~2,5 dk sonra |
+
+**HPA yükü ne kadar sürede yakaladı:** Karar ~40 sn, yeni pod ~75 sn, kullanıcıya etkinin bitmesi ~2,5 dk. Kullanıcılar bu sürede spike isteklerinin üçte ikisinde hata sayfası gördü. 3.529 hata web-portal → orders-api çağrısında (loglananların %98'i 3 sn timeout, gerisi `fetch failed`), 88'i k6 tarafında timeout.
+
+**Neden ikinci pod gelince hemen düzelmedi:**
+- Yeni JVM soğuk: 3d'de ölçüldüğü gibi ilk ~45 sn limitine yapışık.
+- Aşırı yükte readiness düşüyor ve kapasiteyi tam gerektiği anda azaltıyor.
+- orders-api, web-portal'ın 3 sn'de vazgeçtiği istekleri hesaplamaya devam ediyor. Kuyruk, kapasitenin %88'inde çalışan iki pod'da yavaş eriyor (deney 1'deki metastable çöküşün aynısı).
+
+**Kontrol 1'in dersi:** Aynı sabit 2 replika, rollout'tan ~10 dakika sonra ilk spike'ta 7 hata ve 2 sn p95 verdi. Bir spike gördükten sonra temiz geçti. Yeni açılmış bir pod saniyeler değil dakikalar içinde ısınıyor. Kampanyadan hemen önce deploy riskli: ya deploy dondurulur ya da yeni pod'lar trafiğe açılmadan ısıtılır.
+
+### Daha iyi olması için
+
+1. **Bu kotada HPA'yı kaldırmak** ([4643e19](https://github.com/Rootea/golden-path-platform/commit/4643e19)). Kotada HPA'nın max'ı sabit replika sayısına eşit: kapasite eklemiyor, yalnız gecikme ekliyor. Spike'ı karşılayan replika sayısı minimumda durmalı (kontrol 2: 0 hata). HPA, bütçe ekipler arasında paylaşılıyorsa ve tepeler aynı anda gelmiyorsa anlamlı.
+2. **Doğru sinyal:** CPU limitte %100'de doyuyor. HPA 1,8 kat aşırı yükle %5'lik aşırı yükü ayırt edemiyor. İstek hızına göre ölçekleme (KEDA + Prometheus, `http_server_requests` hızı) aşırı yükün büyüklüğünü görür ve tek adımda doğru replikaya çıkar (öneri).
+3. **Bilinen tepeler için takvim:** Kampanya saati belli. KEDA cron ile spike'tan önce büyümek, ölçmekten ucuz (öneri).
+4. **Aşırı yükte zarif davranış:** Tomcat eşzamanlılık sınırı. Tek pod kendi kapasitesi kadarını (~17/30, %57) başarıyla sunar, gerisini hızlı reddeder; şu an %33. Actuator'ı ayrı bir management portuna almak da probe'ları istek kuyruğundan ayırır (öneri, ölçmedim).
+5. **Yeni pod'un hızı:** AppCDS ya da AOT cache ile daha kısa açılış ve ısınma (3d ile aynı).
 
 ## 3d. Yük altında kesintisiz deploy
 
