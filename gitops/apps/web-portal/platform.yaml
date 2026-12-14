@@ -14,5 +14,5 @@ spec:
     dev:
       replicas: 1
     prod:
-      env: { ROLLOUT_ID: "1" }
+      env: { ROLLOUT_ID: "2" }
       replicas: 2
