@@ -10,7 +10,7 @@ Bütün ölçümler bu laptop'taki kind cluster'ında. Yük üretici cluster iç
 | Cluster | kind, Kubernetes v1.37.0, 1 control-plane + 1 worker |
 | Hedef | `http://web-portal.prod.svc.cluster.local:8080/` (prod, Service üzerinden) |
 | Yük üretici | k6 v2.4.0, 1 CPU / 1Gi Guaranteed pod; `dropped_iterations=0` her koşuda üreticinin yetiştiğini gösteriyor |
-| Güç ve yük | Şarj takılı, uyku kapalı, makinede başka ağır iş yok. Pil altında aynı sayfa 19,2 yerine 32,4 ms CPU tuttu. Bir koşu makine uykuya geçince (34 dk), bir koşu da host'ta ağır bir iş başlayınca (host CPU %76) bozuldu. Bu koşular atıldı ya da tabloda geçersiz diye işaretlendi. Docker'a makinenin 8 mantıksal çekirdeğinin hepsi verilmiş; host'taki her yük doğrudan ölçüme biniyor. |
+| Güç ve yük | Şarj takılı, uyku kapalı, makinede başka ağır iş yok. Pil altında aynı sayfa 19,2 yerine 32,4 ms CPU tuttu. Bir koşu makine uykuya geçince (34 dk), bir koşu da host'ta ağır bir iş başlayınca (host CPU %76) bozuldu. Bu koşular atıldı ya da tabloda geçersiz diye işaretlendi. Docker'a makinenin 8 mantıksal çekirdeğinin hepsi verilmiş; host'taki her yük doğrudan ölçüme biniyor. Deney 4, 3c ve 3d gece koşuldu (13-14 Aralık, 22:20 UTC sonrası). O sırada şarj takılıydı, makinede başka ağır iş yoktu. Cluster boştayken host CPU'su %28-38'di (tarayıcı, editör). |
 
 **Neden cluster içinde:** dışarıdan (port-forward ya da ingress) gelen yük Docker'ın host-kind ağ katmanından geçer; o katman kendi gecikmesini ekler ve uygulamadan önce darboğaz olur. İçeride yük, servis trafiğinin gittiği yoldan gidiyor (Service DNS, kube-proxy, NetworkPolicy).
 
@@ -139,4 +139,110 @@ Deney 3 commit'i orders-api'yi tek seferde 1×500m'den 3×300m'ye geçirdi. Prod
 
 **Ders:** kotaya sığma tek durum için değil, geçiş için hesaplanmalı. En kötü durum = max(eski limit, yeni limit) × (max(eski, yeni) replika + surge). Bu değişiklikte (3+1)×500m + (2+1)×250m = 2,75 CPU, kota 2. Bunu merge'den önce yakalayan kontrol pipeline'a eklendi (`ci/check-quota.sh`, aşağıda).
 
-<!-- TODO(gorev3): deney 3 olcumu, deney 4 (HPA), sonuc, 3c, 3d, 3e -->
+
+### Sonuç
+
+**Son ayar:** orders-api 2×400m, web-portal 2×250m, ikisinde de memory 512Mi limit. Sabit kullanım 1,3 CPU. Rollout'ta iki uygulamanın da surge pod'u açıkken en kötü durum 1,95 CPU, kota 2 (`ci/check-quota.sh prod`).
+
+**Kapasite: 34 istek/sn** (p95 355 ms, başarı %100, 5 dakika). Başlangıçta 7'ydi, aynı kotayla 4,9 kat. Kazancın kaynakları:
+
+| Adım | Kapasite | Ne değişti |
+|---|---|---|
+| Deney 0 | 7 | Başlangıç ayarı |
+| Deney 1 | 12 | Probe timeout'ları: CPU değişmedi, sağlıklı pod'u öldürmek bitti |
+| Deney 2 | 16 | orders-api CPU'su 2 katına çıktı (500m) |
+| Deney 4 | 34 | Bütçe iki uygulamaya ölçülen maliyete göre dağıtıldı, iki pod × iki uygulama |
+
+**Darboğaz şimdi:** Yine orders-api'nin CPU'su, ama web-portal hemen arkasında. 36 istek/sn'de orders-api efektif limitinin %67'sinde (throttled %47), web-portal %63'te (%31). İkisi de CFS'nin kuyruk ürettiği %60-70 bandında. Bütçe dengeli dağılmış: birine CPU eklemek diğerini darboğaz yapar.
+
+**Bütçeyle daha fazlası neden yok:** Sabit 1,3 CPU'nun üstündeki 0,65 CPU, iki surge pod'unun payı. Bu payı sabit replikaya vermek, rollout'ta kapasite düşürmek demek; 3d'de bunun 981 hataya mal olduğu ölçüldü. Kalan 50m'ye pod sığmaz. Bütçe dışı kaldıraçlar:
+- **İstek başına maliyet:** orders-api'nin sayfa başına 12,8 ms CPU'sunun çoğu `/api/orders/summary`'deki SHA-256 döngüsü. Değişmeyen veri için önbellek kapasiteyi katlar. Bu uygulama kodu: geliştirici ekibine öneri, platformun işi değil.
+- **CFS periyodu:** kubelet'te `cpuCFSQuotaPeriod` 100 ms yerine 10 ms. Throttle kuyruğu kısalır, node seviyesinde bir ayar (öneri, ölçmedim).
+- **Aşırı yükte zarif davranış:** Tomcat eşzamanlılık sınırı. Kapasiteyi artırmaz, sınırı aşınca çöküş yerine fazlasını reddettirir (öneri).
+
+<!-- TODO(gorev3): 3c -->
+
+## 3d. Yük altında kesintisiz deploy
+
+**Yöntem:** `perf/run.sh rollout CAPACITY=34` kapasitenin %60'ında, 20,4 istek/sn sabit yük uyguluyor (8 dk). Yükün 90. saniyesinde iki uygulamanın prod ortamına aynı commit'le bir ortam değişkeni (`ROLLOUT_ID`) ekleniyor ya da değiştiriliyor. Argo CD Git'i 30 sn'de bir yokluyor; rollout'u commit tetikliyor, `kubectl` değil. Pod'ların hazır olma durumu 5 sn'de bir kaydedildi. k6 başarısız her isteğin sebebini logluyor (`LOG_FAILURES`). Her ölçümden önce pod'lar 15 istek/sn'de ısıtıldı.
+
+| Koşu | Ayar (commit) | Başarısız istek | p95 (tüm koşu) | Sonuç |
+|---|---|---|---|---|
+| Önce | Kubernetes varsayılanları: maxSurge 25%, maxUnavailable 25%, preStop yok; orders-api'de deney 3'ten kalma `maxUnavailable: 1` ([19f960d](https://github.com/Rootea/golden-path-platform/commit/19f960d)) | **981 / 9.792 (%10)** | 3,03 sn | [sonuç](../perf/results/20261213T235323Z-rollout.json) |
+| Düzeltme 1 | Platform varsayılanı maxUnavailable 0 ve 10 sn preStop sleep ([4af3e00](https://github.com/Rootea/golden-path-platform/commit/4af3e00)); ölçüm [e9a97f7](https://github.com/Rootea/golden-path-platform/commit/e9a97f7) | **1 / 9.793** | 536 ms | [sonuç](../perf/results/20261214T000941Z-rollout.json) |
+| Düzeltme 2 | JVM'de Tomcat bağlantıyı 20 istekte kapatıyor, minReadySeconds 30 ([aa12c01](https://github.com/Rootea/golden-path-platform/commit/aa12c01)); ölçüm [1076018](https://github.com/Rootea/golden-path-platform/commit/1076018) | **0 / 9.793** | 768 ms | [sonuç](../perf/results/20261214T002818Z-rollout.json) |
+
+### Neden başarısız oluyordu
+
+**Önce koşusunun hata dökümü** (bütün hatalar 23:55:24-23:56:44 arasında, 80 sn):
+
+| Sebep (k6 logu) | Sayı | Kök neden |
+|---|---|---|
+| web-portal → orders-api 3 sn timeout (`The operation was aborted due to timeout`) | 957 | Kapasite düştü, sonra soğuk JVM'ler trafiğin tamamını aldı |
+| k6 → web-portal `request timeout` | 16 | Aynı sebep |
+| k6 → web-portal `dial: connection refused` | 6 | preStop yok |
+| web-portal → orders-api `fetch failed` | 2 | preStop yok |
+
+Pod zaman çizelgesi (`kubectl get pods`, 5 sn aralık):
+1. **23:54:58** commit. Rollout'ta orders-api, `maxUnavailable: 1` ve `maxSurge: 1` ile aynı anda iki yeni pod açıyor ve bir eski pod'u kapatıyor.
+2. **23:55:21-23:56:03:** 42 sn boyunca 20 istek/sn'yi tek pod taşıyor. Tek pod'un kapasitesi ~17. Pod doyuyor: liveness ve readiness probe'ları timeout'a düşüyor (event'ler), web-portal'ın 3 sn'lik çağrıları zaman aşımına uğruyor.
+3. **23:56:03:** iki yeni pod hazır, son eski pod kapanıyor. Trafiğin tamamı iki soğuk JVM'e geçiyor. Bir yeni pod'un readiness'ı 23:56:25'te düşüp 6 sn sonra geri geliyor.
+4. **23:56:44'e kadar** hatalar sürüyor.
+
+**Üç ayrı kök neden:**
+1. **Kapasite düşüşü:** `maxUnavailable` > 0 rollout boyunca kapasiteyi bilerek azaltır. Yük, kalan pod'ların kapasitesinden büyükse hata kaçınılmaz. Bu ayar deney 3'te kotaya sığmak için konmuştu; kota planı surge'ü hesaba katmayınca bedelini deploy ödüyor.
+2. **Kapanma yarışı:** Pod silinirken endpoint'ten çıkarılması (kube-proxy) ile SIGTERM aynı anda başlıyor. Uygulama kapandığında trafik hâlâ ona gidebiliyor (`connection refused`) ve açık bağlantılar kopuyor (`fetch failed`).
+3. **Soğuk JVM:** Yeni orders-api pod'u ilk ~45 sn limitine yapışık çalışıyor: hazır olduktan 6 sn sonra 0,33 core ve throttled %98, 20 sn sonra hâlâ %67, 1 dakikada %16'ya iniyor (Prometheus, düzeltme 1 koşusu). JIT derleyici thread'leri istek thread'leriyle aynı 400m kotayı paylaşıyor.
+
+### Düzeltmeler
+
+**Düzeltme 1** (platform varsayılanı, 300 uygulamanın hepsine):
+- `maxUnavailable: 0`. Kapasite hiç düşmüyor; yeni pod hazır olmadan eski pod gitmiyor. Bedeli kotada surge payı: prod'da en kötü durum 1,95 / 2 CPU, merge'den önce `ci/check-quota.sh` doğruluyor.
+- `preStop: sleep 10`. Pod önce endpoint'ten çıkıyor, 10 sn sonra SIGTERM alıyor. Spring Boot `server.shutdown: graceful` ile süren isteği bitiriyor. terminationGracePeriod 30 sn bu ikisine yetiyor.
+
+Sonuç: **981 → 1** başarısız istek. Kalan tek hata 00:12:44'te: `fetch failed`, 26 ms'de. Bu bir timeout değil, eski orders-api pod'unun kapanmasından 3-5 sn sonra kopan bir keep-alive bağlantısı. web-portal'ın bağlantı havuzu, sürekli yük altında boşa düşmeyen bir bağlantıyı preStop boyunca eski pod'da kullanmaya devam ediyor. SIGTERM'de Tomcat bağlantıyı kapatırken yolda bir istek varsa kopuyor. p95 de 536 ms'ye çıktı: hata yok, ama soğuk pod'lar yavaş.
+
+**Düzeltme 2** (yalnız `java` tipinin varsayılanı):
+- `SERVER_TOMCAT_MAXKEEPALIVEREQUESTS=20`. Tomcat her 20 istekte cevaba `Connection: close` koyuyor. Yük altındaki bir bağlantı preStop'un 10 sn'si içinde temiz şekilde kapanıyor, istemci yeni bağlantıyı yalnız hazır pod'lara açıyor. Doğrulama: web-portal pod'undan aynı bağlantıyla 45 istek, sunucu 20. ve 40. istekte kapattı. Bedeli yük altında saniyede ~1 yeni TCP bağlantısı.
+- `minReadySeconds: 30`. Yeni JVM hazır olduktan sonra eski pod'lar 30 sn daha kalıyor. Soğuk pod bu sürede trafiğin yalnız üçte birini alıyor, ısınmadan yarısını almıyor.
+
+
+Sonuç: **0 başarısız istek** (9.793 / 9.793), restart yok. Hedefe ulaşıldı. Bu ayarlar platform varsayılanı olduğu için yeni her uygulamaya kendiliğinden geliyor.
+
+**Çözülmeyen: rollout sırasında gecikme.** Koşunun tamamında p95 768 ms, yani SLO'nun üstünde. Hata yok, ama soğuk JVM'ler yavaş. Yeni orders-api pod'u hazır olduktan sonraki ~30 sn, trafiğin yalnız üçte birini alırken bile limitine yapışık çalışıyor: throttled %95-99, 45. saniyede %43, sonra %20 civarı. Yeni pod'un açılışında JIT ve başlangıç işi istek thread'leriyle aynı 400m'yi paylaşıyor. minReadySeconds'ın gecikmeye faydası görülmedi: 536 ms'den 768 ms'ye. Tek koşu, gürültü payı büyük. Rollout'u pod başına 30 sn uzatıyor, karşılığında soğuk pod'un tam yük almadan ısınmasını garanti ediyor. Ayar duruyor, faydası kanıtlanmadı.
+
+Gecikme için sıradaki adımlar (ölçmedim):
+- **Image'da AppCDS ya da JDK 25 AOT cache:** Açılış maliyetini build'e taşır. Çalışma profili de cache'e girerse ısınma kısalır.
+- **Açılışta CPU artırımı:** Pod geçici olarak yüksek limitle başlar, in-place resize ile limiti indirilir. Kotada ayrıca pay gerektirir.
+- **Yük dengeleyicide slow start:** Yeni pod'a trafik kademeli verilir (Envoy/Gateway API). kube-proxy bunu yapamıyor.
+
+## 3e. Yorum
+
+### Laptop'taki ölçümler prod hakkında ne söyler, ne söylemez
+
+**Söyler** (mekanizma olduğu için ortamdan bağımsız):
+- **Göreli sıralama:** Hangi ayar hangisinden iyi? Probe timeout'u kapasiteyi 7'den 12'ye çıkardı. Aynı CPU'yla 2×400m JVM, 3×300m'yi geçti. Bunlar prod'da da aynı yönde çıkar.
+- **Darboğazın yeri ve mekanizması:** CFS throttling, limitin %60-70'inde başlayan kuyruk ve istek başına CPU maliyeti. Bu maliyet kapasite planının girdisi: orders-api ~14 ms, web-portal ~9 ms. Prod CPU'su bir katsayıyla çevrilir.
+- **Arıza modları:** liveness ölüm sarmalı, terk edilmiş istekleri işlemeye devam eden metastable çöküş, rollout'un kota kilidi, deploy sırasındaki hata kaynakları. Bunlar prod'da da olur, laptop'ta ucuza yakalandı.
+
+**Söylemez:**
+- **Mutlak RPS:** Ölçümler tek node'da, host'la paylaşılan 8 vCPU'da yapıldı. VM saati %8,6 yavaş. Host yükü sonucu bozabiliyor: host'ta başlayan ağır bir iş ölçümleri geçersiz kıldı. Prod node'unun CPU'su, turbo davranışı ve komşu yükü farklı. Buradaki "24 istek/sn" prod'da bir sayı değil, bir yöntem.
+- **Gerçek trafik:** Tek sayfa, sabit 50 sipariş, cache yok, oturum yok. Gerçek veritabanı, ağ gecikmesi, TLS ve OpenShift router yok; k6 doğrudan ClusterIP'ye gidiyor. Gerçek kullanıcı karışımı başka bir endpoint'i darboğaz yapabilir.
+- **Çok node ve zaman:** Node kaybı, pod'ların node'lara dağılımı, node'lar arası ağ yok. Koşular 5 dakika; saatlerce süren bellek sızıntısı ve GC davranışı (soak) ölçülmedi.
+
+### 300 uygulama için yük testi bir platform hizmeti olarak
+
+- **Kontrat:** Ekip `platform.yaml`'da SLO'yu ve beklenen tepe yükü beyan eder, ör. `performance: { p95: 500ms, success: 99%, peakRps: 30, path: / }` (öneri). Başarı tanımı (body kontrolü) da oradadır: bu case'te "sipariş listesi görünüyor". Eşiği ürün ekibi belirler, platform varsayılan ve alt sınır verir.
+- **Senaryo platformun:** `perf/` script'leri parametreli bir şablon: açık model, aynı faz etiketleri, aynı threshold'lar. Ekip script yazmaz, yalnız beyan eder.
+- **Ne zaman koşar:**
+  1. Her dev deploy'undan sonra 1-2 dakikalık performans smoke'u, beyan edilen yükün bir kısmında. Kırmızıysa promotion PR'ı açılmaz.
+  2. Prod benzeri izole perf ortamında gece veya haftalık kapasite koşusu: stress, ardından load.
+  3. Kampanyadan önce talep üzerine.
+- **Sonuçlar:** k6 metrikleri Prometheus'a gider (bu repoda remote write ile). Özet JSON nesne deposuna yazılır ve platform DB'de deploy kaydına (commit, digest, config) bağlanır. Pano Grafana'da.
+- **Regresyon:** Aynı senaryo, hız ve ortamda iki metrik bir önceki release ile karşılaştırılır:
+  - p95;
+  - istek başına CPU (CPU-saniye / istek). Gürültülü ortamda p95'ten çok daha kararlı; bu deneylerde basamaktan basamağa p95 oynarken bu metrik ±%10 içinde kaldı.
+
+  %20'den fazla kötüleşme promotion PR'ına uyarı olarak düşer, SLO ihlali promotion'ı bloklar.
+- **Gürültü disiplini:** Bu case'in dersi. Yük üretici ve test edilen uygulama izole node'larda koşar. Koşudan önce "ortam temiz mi" kontrolü yapılır (node CPU'su, başka koşu). Karar tek koşuyla değil, 3 koşunun medyanıyla verilir.
+- **Kapasiteden boyuta:** Ölçülen istek başına maliyet `size` profillerini ve HPA hedefini besler. "Önceki projeden kopyalandı" değerinin yerine ölçülmüş değer gelir.
