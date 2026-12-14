@@ -89,13 +89,13 @@ OpenShift'te admission katmanı `restricted-v2` SCC artı Kyverno ya da Gatekeep
 
 Bu repoda ölçülen pod başına sürdürülebilir yük (Görev 3, `docs/PERFORMANCE.md`; p95 < 500 ms, başarı ≥ %99):
 
-| CPU limiti | orders-api (Java, 12,8 ms CPU/istek) | web-portal (Next.js, 7,8 ms CPU/istek) |
+| CPU limiti | orders-api (Java, sıcak pod'da 12,8-14 ms CPU/istek) | web-portal (Next.js, 7,8-8,3 ms CPU/istek) |
 |---|---|---|
 | 250m, başlangıç probe'ları | 7 istek/sn | — |
 | 250m, platformun probe'ları | 12 istek/sn | ≥ 16 istek/sn (iki pod 32-34'ü taşıdı, darboğaz değildi) |
 | 400m | 16-17 istek/sn | — |
 
-Kural: pod, CPU limitinin %60-70'inden sonra CFS throttling yüzünden kuyruk üretiyor. Pod başına kapasite ≈ 0,65 × limit / istek başına CPU. İstek başına CPU'yu uygulamanın yük testi ölçer, katsayıyı platform. Boyut profili ve `size: small`'ın anlamı: `docs/PLATFORM_YAML.md`.
+Kural: pod, CPU limitinin %60-70'inden sonra CFS throttling yüzünden kuyruk üretiyor. Pod başına kapasite ≈ (0,6-0,65) × efektif CPU limiti / istek başına CPU. Bu laptop'ta efektif limit VM saati yüzünden ~%9 küçük (400m ≈ 0,366 core): 400m'de 0,6-0,65 × 0,366 / 0,0128-0,014 ≈ 16-19 istek/sn, ölçülen 16-17. İstek başına CPU'yu uygulamanın yük testi ölçer, katsayıyı platform. Boyut profili ve `size: small`'ın anlamı: `docs/PLATFORM_YAML.md`.
 
 ## 5. Geçiş planı
 

@@ -127,7 +127,6 @@
           "value": 8,
           "min": 0,
           "max": 23
-time="2026-12-13T12:05:30Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
         }
       },
       "checks": {

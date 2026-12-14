@@ -14,7 +14,6 @@
     "durationS": 300,
     "vus": 102
   },
-time="2026-12-13T14:04:18Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
   "durationS": 328.29112899200004,
   "requests": 5401,
   "rps": 16.451860933871338,

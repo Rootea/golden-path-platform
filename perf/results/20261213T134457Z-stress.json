@@ -139,7 +139,6 @@
       "orderListVisible": 0.2649134060295061,
       "failed": 1146,
       "ok": false
-time="2026-12-13T13:55:22Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{phase:12rps}, http_req_duration{phase:22rps}, http_req_duration{phase:24rps}, http_req_duration{phase:26rps}, order_list_visible, order_list_visible{phase:24rps}, order_list_visible{phase:26rps}' have been crossed"
     }
   ],
   "thresholds": [

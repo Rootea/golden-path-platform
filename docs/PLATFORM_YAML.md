@@ -33,7 +33,7 @@ spec:
 **`size: small` artık "250m CPU" demek değil.** Aynı 250m'lik Java pod'u başlangıç probe'larıyla 7 istek/sn taşıdı, yalnız probe timeout'ları değişince 12. CPU aynıydı; farkı ayarın yanındaki platform varsayılanları yarattı. 400m'de pod başına 16-17 istek/sn ölçüldü (iki pod 32-34). Yani bir boyut tek başına kapasite söylemez. Kapasite şunların toplamı:
 - CPU ve memory;
 - probe zamanlaması, rollout stratejisi, runtime ayarları;
-- uygulamanın istek başına maliyeti: orders-api 12,8 ms, web-portal 7,8 ms.
+- uygulamanın istek başına maliyeti: sıcak pod'larda orders-api 12,8-14 ms, web-portal 7,8-8,3 ms.
 
 İlk ikisi platformun, sonuncusu uygulamanın. Bu yüzden `size` platformun ölçüp garanti ettiği bir paket olmalı: kaynaklar artı onları doğru kullandıran varsayılanlar. Paketin yanında tip başına ölçülmüş bir "pod başına istek/sn" tablosu durur (`docs/PLATFORM_DESIGN.md` §4).
 

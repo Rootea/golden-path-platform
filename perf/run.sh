@@ -141,7 +141,8 @@ reason="$(k get pod "$pod" -o jsonpath='{.status.containerStatuses[0].state.term
 mkdir -p "$perf_dir/results"
 out="$perf_dir/results/$stamp-$scenario"
 k logs "$pod" >"$out.log"
-awk '$0 == "K6_SUMMARY_JSON_END" {f = 0} f {print} $0 == "K6_SUMMARY_JSON_BEGIN" {f = 1}' "$out.log" >"$out.json"
+# k6 logs to stderr; kubectl merges it into the stream, so its logfmt lines can land inside the JSON block.
+awk '$0 == "K6_SUMMARY_JSON_END" {f = 0} f && !/^time="/ {print} $0 == "K6_SUMMARY_JSON_BEGIN" {f = 1}' "$out.log" >"$out.json"
 if [[ -s "$out.json" ]]; then
   printf '\nsummary  %s\n' "$out.json"
 else

@@ -97,7 +97,6 @@
           "min": 0
         }
       },
-time="2026-12-13T23:42:57Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
       "http_req_failed": {
         "values": {
           "fails": 11401,

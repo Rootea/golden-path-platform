@@ -74,7 +74,6 @@
         "contains": "time",
         "values": {
           "count": 12001,
-time="2026-12-13T23:51:29Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
           "avg": 0.02864559370052511,
           "min": 0.003558,
           "med": 0.006125,

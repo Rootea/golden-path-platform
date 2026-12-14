@@ -11,7 +11,6 @@
   "params": {
     "timeoutS": 5,
     "rate": 9,
-time="2026-12-13T12:39:29Z" level=error msg="thresholds on metrics 'http_req_duration, order_list_visible' have been crossed"
     "durationS": 300,
     "vus": 52
   },

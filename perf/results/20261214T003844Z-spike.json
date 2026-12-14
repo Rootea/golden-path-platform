@@ -1,6 +1,5 @@
 {
   "scenario": "spike",
-time="2026-12-14T00:47:01Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{phase:spike}' have been crossed"
   "testid": "20261214T003844Z-spike",
   "target": "http://web-portal.prod.svc.cluster.local:8080/",
   "finishedAt": "2026-12-14T00:47:01.957Z",

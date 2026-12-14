@@ -19,7 +19,6 @@
   "requests": 9793,
   "rps": 18.360804059627437,
   "droppedIterations": 0,
-time="2026-12-14T00:18:43Z" level=error msg="thresholds on metrics 'failed_upstream_error, http_req_duration' have been crossed"
   "latencyMs": {
     "avg": 117.49535843469798,
     "med": 19.736526,

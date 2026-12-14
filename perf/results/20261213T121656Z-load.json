@@ -5,7 +5,6 @@
   "finishedAt": "2026-12-13T12:22:35.042Z",
   "passed": false,
   "slo": {
-time="2026-12-13T12:22:35Z" level=error msg="thresholds on metrics 'http_req_duration, order_list_visible' have been crossed"
     "p95Ms": 500,
     "orderListVisible": 0.99
   },

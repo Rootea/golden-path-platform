@@ -1,7 +1,6 @@
 {
   "scenario": "stress",
   "testid": "20261213T144043Z-stress",
-time="2026-12-13T14:49:48Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{phase:20rps}, http_req_duration{phase:25rps}, http_req_duration{phase:30rps}, http_req_duration{phase:35rps}, http_req_duration{phase:40rps}, http_req_duration{phase:45rps}, http_req_duration{phase:50rps}, order_list_visible, order_list_visible{phase:25rps}, order_list_visible{phase:30rps}, order_list_visible{phase:35rps}, order_list_visible{phase:40rps}, order_list_visible{phase:45rps}, order_list_visible{phase:50rps}' have been crossed"
   "target": "http://web-portal.prod.svc.cluster.local:8080/",
   "finishedAt": "2026-12-13T14:49:48.137Z",
   "passed": false,

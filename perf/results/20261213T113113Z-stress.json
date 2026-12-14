@@ -53,7 +53,6 @@
       "passes": 6219,
       "fails": 0
     },
-time="2026-12-13T11:41:36Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{phase:14rps}, http_req_duration{phase:16rps}, order_list_visible, order_list_visible{phase:14rps}, order_list_visible{phase:16rps}' have been crossed"
     {
       "name": "order list visible",
       "passes": 5173,

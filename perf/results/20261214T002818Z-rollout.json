@@ -28,7 +28,6 @@
     "max": 9513.725779
   },
   "orderListVisible": {
-time="2026-12-14T00:37:21Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
     "rate": 1,
     "passes": 9793,
     "fails": 0

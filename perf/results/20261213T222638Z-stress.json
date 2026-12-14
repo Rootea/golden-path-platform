@@ -40,7 +40,6 @@
     "fails": 4
   },
   "failures": {
-time="2026-12-13T22:34:35Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{phase:28rps}, http_req_duration{phase:36rps}' have been crossed"
     "network": 0,
     "http_status": 0,
     "upstream_error": 4,
