@@ -35,7 +35,9 @@ platform:
   types:
     java:
       writablePaths: [/tmp]
-      env: {}
+      env:
+        SERVER_TOMCAT_MAXKEEPALIVEREQUESTS: "20" # recycle keep-alive connections within the preStop window
+      rollout: { minReadySeconds: 30 } # a cold JVM warms up on a third of the traffic before an old pod leaves
       metricsPath: /actuator/prometheus
       probes:
         startup: { path: /actuator/health/liveness, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 36 }

@@ -28,7 +28,7 @@ platform.example.com/environment: {{ .Values.environment }}
   "replicas" ($e.replicas | default 1)
   "autoscaling" ($e.autoscaling | default dict)
   "resources" ($e.resources | default (index .Values.platform.sizes $size))
-  "rollout" (mergeOverwrite (deepCopy .Values.platform.rollout) ($e.rollout | default dict))
+  "rollout" (mergeOverwrite (deepCopy .Values.platform.rollout) ($t.rollout | default dict) ($e.rollout | default dict))
   "type" $t
   "env" $env) -}}
 {{- end }}
