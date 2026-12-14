@@ -120,9 +120,16 @@ Kaba oran: mantığın ~%80'i aynen taşınıyor, değişen ~%20'si araca özgü
 - Promotion PR'ları `GITHUB_TOKEN` ile açılıyor. GitHub bu PR'lardaki `pull_request` run'larını onay bekleyen durumda oluşturuyor. Gerçekte bir GitHub App token'ı kullanılır ve normal check'ler koşar.
 - Laptop'ta Docker Desktop VM saati yavaş akıyor. Ölçümler buna göre yorumlandı (`docs/PERFORMANCE.md`, ortam bölümü).
 
+## Bonuslar
+
+**Yapılanlar:**
+- **Ölçüm altyapısı:** Prometheus + Grafana. k6 metrikleri remote write ile Prometheus'a gidiyor; Grafana'da k6 ve JVM dashboard'ları var (`gitops/platform/monitoring/values.yaml`).
+- **Bütçe zorlama (pipeline katmanında):** `ci/check-quota.sh` rollout'un en kötü anını prod kotasıyla karşılaştırıyor ve sığmayan PR'ı kırıyor. Admission katmanı (Kyverno) yok.
+
 ## Yapsaydım nasıl yapardım
 
-<!-- TODO(gorev3): bitmeyen bonuslar netlesince -->
+- **Performans smoke testi pipeline'da:** dev deploy'undan sonra kısa bir `load` koşusu, threshold'lar gate. Script'ler hazır (`perf/`). Eksik olan, CI runner'ının cluster'a erişmesi: kind laptop'ta, runner GitHub'da.
+- **Rollout'ta gecikme:** image'da AppCDS ya da JDK 25 AOT cache; ya da yük dengeleyicide slow start (`docs/PERFORMANCE.md` 3d).
 - **Kyverno:** chart'ın güvenlik varsayılanlarını ve bütçeyi admission'da zorlayan politikalar. Aynı politikalar pipeline'da `kyverno apply` ile koşar (`docs/PLATFORM_DESIGN.md` §4).
 - **`platformctl`:** `platform.yaml`'dan pointer, caller workflow ve CODEOWNERS satırı üreten küçük bir CLI.
 - **Argo Rollouts:** prod'da canary; adımları k6'nın SLO metriklerine bağlı analysis.

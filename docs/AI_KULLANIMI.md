@@ -55,4 +55,6 @@ Kural: AI'ın ürettiği hiçbir iddia "kaynağı ya da ölçümü gösterilmede
 
 Merdivenin bir dakikası, CFS throttling birikmelerini ve probe kaynaklı restart'ları göstermeye yetmiyor. Kapasite artık şöyle belirleniyor: merdiven aralığı daraltıyor, sonuç 5 dakikalık sabit yükle teyit ediliyor.
 
-<!-- TODO(gorev3): deneyler bitince varsa ikinci ornek (or. dikey vs yatay olcekleme beklentisi) -->
+**Bütçeyi küçük pod'lara yaymak (deney 3).** AI'ın önerisi orders-api'yi ölçülen maliyete göre 3×300m'ye yaymaktı. Beklenti ~30 istek/sn'ydi, ölçülen 20'nin altında kaldı. Az ama büyük pod'a döndüm: 2×400m, 34 istek/sn taşıdı (deney 4).
+
+AI'ın başarısızlık için ilk açıklaması "küçük JVM sayfa başına pahalı" idi. Bu açıklama 1 dakikalık merdiven pencerelerinden geliyordu. web-portal aynı ayarla sonradan 5 dakikalık koşuda çok daha ucuz çıktı. Açıklamayı dokümanda silmedim, "zayıf" diye işaretledim.
