@@ -107,4 +107,4 @@ Cluster'da bu dizinler chart'taki `types.<type>.writablePaths` listesinden empty
 - Bant artık statik HTML değil, her istekte server'da render ediliyor. Ana sayfa zaten her istekte orders-api'yi çağırdığı için ek maliyet ihmal edilebilir.
 - Değer client JS'te yok. İleride client tarafında ortam bilgisi gerekirse server component'ten prop olarak geçilir ya da bir `/api/config` endpoint'i eklenir. `window.__ENV` gibi bir inline script enjeksiyonu yerine bunu tercih ederim: CSP ile çakışmıyor, cache'lenen HTML'e ortam bilgisi girmiyor.
 - Platform kuralı: `NEXT_PUBLIC_*` yalnızca gerçekten build-time sabiti olan değerler için kullanılır. Ortama göre değişen her değer server-side, çalışma anında okunur.
-- Doğrulama: aynı digest dev'de `DEV` (mavi), prod'da `PROD` (kırmızı) gösteriyor; ekran görüntüleri `docs/demo/` altında. <!-- TODO(demo): cluster ayağa kalkınca dev ve prod bant ekran görüntüleri -->
+- Doğrulama: aynı digest dev'de `DEV` (mavi), prod'da `PROD` (kırmızı) gösteriyor; ekran görüntüleri [`docs/demo/`](demo/README.md) altında.

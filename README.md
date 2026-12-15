@@ -42,7 +42,7 @@ bash scripts/up.sh
 2. Argo CD'yi ve root app'i kurar (`infra/bootstrap`).
 3. Argo CD'deki her uygulama Synced/Healthy olana kadar bekler, sonunda adresleri basar.
 
-Bu laptop'ta ölçülen süre: cluster 2,5 dk, bootstrap ve senkronizasyon 9 dk. <!-- TODO(demo): temiz makinede up.sh toplam suresi -->
+Bu laptop'ta ölçülen süre: cluster 2,5 dk, bootstrap ve senkronizasyon 9 dk.
 
 | Adres | |
 |---|---|

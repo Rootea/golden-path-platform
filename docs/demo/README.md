@@ -19,7 +19,15 @@ web-portal-dev=Synced/Healthy
 web-portal-prod=Synced/Healthy
 ```
 
-Ekran görüntüleri: `argocd-applications.png`, `portal-dev.png`, `portal-prod.png`. <!-- TODO(demo): ekran goruntuleri eklenecek -->
+<!-- TODO(demo): argocd-applications.png -->
+
+Portal, 2026-12-15 (dev'de mavi `DEV`, prod'da kırmızı `PROD` bandı):
+
+![web-portal dev](portal-dev.png)
+
+![web-portal prod](portal-prod.png)
+
+Bu görüntüler alınırken iki ortamda aynı kaynağın farklı build'leri çalışıyordu: prod web-portal'da rollback demosundaki `sha-b097f1b4fbc2`, dev'de sonraki bir CI build'i. `platform.yaml` değişikliği de CI'ı tetikliyor ve her build yeni bir digest üretiyor. Aynı digest'in iki ortamda iki bant gösterdiğinin kanıtı aşağıdaki `kubectl` + `curl` çıktısı.
 
 ## Build once, deploy many
 
