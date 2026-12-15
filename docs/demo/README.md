@@ -19,7 +19,9 @@ web-portal-dev=Synced/Healthy
 web-portal-prod=Synced/Healthy
 ```
 
-<!-- TODO(demo): argocd-applications.png -->
+Argo CD arayüzü, 2026-12-15: 10 Application, filtre panelinde Healthy 10, Synced 10.
+
+![Argo CD applications](argocd-applications.png)
 
 Portal, 2026-12-15 (dev'de mavi `DEV`, prod'da kırmızı `PROD` bandı):
 
