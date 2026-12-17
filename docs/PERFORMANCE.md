@@ -181,7 +181,7 @@ Kazancın kaynakları:
 
 Bu uygulamada %75 güvenli, çünkü canlı veri küçük. Ama heap üst sınırına kadar dolarsa 371 + 73 = 444 MiB eder. Thread stack'leri ve GC yapılarına ~70 MiB kalır, bu da 200 dolu Tomcat thread'iyle sınırdadır. Heap'i gerçekten dolan bir uygulamada oranı %60-65'e indirmek gerekir (öneri; NMT bu turda ölçülmedi).
 
-Working set (261 MiB) memory request'i (256 MiB) aşmış durumda. Node bellek baskısında request'i aşan pod ilk tahliye edilir. Bu yüzden JVM'de memory request limit'e eşitlenmeli. Kota yalnız limit'leri saydığı için bu kotadan yemez, yalnız node'daki planlama payını kullanır.
+Working set (261 MiB) memory request'i (256 MiB) aşmış durumda. Node bellek baskısında request'i aşan pod ilk tahliye edilir. Bu yüzden JVM'de memory request limit'e eşitlenmeli; prod'da uygulandı (`gitops/apps/orders-api/platform.yaml`, 512Mi/512Mi). Kota yalnız limit'leri saydığı için bu kotadan yemez, yalnız node'daki planlama payını kullanır.
 
 ## 3c. Spike ve otomatik ölçekleme
 
