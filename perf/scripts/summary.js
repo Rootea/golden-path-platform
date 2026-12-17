@@ -8,7 +8,7 @@ export function summarize(data, scenario, params, phases) {
   const metrics = data.metrics;
   const values = (name) => (metrics[name] && metrics[name].values) || {};
   const reqs = values('http_reqs');
-  const dur = values('http_req_duration');
+  const dur = metrics['http_req_duration{name:portal_home}'] ? values('http_req_duration{name:portal_home}') : values('http_req_duration'); // smoke excludes its warm-up
   const vis = values('order_list_visible');
 
   const failures = {};

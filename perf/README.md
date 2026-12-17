@@ -33,13 +33,13 @@ bash perf/run.sh load RATE=4 PROM_RW=1        # or: PROM_RW=1 bash perf/run.sh l
 
 | Scenario | Executor | Parameters (default) |
 |---|---|---|
-| `smoke` | `per-vu-iterations`, 1 VU | `ITERATIONS` (30) |
+| `smoke` | `per-vu-iterations`, 1 VU | `ITERATIONS` (30), `WARMUP` (20 unmeasured requests in `setup()`) |
 | `load` | `constant-arrival-rate` | `RATE` (3), `DURATION` (5m) |
 | `stress` | `ramping-arrival-rate`, staircase | `STEPS` (2,4,6,8,10,15,20,30), `STEP_DURATION` (1m), `RAMP` (10s) |
 | `spike` | `ramping-arrival-rate` | `BASE_RATE` (2), `SPIKE_RATE` (20), `BASE_DURATION` (1m), `SPIKE_RAMP` (10s), `SPIKE_DURATION` (2m), `RECOVERY_DURATION` (3m) |
 | `rollout` | `constant-arrival-rate` | `CAPACITY` (runs at 60% of it) or `RATE`, one is required; `DURATION` (10m) |
 
-Every scenario also takes `BASE_URL` (`http://web-portal.prod.svc.cluster.local:8080/`), `TIMEOUT` (5s), `VUS` (computed, see below) and `LOG_FAILURES` (on for smoke and rollout, at most 20 lines per VU). `run.sh` sets `TEST_ID=<timestamp>-<scenario>`. The default rates are starting points, not capacity claims. Right after a rollout the JVM is cold (JIT warm-up), which can push smoke's p95 over 500 ms; rerun it to tell a cold start from a steady-state problem.
+Every scenario also takes `BASE_URL` (`http://web-portal.prod.svc.cluster.local:8080/`), `TIMEOUT` (5s), `VUS` (computed, see below) and `LOG_FAILURES` (on for smoke and rollout, at most 20 lines per VU). `run.sh` sets `TEST_ID=<timestamp>-<scenario>`. The default rates are starting points, not capacity claims. Right after a rollout the JVM is cold (JIT): its first requests take ~1 s and would push smoke's p95 over 500 ms, so smoke judges latency only after `WARMUP` discarded requests; `WARMUP=0` shows the cold start.
 
 ### Zero-downtime rollout run (3d)
 
