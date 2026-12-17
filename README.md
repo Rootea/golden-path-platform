@@ -153,7 +153,7 @@ Yeşil run'lar ve bir gate'in kırdığı kırmızı run: [`docs/IMAGES.md`](doc
 
 ## Harcanan süre
 
-Toplam **~12 saat** etkin çalışma, 8-15 Aralık arasında (brief'in tahmini 10-12 saat). Kaynak: çalışma oturumu kayıtları; 20 dakikadan uzun boşluklar sayılmadı.
+Toplam **~16 saat** etkin çalışma, 8-17 Aralık arasında (brief'in tahmini 10-12 saat). Case'in kendisi ~12 saat; son 4,5 saat teslim öncesi sağlamlaştırma. Kaynak: çalışma oturumu kayıtları (UTC günleri); 20 dakikadan uzun boşluklar sayılmadı.
 
 | Gün | Süre | İş |
 |---|---|---|
@@ -162,5 +162,6 @@ Toplam **~12 saat** etkin çalışma, 8-15 Aralık arasında (brief'in tahmini 1
 | 13 Aralık | 6,6 sa | Promotion, rollback ve drift kanıtları; Görev 3 deney 0-4; 3d ilk ölçüm |
 | 14 Aralık | 2,0 sa | 3c, 3d düzeltmeleri, sonuç ve dokümanlar |
 | 15 Aralık | 0,4 sa | Ekran görüntüleri, son kontrol |
+| 17 Aralık | 4,5 sa | Teslim öncesi: temiz klondan kurulum testi, repo güvenlik ayarları, multi-arch image, fork'ta promotion düzeltmesi, SLO alarmı, smoke ısınması, doküman düzeltmeleri |
 
-Bu sürenin ~4,2 saati 40 k6 koşusunun kendisi (`perf/results/*.json`, `durationS` toplamı).
+Bu sürenin ~4,2 saati 41 k6 koşusunun kendisi (`perf/results/*.json`, `durationS` toplamı).
