@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: [apps/web-portal/**, gitops/apps/web-portal/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/web-portal.yml]
+  workflow_dispatch: # rebuild on demand, e.g. to pick up a patched base image
   pull_request:
     paths: [apps/web-portal/**, gitops/apps/web-portal/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/web-portal.yml]
 

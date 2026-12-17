@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: [apps/orders-api/**, gitops/apps/orders-api/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/orders-api.yml]
+  workflow_dispatch: # rebuild on demand, e.g. to pick up a patched base image
   pull_request:
     paths: [apps/orders-api/**, gitops/apps/orders-api/**, ci/**, .github/workflows/platform-ci.yml, .github/workflows/orders-api.yml]
 
