@@ -1,6 +1,6 @@
 # Görev 1 — Container image'lar
 
-Bütün sayılar CI'dan geliyor (GitHub-hosted `ubuntu-24.04` runner, buildx + GHA layer cache). Her satırın kaynağı tablonun altındaki run linklerinde.
+Bütün sayılar CI'dan geliyor (GitHub-hosted `ubuntu-24.04` runner, buildx + GHA layer cache); run linkleri tablonun altında.
 
 ## Özet
 
@@ -69,7 +69,7 @@ Cluster'da bu dizinler chart'taki `types.<type>.writablePaths` listesinden empty
 - Image'da `USER 65532:0` var, ama `runAsUser: 1000750000` ile bu UID image'da hiç bulunmuyor. OpenShift'te de durum aynı.
 - Uygulama dosyaları root sahipli ve herkes tarafından okunabilir. Çalışma anında image içinde yazılacak tek bir dosya yok; yazma yalnızca emptyDir'lere gidiyor.
 - Grup 0 OpenShift'in geleneği. Yazılabilir olması gereken tek image dizini (`/app/.next/cache`) grup 0'a yazma izniyle geliyor.
-- `passwd`'de kaydı olmayan bir UID ile açıldığını her build'deki smoke test kanıtlıyor (`--user 1000750000:0`).
+- Her build'deki smoke test (`--user 1000750000:0`) `passwd`'de kaydı olmayan UID ile açıldığını kanıtlıyor.
 
 ## Base image seçimi
 
@@ -91,7 +91,7 @@ Cluster'da bu dizinler chart'taki `types.<type>.writablePaths` listesinden empty
 - **orders-api:** önce `pom.xml` ve `mvnw` kopyalanıyor, `dependency:go-offline` kendi katmanında çalışıyor, kaynak (`src/main`) ondan sonra kopyalanıyor. Runtime'da Spring Boot `jarmode=tools extract --layers` çıktısı üç ayrı `COPY` katmanı: dependencies, snapshot-dependencies, application. Kod değişince registry'ye yalnız uygulama katmanı gidiyor, bağımlılık katmanı aynı kalıyor.
 - **web-portal:** önce `package.json` ve `package-lock.json`, sonra `npm ci --ignore-scripts`, kaynak en son kopyalanıyor. Runtime'a yalnız Next'in `standalone` çıktısı (`server.js` ve izlenen `node_modules` alt kümesi) ile `.next/static` giriyor.
 - `.dockerignore` iki uygulamada da yerel build çıktılarını (`target/`, `.next/`, `node_modules/`), testleri ve `.env*` dosyalarını context'ten çıkarıyor. Next `.env` dosyalarını standalone çıktısına, dolayısıyla image'a kopyaladığı için `.env*` kuralı web-portal'da güvenlik meselesi. Testler CI'da ayrı bir job'da koşuyor (`build and unit test`).
-- **Neden cache mount yetmiyor:** GHA cache backend'i `RUN --mount=type=cache` içeriğini dışa aktarmıyor. Bağımlılıkların katmanın içinde kalması bu yüzden şart. Kaynak değişince 45-51 sn, ilk build'de 272-321 sn ölçülmesinin sebebi bu.
+- **Neden cache mount yetmiyor:** GHA cache backend'i `RUN --mount=type=cache` içeriğini dışa aktarmıyor. Bağımlılıkların katmanın içinde kalması bu yüzden şart.
 
 ## Next.js: build once, deploy many
 
@@ -107,4 +107,4 @@ Cluster'da bu dizinler chart'taki `types.<type>.writablePaths` listesinden empty
 - Bant artık statik HTML değil, her istekte server'da render ediliyor. Ana sayfa zaten her istekte orders-api'yi çağırdığı için ek maliyet ihmal edilebilir.
 - Değer client JS'te yok. İleride client tarafında ortam bilgisi gerekirse server component'ten prop olarak geçilir ya da bir `/api/config` endpoint'i eklenir. `window.__ENV` gibi bir inline script enjeksiyonu yerine bunu tercih ederim: CSP ile çakışmıyor, cache'lenen HTML'e ortam bilgisi girmiyor.
 - Platform kuralı: `NEXT_PUBLIC_*` yalnızca gerçekten build-time sabiti olan değerler için kullanılır. Ortama göre değişen her değer server-side, çalışma anında okunur.
-- Doğrulama: aynı digest dev'de `DEV` (mavi), prod'da `PROD` (kırmızı) gösteriyor; ekran görüntüleri [`docs/demo/`](demo/README.md) altında.
+- Doğrulama: aynı digest dev'de `DEV`, prod'da `PROD` gösteriyor ([`docs/demo/`](demo/README.md#build-once-deploy-many), `kubectl` + `curl` çıktısı).

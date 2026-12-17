@@ -1,6 +1,6 @@
 # Görev 5a — Uygulama tanımı: `platform.yaml`
 
-Geliştiricinin yazdığı tek dosya. Bu repodaki gerçek hali (`gitops/apps/orders-api/platform.yaml`):
+Geliştiricinin yazdığı tek dosya. Bu repodaki hali, yorumlar eklenmiş (`gitops/apps/orders-api/platform.yaml`):
 
 ```yaml
 apiVersion: platform.example.com/v1
@@ -17,6 +17,7 @@ spec:
     dev:
       replicas: 1
     prod:
+      env: { ROLLOUT_ID: "3" }  # Görev 3d'deki rollout'ların tetikleyicisi
       replicas: 2
       resources: { cpu: 400m, memoryRequest: 256Mi, memoryLimit: 512Mi }
 ```
@@ -30,26 +31,26 @@ spec:
 
 ## Görev 3 bu dosyayı nasıl değiştirdi
 
-**`size: small` artık "250m CPU" demek değil.** Aynı 250m'lik Java pod'u başlangıç probe'larıyla 7 istek/sn taşıdı, yalnız probe timeout'ları değişince 12. CPU aynıydı; farkı ayarın yanındaki platform varsayılanları yarattı. 400m'de pod başına 16-17 istek/sn ölçüldü (iki pod 32-34). Yani bir boyut tek başına kapasite söylemez. Kapasite şunların toplamı:
+**`size: small` artık "250m CPU" demek değil.** Aynı 250m'lik Java pod'u başlangıç probe'larıyla 7 istek/sn taşıdı, yalnız probe timeout'ları değişince 12. CPU aynıydı; farkı ayarın yanındaki platform varsayılanları yarattı. Yani bir boyut tek başına kapasite söylemez. Kapasite şunların toplamı:
 - CPU ve memory;
 - probe zamanlaması, rollout stratejisi, runtime ayarları;
-- uygulamanın istek başına maliyeti: sıcak pod'larda orders-api 12,8-14 ms, web-portal 7,8-8,3 ms.
+- uygulamanın istek başına maliyeti.
 
-İlk ikisi platformun, sonuncusu uygulamanın. Bu yüzden `size` platformun ölçüp garanti ettiği bir paket olmalı: kaynaklar artı onları doğru kullandıran varsayılanlar. Paketin yanında tip başına ölçülmüş bir "pod başına istek/sn" tablosu durur (`docs/PLATFORM_DESIGN.md` §4).
+İlk ikisi platformun, sonuncusu uygulamanın. Bu yüzden `size` platformun ölçüp garanti ettiği bir paket olmalı: kaynaklar artı onları doğru kullandıran varsayılanlar. Paketin yanında tip başına ölçülmüş bir "pod başına istek/sn" tablosu durur; bu repodaki ölçümler ve istek başına maliyet `docs/PLATFORM_DESIGN.md` §4'te.
 
 **Geliştiriciden CPU değil ihtiyaç istenmeli.** "Kaç CPU?" sorusunun cevabı bugün "önceki projeden kopyala". Sorulması gereken: beklenen tepe yük ve SLO. Öneri: `performance: { peakRps: 30, p95: 500ms, success: 99% }`. Platform, yük testinde ölçtüğü istek başına maliyetten replika × boyut önerir. `resources` override'ı kaçış kapısı olarak kalır, ama kota ve schema sınırında. Bu repoda prod orders-api'nin 400m'si böyle bir override: deneylerle bulundu, `ci/check-quota.sh` sığdığını her PR'da kontrol ediyor.
 
-**Somut değişiklikler.** Hepsi uygulama başına değil, chart varsayılanı olarak geldi:
+**Somut değişiklikler** (uygulama başına değil, platformda):
 
 | Ders (Görev 3) | Değişiklik |
 |---|---|
 | 1 sn probe timeout'u yük altında sağlıklı pod'u öldürüyor (deney 1) | Tip varsayılanı: readiness 3 sn, liveness 5 sn × 6 |
-| Kota tek durum için değil geçiş için hesaplanmalı (deney 3 kilidi) | `ci/check-quota.sh`: max(eski, yeni) limit × (replika + surge) |
+| Kota tek durum için değil geçiş için hesaplanmalı (deney 3 kilidi) | `ci/check-quota.sh`: max(eski, yeni) limit × (max(eski, yeni) replika + surge) |
 | Varsayılan rollout yük altında %10 hata verdi (3d) | Platform varsayılanı: `maxUnavailable: 0`, 10 sn preStop |
 | JVM keep-alive yarışı, soğuk JVM (3d) | `java` tipi: Tomcat 20 istekte bağlantı kapatır, minReadySeconds 30 |
 | JVM working set memory request'i aştı | Öneri: JVM'de memory request = limit (`docs/PLATFORM_DESIGN.md` S2) |
 
-Görev 3'teki kazanımların hiçbiri uygulamaya özgü değildi. Hepsi bir tipin ya da bütün platformun tuzağıydı. 40 ekibin bunu ayrı ayrı öğrenmesi yerine bir kez chart'ta çözüldü. `platform.yaml` bu yüzden kısaldı: bu dersler ekibe yazdırılmıyor.
+Bu derslerin hiçbiri uygulamaya özgü değildi; hepsi bir tipin ya da bütün platformun tuzağıydı. 40 ekip ayrı ayrı öğrenmesin diye bir kez platformda çözüldü. `platform.yaml` bu yüzden kısaldı.
 
 ## Kararı kim verir
 

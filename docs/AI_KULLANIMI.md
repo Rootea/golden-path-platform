@@ -7,9 +7,9 @@
 - **Doğrudan:** Terraform (`infra/`), Dockerfile'lar, ortak Helm chart, ApplicationSet, CI workflow'ları, k6 script'leri.
 - **Taslak:** dokümanların ilk halleri.
 - **Kaynak doğrulama:** AI'ın söylediğini sürüm notları ve kaynak koduyla karşılaştırma. Örnekler: Argo CD v3.6.4'ün gömdüğü Helm sürümü, k6 v2.4.0'da değişen output ve summary API'leri.
-- **Ölçümlerde:** k6 koşularını, Prometheus sorgularını ve sonuçların yorumunu birlikte yürüttük. Her sayının kaynağı `perf/results/` ya da bir Prometheus sorgusu.
+- **Ölçümler:** k6 koşuları, Prometheus sorguları ve sonuçların yorumu.
 
-Kural: AI'ın ürettiği hiçbir iddia "kaynağı ya da ölçümü gösterilmeden" dokümana girmedi.
+Kural: kaynağı (`perf/results/`, Prometheus sorgusu, sürüm notu) gösterilmeyen hiçbir AI iddiası dokümana girmedi.
 
 ## AI'ın yanlış ya da eksik olduğu yerler
 
@@ -19,7 +19,7 @@ Kural: AI'ın ürettiği hiçbir iddia "kaynağı ya da ölçümü gösterilmede
 - **Ne yaptım:**
   - Aynı testi yerelde koştum; sayılar kusursuzdu.
   - Cluster içinde her iterasyonun zamanını loglayan bir deneme Job'u koştum. Gecikme düzgün artmıyor, tam 2,73 sn'lik basamaklarla sıçrıyordu.
-  - Sebep Docker Desktop VM'inin duvar saatinin atlaması. Kernel'de adjtimex `tick=9139` olduğu için VM saati de %8,6 yavaş akıyor (`PERFORMANCE.md`, ortam bölümü).
+  - Sebep Docker Desktop VM'inin duvar saatinin atlaması (`PERFORMANCE.md`, VM saati bölümü).
   - Etiketi k6'nın kendi planındaki iterasyon sırasından hesaplayacak şekilde düzelttim (`259fb8b`), o tarihten önceki stress sonuçlarını attım.
 
 **2. Kapasite tahmini soğuk JVM'den yapılmıştı.**
@@ -28,8 +28,7 @@ Kural: AI'ın ürettiği hiçbir iddia "kaynağı ya da ölçümü gösterilmede
 - **Ders:** her ölçümden önce ısınma koşusu yapılıyor ve atılıyor.
 
 **3. Ortak chart'ın probe varsayılanları aşırı yükü kesintiye çeviriyordu.**
-- **Ne oldu:** Chart probe'larda `timeoutSeconds` vermiyordu, yani Kubernetes varsayılanı 1 sn geçerliydi. Liveness 3 başarısızlıkta pod'u öldürüyordu.
-- **Etki:** CPU doyduğunda health endpoint'i 1 sn'de cevap veremedi ve kubelet orders-api'yi yeniden başlattı. Soğuk JVM yük altında hiç toparlanamadı. 12 istek/sn'lik 5 dakikalık koşuda 3 restart oldu, başarı %41,6'ya düştü.
+- **Ne oldu:** Chart probe'larda `timeoutSeconds` vermiyordu, yani Kubernetes varsayılanı 1 sn geçerliydi. CPU doyduğunda health endpoint'i 1 sn'de cevap veremedi, liveness orders-api'yi yeniden başlattı ve soğuk JVM yük altında toparlanamadı: 12 istek/sn'lik 5 dakikada 3 restart, başarı %41,6.
 - **Nasıl fark ettim:** başarısızlık oranı CPU doygunluğunun açıklayabileceğinden çok yüksekti; pod event'lerinde `Liveness probe failed ... context deadline exceeded` vardı.
 - **Düzeltme:** `PERFORMANCE.md` deney 1.
 
@@ -49,12 +48,6 @@ Kural: AI'ın ürettiği hiçbir iddia "kaynağı ya da ölçümü gösterilmede
 
 ## Ölçümden sonra vazgeçtiğim öneri
 
-**1 dakikalık merdiven testinden kapasite okumak.** AI'ın ilk ölçüm planı kapasiteyi merdiven testinden okumaktı: SLO'nun yeşil kaldığı son adım. Başlangıç ayarlarında bu 13 istek/sn çıktı. Aynı ayarlarda 5 dakikalık sabit yükler başka bir tablo gösterdi:
-- 10 istek/sn bile p95 1,5 sn ile kırmızı;
-- 12 istek/sn liveness restart'larıyla çöküyor.
+**1 dakikalık merdiven testinden kapasite okumak.** AI'ın ilk planı kapasiteyi merdivende SLO'nun yeşil kaldığı son adımdan okumaktı. Başlangıç ayarlarında bu 13 istek/sn çıktı. Aynı ayarlarda 5 dakikalık sabit yükte 10 istek/sn bile p95 1,5 sn ile kırmızıydı, 12 istek/sn liveness restart'larıyla çöktü. Merdivenin bir dakikası CFS throttling birikmelerini ve probe kaynaklı restart'ları göstermiyor. Artık merdiven aralığı daraltıyor, kapasiteyi 5 dakikalık sabit yük belirliyor.
 
-Merdivenin bir dakikası, CFS throttling birikmelerini ve probe kaynaklı restart'ları göstermeye yetmiyor. Kapasite artık şöyle belirleniyor: merdiven aralığı daraltıyor, sonuç 5 dakikalık sabit yükle teyit ediliyor.
-
-**Bütçeyi küçük pod'lara yaymak (deney 3).** AI'ın önerisi orders-api'yi ölçülen maliyete göre 3×300m'ye yaymaktı. Beklenti ~30 istek/sn'ydi, ölçülen 20'nin altında kaldı. Az ama büyük pod'a döndüm: 2×400m, 34 istek/sn taşıdı (deney 4).
-
-AI'ın başarısızlık için ilk açıklaması "küçük JVM sayfa başına pahalı" idi. Bu açıklama 1 dakikalık merdiven pencerelerinden geliyordu. web-portal aynı ayarla sonradan 5 dakikalık koşuda çok daha ucuz çıktı. Açıklamayı dokümanda silmedim, "zayıf" diye işaretledim.
+**Bütçeyi küçük pod'lara yaymak (deney 3).** AI'ın önerisi orders-api'yi ölçülen maliyete göre 3×300m'ye yaymaktı. Beklenti ~30 istek/sn'ydi, ölçülen 20'nin altında kaldı. Az ama büyük pod'a döndüm: 2×400m, 34 istek/sn taşıdı (deney 4). AI'ın ilk açıklaması "küçük JVM sayfa başına pahalı" idi; bu, 1 dakikalık merdiven pencerelerinden geliyordu ve web-portal aynı ayarla 5 dakikalık koşuda çok daha ucuz çıktı. Açıklamayı dokümanda silmedim, "zayıf" diye işaretledim.

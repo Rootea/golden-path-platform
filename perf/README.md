@@ -1,6 +1,6 @@
 # Load tests (k6)
 
-k6 scenarios against the prod `web-portal` home page (`/`), run inside the cluster as a Job in the `loadtest` namespace.
+k6 scenarios against the prod `web-portal` home page (`/`), run inside the cluster as a Job in the `loadtest` namespace. Test design (what each scenario answers, the open load model, why the generator runs in the cluster): [`docs/PERFORMANCE.md`](../docs/PERFORMANCE.md), environment section and 3a.
 
 | Path | Content |
 |---|---|
@@ -31,13 +31,13 @@ bash perf/run.sh load RATE=4 PROM_RW=1        # or: PROM_RW=1 bash perf/run.sh l
 
 `KEY=VALUE` pairs become environment variables of the k6 container (scripts read them through `__ENV`). Rates are requests per second and may be decimals. Do not pass `K6_VUS`, `K6_DURATION` or `K6_ITERATIONS`: k6 applies env options over the script and they would replace the scenario.
 
-| Scenario | Executor | Question it answers | Parameters (default) |
-|---|---|---|---|
-| `smoke` | `per-vu-iterations`, 1 VU | Is prod up and does every page show the order list? Zero failures allowed. | `ITERATIONS` (30) |
-| `load` | `constant-arrival-rate` | Is the SLO met at `RATE` req/s for `DURATION`? | `RATE` (3), `DURATION` (5m) |
-| `stress` | `ramping-arrival-rate`, staircase | At which step does the SLO break? Every step is judged on its own. | `STEPS` (2,4,6,8,10,15,20,30), `STEP_DURATION` (1m), `RAMP` (10s) |
-| `spike` | `ramping-arrival-rate` | Does the SLO hold during a sudden jump (HPA reaction time), and does it recover? | `BASE_RATE` (2), `SPIKE_RATE` (20), `BASE_DURATION` (1m), `SPIKE_RAMP` (10s), `SPIKE_DURATION` (2m), `RECOVERY_DURATION` (3m) |
-| `rollout` | `constant-arrival-rate` | How many requests fail while a GitOps rollout runs at ~60% of capacity? Zero failures allowed. | `CAPACITY` (runs at 60% of it) or `RATE`, one is required; `DURATION` (10m) |
+| Scenario | Executor | Parameters (default) |
+|---|---|---|
+| `smoke` | `per-vu-iterations`, 1 VU | `ITERATIONS` (30) |
+| `load` | `constant-arrival-rate` | `RATE` (3), `DURATION` (5m) |
+| `stress` | `ramping-arrival-rate`, staircase | `STEPS` (2,4,6,8,10,15,20,30), `STEP_DURATION` (1m), `RAMP` (10s) |
+| `spike` | `ramping-arrival-rate` | `BASE_RATE` (2), `SPIKE_RATE` (20), `BASE_DURATION` (1m), `SPIKE_RAMP` (10s), `SPIKE_DURATION` (2m), `RECOVERY_DURATION` (3m) |
+| `rollout` | `constant-arrival-rate` | `CAPACITY` (runs at 60% of it) or `RATE`, one is required; `DURATION` (10m) |
 
 Every scenario also takes `BASE_URL` (`http://web-portal.prod.svc.cluster.local:8080/`), `TIMEOUT` (5s), `VUS` (computed, see below) and `LOG_FAILURES` (on for smoke and rollout, at most 20 lines per VU). `run.sh` sets `TEST_ID=<timestamp>-<scenario>`. The default rates are starting points, not capacity claims. Right after a rollout the JVM is cold (JIT warm-up), which can push smoke's p95 over 500 ms; rerun it to tell a cold start from a steady-state problem.
 
@@ -59,8 +59,6 @@ Every scenario also takes `BASE_URL` (`http://web-portal.prod.svc.cluster.local:
 
 React SSR inserts `<!-- -->` between adjacent text nodes (`Ciro<!-- --> <strong>`); none of the markers spans two text nodes, and the summary regex tolerates a separator anyway. Failures are counted by reason: `network` (no response: timeout, reset, refused; status 0), `http_status` (not 200), `upstream_error` (the 200 error page `orders-api'ye ulaşılamadı: ...`; React escapes the apostrophe, so the match is on `ulaşılamadı:`), `unexpected_body` (200 without the markers). The two checks `status 200` and `order list visible` side by side show the gap between "HTTP OK" and "user sees orders".
 
-The markers are derived from the JSX, not from a captured page: the first smoke run confirms them (it logs the reason and a body excerpt for each failure).
-
 ## SLO as thresholds
 
 | Threshold | Scenarios | Why |
@@ -76,14 +74,6 @@ Request timeout is 5 s (`TIMEOUT`): above the portal's own 3 s upstream timeout,
 `abortOnFail` is not used: stress and spike must run their full profile to show where and how the system breaks, and rollout must count every failure until the end.
 
 Exit codes (`run.sh` returns the k6 container's code): 0 all green, 99 thresholds crossed, 107 script error (for example rollout without `CAPACITY`/`RATE`), 137 generator OOMKilled.
-
-## Load model
-
-Load, stress, spike and rollout use arrival-rate executors (open model): a new request starts on schedule whether or not earlier ones have finished, the way independent users arrive. A closed model (N VUs in a loop) waits for each response before sending the next, so when the system slows down the offered load drops with it and the slow period produces fewer samples than it should (coordinated omission): latency looks better than what users get, and "RPS" becomes a result instead of a controlled input. Smoke stays closed (1 VU, sequential) because it checks correctness, not throughput.
-
-## Why the generator runs in the cluster
-
-Inside the cluster the load takes the same path as service traffic (Service DNS, kube-proxy, NetworkPolicy) and skips the host-to-kind hop (port-forward or ingress through Docker networking), which would add its own latency and become the bottleneck before the app does.
 
 ## Generator limits
 
@@ -111,10 +101,8 @@ Inside the cluster the load takes the same path as service traffic (Service DNS,
 
 ## k6 version
 
-`grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276` (multi-arch index, resolved from the Docker Hub registry API). The image runs `k6` as UID 12345 from `/home/k6`; the pod overrides the UID. v2 points that shaped these scripts:
+`grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276` (multi-arch index). The image runs `k6` as UID 12345 from `/home/k6`; the pod overrides the UID. v2 points that shaped these scripts:
 
 - `handleSummary` still receives the classic data shape in v2.4.0 (the new machine-readable format stays behind `--new-machine-readable-summary`); `summary.js` reads the classic shape.
 - The built-in text summary is not importable, and the docs point to a remote jslib import; `summary.js` prints its own block instead, so nothing is downloaded at runtime.
 - `experimental-prometheus-rw` is deprecated since v2.4.0: it works and logs a warning, removal is planned for v3 (replacement: the `opentelemetry` output).
-- Removed in v2 but not used here: `externally-controlled` executor, `--no-summary`, `--summary-mode=legacy`, `k6 login`; the REST API no longer starts by default.
-- Unchanged: arrival-rate executors, threshold syntax (including `abortOnFail`), exit code 99 for crossed thresholds.

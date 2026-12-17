@@ -87,9 +87,9 @@ promote     -> gitops/envs/prod/<app>.yaml'a aynı digest + PR -> merge = prod o
 | Tek ortak Helm chart | 300 uygulamada güvenlik politikası, probe'lar ve rollout ayarları tek yerden; geliştirici yalnız `platform.yaml` yazar | Uygulamaya özel ihtiyaçlar chart'a parametre olarak girmeli |
 | ApplicationSet + git files generator | Yeni uygulama = yeni pointer dosyası; Argo CD'de elle hiçbir şey yapılmıyor | Bir dosya = bir Application; dosya düzeni kontrat |
 | Pointer'da tag + digest | Tag okunsun diye, digest değişmezlik için; prod'a dev'de test edilen digest çıkıyor | Pointer'ı yalnız CI ve promote script'i yazar |
-| Prod onayı = promotion PR'ının merge'ü | Onay Git'te kalıyor; rollback aynı yoldan | GitHub Free private repoda branch protection yok, onay zorlanamıyor |
+| Prod onayı = promotion PR'ının merge'ü | Onay Git'te kalıyor; rollback aynı yoldan | Onayı branch protection ve CODEOWNERS zorlar; bu repoda yok (aşağıda) |
 | `automated` + `prune` + `selfHeal` iki ortamda da | Bugünkü sorun elle yapılan değişiklikler; prod'da drift ~1 sn'de geri alınıyor | On-call `kubectl` ile hızlı düzeltme yapamaz, acil yol da Git |
-| External Secrets, Kubernetes provider | Repoda düz metin yok; tohum Terraform'da write-only argümanla, state'e girmiyor | Gerçek ortamda Vault/Secrets Manager provider'ı olur |
+| External Secrets, Kubernetes provider | Repoda düz metin yok; tohum Terraform'da write-only argümanla, state'e girmiyor | Bu repoda kaynak cluster içi bir Secret (aşağıda) |
 | Distroless runtime image | Shell ve paket yöneticisi yok, düşük CVE | `kubectl exec` yok; debug için `kubectl debug` |
 | Next.js banner'ı server-side `APP_ENV` | Aynı image her ortamda doğru bandı gösteriyor | Bant artık statik değil (`docs/IMAGES.md`) |
 | Trivy yalnız düzeltmesi olan CRITICAL'da kırıyor | Düzeltilemeyen bulguda kırmak gate'i bypass ettirir | HIGH'lar özet ve artifact'ta izleniyor |
@@ -102,7 +102,7 @@ Mantık `ci/*.sh` script'lerinde: `trivy-gate.sh`, `smoke-test.sh`, `render-and-
 **Jenkins'e olduğu gibi taşınanlar:** bütün `ci/*.sh`, gate eşikleri, tag ve pointer kuralları, GitOps akışı. Jenkins Shared Library'de her adım tek satırlık `sh 'bash ci/<script>.sh ...'` olur.
 
 **Yeniden yazılanlar:**
-- Reusable workflow çağrısı → Shared Library `vars/platformCi.groovy`.
+- Reusable workflow çağrısı → Shared Library `vars/platformCi.groovy` (bu repoda [`jenkins/`](jenkins/vars/platformCi.groovy), çalıştırılmadı).
 - `GITHUB_TOKEN` ile GHCR girişi ve bot commit'i → Jenkins credentials.
 - `actions/checkout`, buildx GHA layer cache → Jenkins agent workspace ve registry cache (`--cache-to type=registry`).
 - Job summary → Jenkins artifact / HTML raporu.
@@ -110,14 +110,18 @@ Mantık `ci/*.sh` script'lerinde: `trivy-gate.sh`, `smoke-test.sh`, `render-and-
 
 Kaba oran: mantığın ~%80'i aynen taşınıyor, değişen ~%20'si araca özgü yapıştırıcı.
 
+Yeşil run'lar ve bir gate'in kırdığı kırmızı run: [`docs/IMAGES.md`](docs/IMAGES.md).
+
 ## Bilerek basitleştirdiklerim
 
 - Uygulama kodu, GitOps tanımları ve chart aynı repoda. Gerçekte uygulama, platform ve GitOps repoları ayrı olur (`docs/PLATFORM_DESIGN.md` §1).
 - Tek cluster'da iki namespace (dev, prod). Gerçekte ortam başına cluster ve kendi Argo CD'si.
 - External Secrets'in kaynağı cluster içindeki bir Secret. Gerçekte Vault ya da bulut secret manager.
 - Prod onayı zorunlu değil: GitHub Free private repoda branch protection ve CODEOWNERS zorlaması yok. `.github/CODEOWNERS` niyeti gösteriyor.
+- NetworkPolicy yalnız ingress'i kısıtlıyor (brief'in istediği). Egress default-deny ve platform namespace'lerinde default-deny yok.
+- `platform` AppProject'i geniş: eklentiler cluster-scope kaynak kuruyor. `apps` projesi yalnız `dev` ve `prod`'a, namespace-scope kaynaklara yazabiliyor; ResourceQuota ve LimitRange'e dokunamıyor (`gitops/argocd/projects.yaml`).
 - TLS yok, `*.localtest.me` üzerinden HTTP.
-- Promotion PR'ları `GITHUB_TOKEN` ile açılıyor. GitHub bu PR'lardaki `pull_request` run'larını onay bekleyen durumda oluşturuyor. Gerçekte bir GitHub App token'ı kullanılır ve normal check'ler koşar.
+- Promotion PR'ları `GITHUB_TOKEN` ile açılıyor, bu yüzden check'leri elle onaylanmalı ([`docs/demo/`](docs/demo/README.md)). Gerçekte bir GitHub App token'ı kullanılır.
 - Laptop'ta Docker Desktop VM saati yavaş akıyor. Ölçümler buna göre yorumlandı (`docs/PERFORMANCE.md`, ortam bölümü).
 
 ## Bonuslar
@@ -125,6 +129,7 @@ Kaba oran: mantığın ~%80'i aynen taşınıyor, değişen ~%20'si araca özgü
 **Yapılanlar:**
 - **Ölçüm altyapısı:** Prometheus + Grafana. k6 metrikleri remote write ile Prometheus'a gidiyor; Grafana'da k6 ve JVM dashboard'ları var (`gitops/platform/monitoring/values.yaml`).
 - **Bütçe zorlama (pipeline katmanında):** `ci/check-quota.sh` rollout'un en kötü anını prod kotasıyla karşılaştırıyor ve sığmayan PR'ı kırıyor. Admission katmanı (Kyverno) yok.
+- **Jenkins Shared Library karşılığı:** [`jenkins/vars/platformCi.groovy`](jenkins/vars/platformCi.groovy) aynı `ci/*.sh` adımlarını aynı sırayla çağırıyor; uygulama tarafı [tek çağrı](jenkins/Jenkinsfile.orders-api). Çalıştırılmadı.
 
 ## Yapsaydım nasıl yapardım
 
@@ -137,4 +142,14 @@ Kaba oran: mantığın ~%80'i aynen taşınıyor, değişen ~%20'si araca özgü
 
 ## Harcanan süre
 
-<!-- TODO: kullanici dolduracak -->
+Toplam **~12 saat** etkin çalışma, 8-15 Aralık arasında (brief'in tahmini 10-12 saat). Kaynak: çalışma oturumu kayıtları; 20 dakikadan uzun boşluklar sayılmadı.
+
+| Gün | Süre | İş |
+|---|---|---|
+| 8 Aralık | 0,8 sa | Brief, plan |
+| 12 Aralık | 1,9 sa | Terraform bootstrap, image'lar, ortak chart, merkezi pipeline, ilk promotion |
+| 13 Aralık | 6,6 sa | Promotion, rollback ve drift kanıtları; Görev 3 deney 0-4; 3d ilk ölçüm |
+| 14 Aralık | 2,0 sa | 3c, 3d düzeltmeleri, sonuç ve dokümanlar |
+| 15 Aralık | 0,4 sa | Ekran görüntüleri, son kontrol |
+
+Bu sürenin ~4,2 saati 40 k6 koşusunun kendisi (`perf/results/*.json`, `durationS` toplamı).

@@ -4,7 +4,7 @@ Ortam `scripts/up.sh` ile kuruldu (kind, Kubernetes v1.37.0). Saatler UTC ve clu
 
 ## Argo CD: iki uygulama, iki ortam
 
-10 Application'ın hepsi `Synced / Healthy`: root, platform bileşenleri ve ApplicationSet'in ürettiği `orders-api-dev`, `orders-api-prod`, `web-portal-dev`, `web-portal-prod`. `up.sh` bitişindeki çıktı:
+`up.sh` bitişindeki çıktı: root, platform bileşenleri ve ApplicationSet'in ürettiği dört uygulama.
 
 ```
 external-secrets=Synced/Healthy
@@ -19,7 +19,7 @@ web-portal-dev=Synced/Healthy
 web-portal-prod=Synced/Healthy
 ```
 
-Argo CD arayüzü, 2026-12-15: 10 Application, filtre panelinde Healthy 10, Synced 10.
+Argo CD arayüzü, 2026-12-15:
 
 ![Argo CD applications](argocd-applications.png)
 
@@ -29,7 +29,7 @@ Portal, 2026-12-15 (dev'de mavi `DEV`, prod'da kırmızı `PROD` bandı):
 
 ![web-portal prod](portal-prod.png)
 
-Bu görüntüler alınırken iki ortamda aynı kaynağın farklı build'leri çalışıyordu: prod web-portal'da rollback demosundaki `sha-b097f1b4fbc2`, dev'de sonraki bir CI build'i. `platform.yaml` değişikliği de CI'ı tetikliyor ve her build yeni bir digest üretiyor. Aynı digest'in iki ortamda iki bant gösterdiğinin kanıtı aşağıdaki `kubectl` + `curl` çıktısı.
+Bu görüntülerde iki ortam aynı kaynağın farklı build'lerini çalıştırıyordu: prod web-portal rollback demosundaki `sha-b097f1b4fbc2`'yi, dev sonraki bir CI build'ini (`platform.yaml` değişikliği de yeni build tetikliyor). Aynı digest'in iki ortamda iki bant gösterdiğinin kanıtı aşağıdaki `kubectl` + `curl` çıktısı.
 
 ## Build once, deploy many
 
@@ -78,12 +78,11 @@ $ kubectl -n prod scale deploy web-portal --replicas=3
 
 **Yorum:**
 - Değişiklik yaklaşık 1 saniyede geri alındı. Argo CD izlediği kaynaklardaki değişikliği watch ile anında görüyor; 30 sn'lik polling yalnız Git tarafı için geçerli.
-- Açılan iki ek pod başlar başlamaz silindi.
 - Elle yapılan değişiklik Argo CD event'lerinde görünüyor. Application geçmişine ise girmiyor; selfHeal aynı revision'a partial sync yapıyor.
 - Kubernetes event'leri varsayılan olarak 1 saat saklanıyor. Kalıcı bir drift kaydı için Argo CD notifications ya da bir event exporter'ın merkezi log'a yazması gerekir (bu case'te kapalı, `PLATFORM_DESIGN.md` §2).
 
-**Neden prod'da da selfHeal:** Bugünkü sorunun kaynağı (§1, sorun 1) elle yapılan değişikliklerin birikmesi. Prod'da selfHeal kapalı olsaydı drift yalnızca "OutOfSync" olarak görünür, birisi düzeltene kadar kalırdı.
+**Neden prod'da da selfHeal:** Bugünkü sorunun kaynağı (CASE.md §1, sorun 1) elle yapılan değişikliklerin birikmesi. Prod'da selfHeal kapalı olsaydı drift yalnızca "OutOfSync" olarak görünür, birisi düzeltene kadar kalırdı.
 
 **Bedeli:** On-call bir olay sırasında `kubectl` ile hızlı düzeltme yapamaz. Acil durum yolu yine Git'ten geçer: bir commit, ya da Application'da `selfHeal`'i kapatan, onu da kayda geçen bir değişiklik.
 
-**Dev ile farkı:** Dev'de de aynı politika var. Dev'de denemek isteyen ekip kendi branch'inde render edip PR açar. Cluster'da elle deney yapmak platformun kabul ettiği bir iş akışı değil.
+**Dev'de:** Aynı politika. Denemek isteyen ekip kendi branch'inde render edip PR açar; cluster'da elle deney platformun kabul ettiği bir iş akışı değil.
