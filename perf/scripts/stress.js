@@ -1,5 +1,4 @@
 // stress: staircase of arrival rates. At which step does the SLO break?
-// Each step is evaluated on its own (phase tag), so the summary shows the last green step.
 import { buildOptions, duration, flag, list, phaseAt, phaseTotals, rampingArrival, sloThresholds, visit } from './lib.js';
 import { summarize } from './summary.js';
 

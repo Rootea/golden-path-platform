@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Runs the image under the platform security policy (random UID, GID 0, read-only root, no capabilities,
-# no privilege escalation; only the contract's writable paths) and waits for its health endpoint.
-# Usage: smoke-test.sh <image-ref> <java|nextjs>
+# Runs the image under the pod security policy (random UID, GID 0, read-only root, no capabilities) and waits for health.
 set -euo pipefail
 
 ref=$1

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Run one k6 scenario as a Job in the loadtest namespace of the kind cluster (see perf/README.md).
-# Usage: perf/run.sh <smoke|load|stress|spike|rollout> [KEY=VALUE ...]
 set -euo pipefail
 
 perf_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

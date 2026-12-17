@@ -1,4 +1,3 @@
-// Shared by every scenario: target, request + body check, SLO thresholds, load shapes, env parsing.
 import http from 'k6/http';
 import { check } from 'k6';
 import exec from 'k6/execution';
@@ -85,8 +84,7 @@ export function perMinute(rps) {
   return rps > 0 ? Math.max(1, Math.round(rps * 60)) : 0;
 }
 
-// Enough VUs for every in-flight request even if all hit the timeout, so dropped_iterations
-// can only mean the generator fell behind, not the system under test.
+// VUs for every in-flight request even at the timeout, so dropped_iterations can only mean the generator fell behind.
 export function vusFor(peakRps) {
   return __ENV.VUS ? Math.ceil(positive('VUS')) : Math.ceil(peakRps * TIMEOUT_S * 1.1) + 2;
 }
@@ -122,8 +120,7 @@ export function rampingArrival(startRps, segments) {
   };
 }
 
-// Phase from the iteration's place in k6's own schedule, never the wall clock: Docker Desktop's VM clock
-// jumps when it resyncs, which moved whole seconds of requests into the next phase.
+// Phase from k6's own schedule, never the wall clock: Docker Desktop's VM clock jumps on resync and shifted phases.
 export function phaseAt(segments, startRps = 0) {
   const n = exec.scenario.iterationInTest + 1;
   let prev = perMinute(startRps) / 60;

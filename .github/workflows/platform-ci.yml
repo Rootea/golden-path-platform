@@ -1,7 +1,6 @@
 name: platform-ci
 
-# Central pipeline for every app (Jenkins Shared Library equivalent). Logic lives in ci/*.sh; this file is glue.
-# Never talks to a cluster: the only deploy action is a commit to gitops/envs/dev/<app>.yaml on main.
+# Glue only (logic in ci/*.sh); never talks to a cluster: the only deploy is a commit to gitops/envs/dev/<app>.yaml.
 on:
   workflow_call:
     inputs:

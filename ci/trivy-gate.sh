@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Scans a locally built image before it is pushed. Gate: any CRITICAL with a fix available.
-# HIGH and unfixed CRITICAL are counted and reported, not blocking.
-# Usage: trivy-gate.sh <image-ref> <out-dir>
+# Pre-push scan: fails only on a CRITICAL with a fix available; HIGH and unfixed CRITICAL are reported, not blocking.
 set -euo pipefail
 
 ref=$1

@@ -1,7 +1,6 @@
 name: promote
 
-# Prod deploy button: opens a PR that copies the dev image pointer (same digest, no rebuild) to prod.
-# Reviewing and merging the PR is the prod approval. Rollback: run with an older tag, or revert the merge commit.
+# Opens a PR that copies the dev pointer (same digest, no rebuild) to prod; merging it is the prod approval.
 on:
   workflow_dispatch:
     inputs:

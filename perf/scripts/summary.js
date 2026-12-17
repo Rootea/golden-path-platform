@@ -1,5 +1,4 @@
-// handleSummary helper: readable block plus one JSON document between markers (perf/run.sh extracts it).
-// Reads the default handleSummary data shape; do not set --new-machine-readable-summary.
+// perf/run.sh extracts the JSON between the markers; reads the default data shape, so no --new-machine-readable-summary.
 import { BASE_URL, FAILURE_REASONS, SLO, TEST_ID, TIMEOUT_S } from './lib.js';
 
 export const JSON_BEGIN = 'K6_SUMMARY_JSON_BEGIN';

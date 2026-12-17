@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Validates Kubernetes manifests under the given paths with kubeconform. YAML files without top-level
-# apiVersion and kind (Helm values files) are skipped. Schema sources are pinned by commit.
-# Usage: validate-manifests.sh <path>...   env: K8S_VERSION
+# kubeconform over the given paths; YAML files without top-level apiVersion and kind (Helm values) are skipped.
 set -euo pipefail
 
 k8s=${K8S_VERSION:-1.37.0} # kind node version, infra/cluster/variables.tf

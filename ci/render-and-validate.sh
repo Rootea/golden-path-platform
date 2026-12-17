@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Renders the shared chart the way the apps ApplicationSet does, for every env pointer of each app
-# (default: every gitops/apps/*), plus one OpenShift (Route) variant, then validates the output.
-# Usage: render-and-validate.sh [app...]   env: RENDER_DIR, K8S_VERSION, IMAGE_PREFIX
+# Renders the chart as the apps ApplicationSet does (every env pointer, plus an OpenShift variant per app) and validates it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

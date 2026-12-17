@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Semgrep CE scan of one app (source + Dockerfile). Fails on ERROR/HIGH/CRITICAL findings; writes JSON + SARIF.
-# Usage: semgrep.sh <app-path> <java|nextjs> <out-dir>
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Commits the dev image pointer to the GitOps branch. Safe against concurrent writers (rebase + retry) and
-# out-of-order runs (never replaces a newer commit's image with an older one). Needs full history and push rights.
-# Usage: deploy-dev.sh <app> <repository> <tag> <digest>   env: GITOPS_BRANCH (default main)
+# Commits the dev pointer with rebase + retry; needs full history, else an out-of-order run can replace a newer image.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# Prepares a prod promotion: copies the dev pointer (or an explicit tag, digest resolved from the registry) into
-# gitops/envs/prod/<app>.yaml, validates the render and pushes branch promote/<app>-<tag>. Opening the PR is left
-# to the CI tool. Prints key=value results on stdout; logs go to stderr. Needs full history and push rights.
-# Usage: promote.sh <app> <repository> [tag]
+# Pushes promote/<app>-<tag> with the new prod pointer; only key=value results reach stdout (fd 3), logs go to stderr.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 exec 3>&1 1>&2

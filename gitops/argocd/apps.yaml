@@ -1,4 +1,4 @@
-# One Application per image pointer gitops/envs/<env>/<app>.yaml: adding a file deploys, nothing is clicked in Argo CD.
+# One Application per image pointer gitops/envs/<env>/<app>.yaml: adding the file deploys the app.
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:

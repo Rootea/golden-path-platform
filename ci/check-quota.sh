@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Fails when the worst case of a rollout does not fit the env's ResourceQuota (gitops/platform/tenancy/quota.yaml).
-# Per app: max(base, head) limit x (max(base, head) replicas + head surge); an app missing at base uses head values.
-# Usage: check-quota.sh <env> [base-ref]
+# Fails when the worst-case rollout (max of base/head replicas and limits, plus surge) exceeds the env's ResourceQuota.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -30,12 +28,12 @@ if [ -z "${qcpu}${qmem}" ]; then
   exit 0
 fi
 
-milli() { # cpu quantity -> millicores
+milli() {
   if [[ $1 =~ ^[0-9]+m$ ]]; then echo "${1%m}"
   elif [[ $1 =~ ^[0-9]+(\.[0-9]+)?$ ]]; then awk -v q="$1" 'BEGIN { printf "%d", q * 1000 }'
   else fail "unsupported limits.cpu in $quota_file: $1"; fi
 }
-mebi() { # memory quantity -> Mi
+mebi() {
   if [[ $1 =~ ^[0-9]+Mi$ ]]; then echo "${1%Mi}"
   elif [[ $1 =~ ^[0-9]+(\.[0-9]+)?Gi$ ]]; then awk -v q="${1%Gi}" 'BEGIN { printf "%d", q * 1024 }'
   else fail "unsupported limits.memory in $quota_file: $1"; fi

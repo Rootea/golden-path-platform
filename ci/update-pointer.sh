@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Writes the image pointer gitops/envs/<env>/<app>.yaml (contract: image.{repository,tag,digest}). No git operations.
-# Usage: update-pointer.sh <env> <app> <repository> <tag> <digest>
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

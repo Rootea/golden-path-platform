@@ -1,4 +1,3 @@
-# Terraform
 **/.terraform/*
 *.tfstate
 *.tfstate.*
@@ -12,6 +11,5 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Local
 .kube/
 .env

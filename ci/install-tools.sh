@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Installs pinned, checksum-verified CI tools for linux-amd64.
-# Usage: install-tools.sh <bin-dir> <helm|kubeconform|trivy|hadolint>...
 set -euo pipefail
 
 bin=$1

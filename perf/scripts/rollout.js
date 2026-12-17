@@ -1,5 +1,4 @@
 // rollout: constant load at ~60% of capacity while a GitOps rollout runs. How many requests failed?
-// Zero-failure thresholds: a single failed request turns the run red.
 import { buildOptions, constantArrival, duration, flag, positive, sloThresholds, visit } from './lib.js';
 import { summarize } from './summary.js';
 
