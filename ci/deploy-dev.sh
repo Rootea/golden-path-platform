@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 app=$1
-repository=$2
+repository=${2,,} # GHCR names are lower case; github.repository may not be
 tag=$3
 digest=$4
 branch=${GITOPS_BRANCH:-main}

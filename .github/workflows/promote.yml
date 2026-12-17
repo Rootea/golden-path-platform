@@ -79,7 +79,7 @@ jobs:
           body=$(printf '%s\n' \
             "Prod $ACTION for **$APP**: $FROM -> $NEW_TAG (digest taken from the $SOURCE)." \
             "" \
-            "Image: $IMAGE_PREFIX/$APP:$NEW_TAG@$DIGEST" \
+            "Image: ${IMAGE_PREFIX,,}/$APP:$NEW_TAG@$DIGEST" \
             "" \
             "- The digest is the one built, scanned and smoke-tested once by platform-ci; nothing is rebuilt." \
             "- Approving and merging this PR is the prod approval; Argo CD then syncs $APP-prod." \

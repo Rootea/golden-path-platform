@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 out=${RENDER_DIR:-$(mktemp -d)}
 k8s=${K8S_VERSION:-1.37.0} # kind node version, infra/cluster/variables.tf
 prefix=${IMAGE_PREFIX:-ghcr.io/rootea/golden-path-platform}
+prefix=${prefix,,}
 chart=gitops/charts/app
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

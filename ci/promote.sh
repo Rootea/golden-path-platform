@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 exec 3>&1 1>&2
 
 app=$1
-repository=$2
+repository=${2,,} # GHCR names are lower case; github.repository may not be
 tag=${3:-}
 dev=gitops/envs/dev/$app.yaml
 prod=gitops/envs/prod/$app.yaml

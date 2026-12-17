@@ -153,7 +153,7 @@ jobs:
           tag="sha-$(printf '%s' "$GITHUB_SHA" | cut -c1-12)"
           {
             echo "tag=$tag"
-            echo "ref=$IMAGE:$tag"
+            echo "ref=${IMAGE,,}:$tag" # GHCR rejects upper case
             echo "created=$(git log -1 --format=%cI)"
           } >> "$GITHUB_OUTPUT"
 
