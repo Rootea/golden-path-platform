@@ -1,0 +1,4 @@
+// App-side Jenkinsfile: the counterpart of .github/workflows/orders-api.yml.
+@Library('platform') _
+
+platformCi(app: 'orders-api', type: 'java', path: 'apps/orders-api')
