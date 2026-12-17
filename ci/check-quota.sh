@@ -41,8 +41,11 @@ mebi() {
 [ -z "$qcpu" ] || qcpu=$(milli "$qcpu")
 [ -z "$qmem" ] || qmem=$(mebi "$qmem")
 
+if [ -n "$base" ] && ! git rev-parse -q --verify "$base^{commit}" >/dev/null; then
+  echo "warning: base $base is not in this history (force push?); checking head only" >&2
+  base=
+fi
 if [ -n "$base" ]; then
-  git rev-parse -q --verify "$base^{commit}" >/dev/null || fail "unknown base ref: $base"
   mkdir "$tmp/base"
   git archive "$base" gitops | tar -x -C "$tmp/base"
   # The base chart may predate the budget template and its schema key: render it with the head template, unvalidated.
