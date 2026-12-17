@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs pinned, checksum-verified CI tools for linux-amd64.
+# Installs pinned, checksum-verified CI tools for linux-amd64 (trivy also linux-arm64).
 set -euo pipefail
 
 bin=$1
@@ -26,9 +26,13 @@ for tool in "$@"; do
         9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883 kubeconform.tgz
       tar -xzf "$tmp/kubeconform.tgz" -C "$bin" kubeconform
       ;;
-    trivy)
-      fetch https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz \
-        c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 trivy.tgz
+    trivy) # Also on linux-arm64: the arm64 image job scans on its own runner.
+      case $(uname -m) in
+        x86_64) asset=Linux-64bit sum=c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 ;;
+        aarch64) asset=Linux-ARM64 sum=fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595 ;;
+        *) echo "trivy: unsupported arch $(uname -m)" >&2; exit 2 ;;
+      esac
+      fetch "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_$asset.tar.gz" "$sum" trivy.tgz
       tar -xzf "$tmp/trivy.tgz" -C "$bin" trivy
       ;;
     hadolint)

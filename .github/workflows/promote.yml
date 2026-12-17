@@ -71,6 +71,7 @@ jobs:
           BRANCH: ${{ steps.promote.outputs.branch }}
           TITLE: ${{ steps.promote.outputs.title }}
           ACTION: ${{ steps.promote.outputs.action }}
+          REPOSITORY: ${{ steps.promote.outputs.repository }}
           NEW_TAG: ${{ steps.promote.outputs.tag }}
           DIGEST: ${{ steps.promote.outputs.digest }}
           FROM: ${{ steps.promote.outputs.from }}
@@ -79,7 +80,7 @@ jobs:
           body=$(printf '%s\n' \
             "Prod $ACTION for **$APP**: $FROM -> $NEW_TAG (digest taken from the $SOURCE)." \
             "" \
-            "Image: ${IMAGE_PREFIX,,}/$APP:$NEW_TAG@$DIGEST" \
+            "Image: $REPOSITORY:$NEW_TAG@$DIGEST" \
             "" \
             "- The digest is the one built, scanned and smoke-tested once by platform-ci; nothing is rebuilt." \
             "- Approving and merging this PR is the prod approval; Argo CD then syncs $APP-prod." \

@@ -131,17 +131,22 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+  # Native runner per arch: each image is built, scanned and run under the policy on its own CPU, then pushed as <tag>-<arch>.
   image:
-    name: image build, scan, smoke test, push
+    name: image ${{ matrix.arch }} (build, scan, smoke test, push)
     needs: [build-test, hadolint, semgrep]
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     permissions:
       contents: read
       packages: write
-    outputs:
-      tag: ${{ steps.meta.outputs.tag }}
-      digest: ${{ steps.push.outputs.digest }}
+    env:
+      ARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -153,7 +158,7 @@ jobs:
           tag="sha-$(printf '%s' "$GITHUB_SHA" | cut -c1-12)"
           {
             echo "tag=$tag"
-            echo "ref=${IMAGE,,}:$tag" # GHCR rejects upper case
+            echo "ref=${IMAGE,,}:$tag-$ARCH" # GHCR rejects upper case
             echo "created=$(git log -1 --format=%cI)"
           } >> "$GITHUB_OUTPUT"
 
@@ -174,8 +179,8 @@ jobs:
             org.opencontainers.image.version=${{ steps.meta.outputs.tag }}
             org.opencontainers.image.created=${{ steps.meta.outputs.created }}
             org.opencontainers.image.title=${{ inputs.app }}
-          cache-from: type=gha,scope=${{ inputs.app }}
-          cache-to: type=gha,mode=max,scope=${{ inputs.app }}
+          cache-from: type=gha,scope=${{ inputs.app }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.app }}-${{ matrix.arch }}
 
       - run: echo "BUILD_SECONDS=$(( $(date +%s) - BUILD_START ))" >> "$GITHUB_ENV"
 
@@ -225,7 +230,7 @@ jobs:
           size=$(docker image inspect -f '{{.Size}}' "$REF" 2>/dev/null | numfmt --to=iec) || size=n/a
           [ -z "$COMPRESSED" ] || size="$size (compressed in registry: $(numfmt --to=iec "$COMPRESSED"))"
           {
-            echo "## $APP image"
+            echo "## $APP image ($ARCH)"
             echo "| Metric | Value |"
             echo "|---|---|"
             echo "| Image | \`$REF\` |"
@@ -239,7 +244,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: trivy-${{ inputs.app }}
+          name: trivy-${{ inputs.app }}-${{ matrix.arch }}
           path: ${{ runner.temp }}/trivy
           if-no-files-found: ignore
           retention-days: 30
@@ -270,10 +275,55 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # The pointer pins this index digest; each node pulls the image that was scanned and smoke-tested on its arch.
+  index:
+    name: multi-arch index
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.index.outputs.tag }}
+      digest: ${{ steps.index.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Create the index from the per-arch images
+        id: index
+        run: |
+          tag="sha-$(printf '%s' "$GITHUB_SHA" | cut -c1-12)"
+          image=${IMAGE,,}
+          amd64=$(bash ci/resolve-digest.sh "$image:$tag-amd64")
+          arm64=$(bash ci/resolve-digest.sh "$image:$tag-arm64")
+          docker buildx imagetools create -t "$image:$tag" "$image@$amd64" "$image@$arm64"
+          digest=$(bash ci/resolve-digest.sh "$image:$tag")
+          { echo "tag=$tag"; echo "digest=$digest"; } >> "$GITHUB_OUTPUT"
+          {
+            echo "## $APP multi-arch index"
+            echo "| | Digest |"
+            echo "|---|---|"
+            echo "| \`$image:$tag\` (pinned in the pointer) | $digest |"
+            echo "| linux/amd64 | $amd64 |"
+            echo "| linux/arm64 | $arm64 |"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
   update-dev:
     name: update dev pointer
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [image, manifests]
+    needs: [index, manifests]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -291,8 +341,8 @@ jobs:
       # GITHUB_TOKEN pushes do not start workflow runs, so this commit cannot retrigger the app workflows.
       - name: Commit gitops/envs/dev/${{ inputs.app }}.yaml
         env:
-          TAG: ${{ needs.image.outputs.tag }}
-          DIGEST: ${{ needs.image.outputs.digest }}
+          TAG: ${{ needs.index.outputs.tag }}
+          DIGEST: ${{ needs.index.outputs.digest }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
