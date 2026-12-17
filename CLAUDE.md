@@ -1,7 +1,6 @@
-# Platform engineering case - notes for Claude
+# Working agreements and contracts
 
-Candidate deliverable for a platform engineering case. The brief is `docs/CASE.md` (moved from the root README).
-The interview runs live on the candidate's local kind cluster: every part must be reproducible and explainable by the candidate.
+Project context loaded by Claude Code, and the contract list every part of the repo relies on. The brief is `docs/CASE.md`.
 
 ## Hard rules (from the brief)
 
@@ -40,7 +39,7 @@ The interview runs live on the candidate's local kind cluster: every part must b
 
 ## Terraform conventions
 
-- HashiCorp style guide (`terraform-style-guide` skill): `terraform.tf`, `providers.tf`, `main.tf`, `variables.tf`, `outputs.tf`;
+- HashiCorp style guide: `terraform.tf`, `providers.tf`, `main.tf`, `variables.tf`, `outputs.tf`;
   every variable has `type` + `description`, every output has `description`; `for_each` over `count` except for on/off toggles.
 - Secrets never reach state or plan: ephemeral resources, write-only arguments (`data_wo`), `ephemeral = true` variables.
   Ephemeral values cannot drive `count`/`for_each`; use a separate boolean.
@@ -68,13 +67,12 @@ The interview runs live on the candidate's local kind cluster: every part must b
 
 ## Local machine
 
-- `terraform apply/destroy`, kind, `docker build/run` and k6 runs change the machine: only on the user's explicit go.
 - Case kubeconfig: `~/.kube/kind-case` (`export KUBECONFIG=...`); `~/.kube/config` is never touched.
 
 ## Git
 
-- Remote: github.com/Rootea/golden-path-platform (private for now). Conventional Commits in English, no AI co-author trailer; repo-local identity: Rootea noreply address.
+- Remote: github.com/Rootea/golden-path-platform. Conventional Commits in English.
 - Code, comments and commit messages in English. Deliverable docs (`README.md`, `docs/*.md`) in Turkish, the brief's language.
-- Numbers in docs come from a run, a file or a command; open items are `<!-- TODO(gorev3|demo): ... -->` comments, resolved before delivery.
+- Numbers in docs come from a run, a file or a command.
 - Evidence kept on GitHub: PR #1 (red run, keep open, never merge), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod promotion).
 - Promotion PRs are opened with `GITHUB_TOKEN`: GitHub does not run normal PR checks for them (their `gitops` runs show 0 jobs). `ci/promote.sh` validates before pushing.
