@@ -61,6 +61,14 @@ bash perf/run.sh load RATE=32 DURATION=5m       # son ayarın kapasitesi, SLO th
 bash scripts/down.sh                            # her şeyi kaldır
 ```
 
+### Promotion'ı kendi fork'unuzda denemek
+
+Klonla kurulan cluster bu repoyu izler; promotion PR'ı yazma yetkisi istediği için kendi fork'unuzda denenir:
+
+1. Fork'ta Actions'ı açın; Settings > Actions > General'da "Allow GitHub Actions to create and approve pull requests"ı işaretleyin (promote workflow PR açıyor).
+2. `bash scripts/use-fork.sh <owner>/<repo>`: Argo CD kaynaklarını (`gitops/argocd/`) ve tfvars'ı fork'a çevirir. Commit'leyip fork'a push'layın, sonra `bash scripts/up.sh`.
+3. Pointer'lar fork'un ilk CI build'ine kadar bu repodaki public image'ları gösterir; fork'un CI'ı kendi `ghcr.io/<owner>/<repo>` image'larını yazar. kind image'ı kimliksiz çeker: paket private oluşursa Package settings'ten public yapın.
+
 ## Mimari
 
 ```
