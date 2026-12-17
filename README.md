@@ -117,7 +117,7 @@ Yeşil run'lar ve bir gate'in kırdığı kırmızı run: [`docs/IMAGES.md`](doc
 - Uygulama kodu, GitOps tanımları ve chart aynı repoda. Gerçekte uygulama, platform ve GitOps repoları ayrı olur (`docs/PLATFORM_DESIGN.md` §1).
 - Tek cluster'da iki namespace (dev, prod). Gerçekte ortam başına cluster ve kendi Argo CD'si.
 - External Secrets'in kaynağı cluster içindeki bir Secret. Gerçekte Vault ya da bulut secret manager.
-- Prod onayı zorunlu değil: GitHub Free private repoda branch protection ve CODEOWNERS zorlaması yok. `.github/CODEOWNERS` niyeti gösteriyor.
+- Prod onayı zorunlu değil: branch protection ve CODEOWNERS zorlaması açık değil (repo geliştirme boyunca GitHub Free'de private'tı, bu özellikler kapalıydı). `.github/CODEOWNERS` niyeti gösteriyor.
 - NetworkPolicy yalnız ingress'i kısıtlıyor (brief'in istediği). Egress default-deny ve platform namespace'lerinde default-deny yok.
 - `platform` AppProject'i geniş: eklentiler cluster-scope kaynak kuruyor. `apps` projesi yalnız `dev` ve `prod`'a, namespace-scope kaynaklara yazabiliyor; ResourceQuota ve LimitRange'e dokunamıyor (`gitops/argocd/projects.yaml`).
 - TLS yok, `*.localtest.me` üzerinden HTTP.
