@@ -22,7 +22,7 @@ Project context loaded by Claude Code, and the contract list every part of the r
 ## Contracts (every part relies on these; change them here first)
 
 - Namespaces: apps `dev`, `prod`; platform `argocd`, `ingress`, `external-secrets`, `monitoring`, `loadtest`; secret seeds `platform-secrets-<env>` (Terraform).
-- Images: `ghcr.io/rootea/golden-path-platform/<app>`, tag `sha-<first 12 hex of the commit>`, deployed as `repo:tag@digest`. WORKDIR `/app`, port 8080.
+- Images: `ghcr.io/rootea/golden-path-platform/<app>`, tag `sha-<first 12 hex of the commit>`, deployed as `repo:tag@digest` where the digest is the multi-arch index (per-arch images `<tag>-amd64`, `<tag>-arm64`). WORKDIR `/app`, port 8080.
 - Writable paths (emptyDir; everything else read-only): java `/tmp` (image sets `CACHE_DIR=/tmp/orders-cache`); nextjs `/tmp`, `/app/.next/cache`.
 - Runtime env set by the chart: `APP_ENV=<environment>` for every app (web-portal banner reads it at request time);
   web-portal `ORDERS_API_URL=http://orders-api:8080`; orders-api `ORDERS_DB_PASSWORD` from Secret `orders-db` (ESO, ClusterSecretStore `secrets-<env>`).
@@ -74,5 +74,5 @@ Project context loaded by Claude Code, and the contract list every part of the r
 - Remote: github.com/Rootea/golden-path-platform. Conventional Commits in English.
 - Code, comments and commit messages in English. Deliverable docs (`README.md`, `docs/*.md`) in Turkish, the brief's language.
 - Numbers in docs come from a run, a file or a command.
-- Evidence kept on GitHub: PR #1 (red run, keep open, never merge), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod release), #5/#6 (promotion), #7 (rollback).
-- Promotion PRs are opened with `GITHUB_TOKEN`: GitHub does not run normal PR checks for them (their `gitops` runs show 0 jobs). `ci/promote.sh` validates before pushing.
+- Evidence kept on GitHub: PR #1 (red run, keep open, never merge), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod release), #5/#6 (promotion), #7 (rollback), #8 (multi-arch CI), #9/#10 (promotion to the multi-arch images).
+- Promotion PRs are opened with `GITHUB_TOKEN`: their `pull_request` runs start as `action_required` and run only after approval (UI or `POST actions/runs/<id>/approve`). `ci/promote.sh` validates before pushing.
