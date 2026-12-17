@@ -21,6 +21,7 @@ older() { # true if the commit behind tag $1 is a strict ancestor of the commit 
 
 if [ -z "$tag" ]; then
   [ -f "$dev" ] || { echo "error: $dev not found, nothing to promote"; exit 1; }
+  repository=$(sed -n 's/^  repository: //p' "$dev") # the digest lives in this repo; a fork's own prefix would not resolve it
   tag=$(grep -oE 'sha-[0-9a-f]{12}' "$dev")
   digest=$(grep -oE 'sha256:[0-9a-f]{64}' "$dev")
   src="dev pointer"
@@ -53,5 +54,5 @@ git add "$prod"
 git commit -q -m "$title"
 git push -q --force origin "HEAD:refs/heads/$branch"
 
-printf '%s\n' changed=true "branch=$branch" "action=$action" "title=$title" "tag=$tag" "digest=$digest" \
+printf '%s\n' changed=true "branch=$branch" "action=$action" "title=$title" "repository=$repository" "tag=$tag" "digest=$digest" \
   "from=${current:-none}" "source=$src" >&3
