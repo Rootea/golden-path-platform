@@ -44,8 +44,8 @@ Every scenario also takes `BASE_URL` (`http://web-portal.prod.svc.cluster.local:
 ### Zero-downtime rollout run (3d)
 
 1. Measure capacity first (procedure below).
-2. `bash perf/run.sh rollout CAPACITY=<req/s> DURATION=10m`.
-3. After about 2 minutes of steady load, push the commit that rolls both apps (for example a changed env value) and let Argo CD sync; watch `kubectl -n prod get pods -w`.
+2. `bash perf/run.sh rollout CAPACITY=<req/s> DURATION=8m` (the committed runs used `CAPACITY=34`: 20.4 req/s for 480 s).
+3. After about 90 seconds of steady load, push the commit that rolls both apps (for example a changed env value) and let Argo CD sync; watch `kubectl -n prod get pods -w`.
 4. Keep at least 2 minutes of load after the rollout has finished.
 5. The summary line `failed N: network ..., http_status ..., upstream_error ..., unexpected_body ...` is the answer. Each failure is also logged with its time and detail (`order list not visible: reason=... detail="..."`) in `results/<run>.log`, to line up with pod events.
 

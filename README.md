@@ -24,6 +24,7 @@ Brief: [`docs/CASE.md`](docs/CASE.md).
 
 - Docker, en az 4 CPU / 8 GB. **cgroup v2 şart:** Kubernetes 1.35+ kubelet'i cgroup v1'de açılmıyor. `docker info --format '{{.CgroupVersion}}'` 2 demeli.
   - Docker Desktop + WSL2'de değer 1 ise: `%UserProfile%\.wslconfig` dosyasına `[wsl2]` altında `kernelCommandLine = cgroup_no_v1=all` ekle, `wsl --shutdown` çalıştır, Docker'ı yeniden aç. `scripts/up.sh` bunu baştan kontrol ediyor.
+- Host'ta 8080 ve 8443 portları boş olmalı (kind node'una eşleniyor, `infra/cluster/variables.tf`).
 - Terraform >= 1.17, kubectl, bash (Windows'ta Git Bash).
 - Gerekmeyenler: kind CLI (Terraform provider'ı kuruyor), Helm (Terraform'un Helm provider'ı), yerelde k6 (yük cluster içinde koşuyor).
 
@@ -124,7 +125,9 @@ Yeşil run'lar ve bir gate'in kırdığı kırmızı run: [`docs/IMAGES.md`](doc
 - Uygulama kodu, GitOps tanımları ve chart aynı repoda. Gerçekte uygulama, platform ve GitOps repoları ayrı olur (`docs/PLATFORM_DESIGN.md` §1).
 - Tek cluster'da iki namespace (dev, prod). Gerçekte ortam başına cluster ve kendi Argo CD'si.
 - External Secrets'in kaynağı cluster içindeki bir Secret. Gerçekte Vault ya da bulut secret manager.
-- Prod onayı zorunlu değil: branch protection ve CODEOWNERS zorlaması açık değil (repo geliştirme boyunca GitHub Free'de private'tı, bu özellikler kapalıydı). `.github/CODEOWNERS` niyeti gösteriyor.
+- Chart ve `platform.yaml` değişiklikleri iki ortama da doğrudan `main`'den gider; promotion'dan yalnız image pointer'ı geçer (`gitops/argocd/apps.yaml` ikisini de `main`'den okuyor). Görev 3 deney commit'leri prod'u böyle değiştirdi. Gerçekte chart sürümü ya da config ref'i ortam pointer'ında tutulur.
+- Prod onayı zorunlu değil: repo public, `main`'de force-push ve silmeyi engelleyen bir ruleset var, ama PR/review şartı yok; CI dev pointer'ını doğrudan `main`'e yazıyor ve repo tek bakımcılı. Gerçekte `gitops/envs/prod` için zorunlu CODEOWNERS review'u olur, dev pointer commit'i için bypass yetkili bir GitHub App kullanılır. `.github/CODEOWNERS` niyeti gösteriyor.
+- `infra/bootstrap/github.tf` `manage_github = true` iken reviewer'lı bir `prod` GitHub environment'ı oluşturabilir, ama hiçbir workflow `environment:` kullanmıyor; yani bu onay kapısı bağlı değil.
 - NetworkPolicy yalnız ingress'i kısıtlıyor (brief'in istediği). Egress default-deny ve platform namespace'lerinde default-deny yok.
 - `platform` AppProject'i geniş: eklentiler cluster-scope kaynak kuruyor. `apps` projesi yalnız `dev` ve `prod`'a, namespace-scope kaynaklara yazabiliyor; ResourceQuota ve LimitRange'e dokunamıyor (`gitops/argocd/projects.yaml`).
 - TLS yok, `*.localtest.me` üzerinden HTTP.

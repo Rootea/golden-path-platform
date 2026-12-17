@@ -10,7 +10,7 @@ metadata:
   team: payments
 spec:
   type: java            # java | nextjs: probe'lar, yazılabilir yollar, runtime ayarları tipten gelir
-  size: small           # platformun ölçülmüş profili (aşağıda)
+  size: small           # platform profili (başlangıç değeri; ölçülmüş paket önerisi aşağıda)
   secrets: [orders-db]  # yalnız ad; değer secret store'da
   allowFrom: [web-portal]
   environments:
@@ -22,6 +22,8 @@ spec:
       resources: { cpu: 400m, memoryRequest: 256Mi, memoryLimit: 512Mi }
 ```
 
+**Onboarding birimi:** Yalnız `platform.yaml` yetmez. ApplicationSet `gitops/envs/*/*.yaml` pointer'larını izler (`gitops/argocd/apps.yaml`); yeni uygulama `platform.yaml`, bir `Dockerfile` ve `.github/workflows/web-portal.yml` gibi küçük bir caller workflow ister. İlk build pointer'ı yazınca Application oluşur.
+
 **Dev'e nasıl gider:** Dosya `gitops/apps/<app>/` altına eklenince uygulamanın pipeline'ı tetiklenir (caller workflow'un `paths` filtresi). Pipeline image'ı build edip tarar ve `gitops/envs/dev/<app>.yaml` pointer'ını yazar. ApplicationSet pointer'ı keşfedip Application'ı oluşturur. Argo CD'de elle bir şey yapılmaz.
 
 **Kontratı ne zorluyor:**
@@ -31,7 +33,7 @@ spec:
 
 ## Görev 3 bu dosyayı nasıl değiştirdi
 
-**`size: small` artık "250m CPU" demek değil.** Aynı 250m'lik Java pod'u başlangıç probe'larıyla 7 istek/sn taşıdı, yalnız probe timeout'ları değişince 12. CPU aynıydı; farkı ayarın yanındaki platform varsayılanları yarattı. Yani bir boyut tek başına kapasite söylemez. Kapasite şunların toplamı:
+**`size: small` artık "250m CPU" demek değil.** (`small`/`medium`/`large` bugün başlangıç değerleri: 250m / 500m / 1 CPU, `gitops/charts/app/values.yaml`; ölçülmüş profil değiller.) Aynı 250m'lik Java pod'u başlangıç probe'larıyla 7 istek/sn taşıdı, yalnız probe timeout'ları değişince 12. CPU aynıydı; farkı ayarın yanındaki platform varsayılanları yarattı. Yani bir boyut tek başına kapasite söylemez. Kapasite şunların toplamı:
 - CPU ve memory;
 - probe zamanlaması, rollout stratejisi, runtime ayarları;
 - uygulamanın istek başına maliyeti.

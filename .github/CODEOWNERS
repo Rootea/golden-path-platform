@@ -1,4 +1,4 @@
-# Enforced only with branch protection "Require review from Code Owners" (not available on GitHub Free private repos).
+# Enforced only with a rule that requires Code Owner review; this repo's ruleset does not (see README, simplifications).
 /gitops/envs/prod/ @Rootea
 /.github/ @Rootea
 /ci/ @Rootea

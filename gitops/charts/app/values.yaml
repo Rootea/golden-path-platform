@@ -53,7 +53,7 @@ platform:
         readiness: { path: /api/health, periodSeconds: 5, timeoutSeconds: 3, failureThreshold: 3 }
         liveness: { path: /api/health, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 6 }
 
-  # Task 3 starting point for every size; measured profiles replace these (docs/PERFORMANCE.md).
+  # Starting values, not measured profiles: size should become a measured package (docs/PLATFORM_YAML.md).
   sizes:
     small: { cpu: 250m, memoryRequest: 256Mi, memoryLimit: 512Mi }
     medium: { cpu: 500m, memoryRequest: 512Mi, memoryLimit: 1Gi }

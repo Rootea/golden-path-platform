@@ -58,6 +58,46 @@ Ortam: <strong>PROD</strong>
 - **Rollback'in ayırt edilmesi:** `ci/promote.sh` istenen tag'in commit'i prod'dakinin atasıysa PR başlığını "roll back" yapar.
 - **Bot PR'larında check:** promotion PR'ları `GITHUB_TOKEN` ile açılıyor. GitHub bu PR'lardaki `pull_request` run'larını onay bekleyen durumda (`action_required`) oluşturuyor; reviewer "Approve workflows to run" ile doğrulamayı başlatır. Onaysız merge edilen PR'ların bekleyen run'ları sonradan `failure` görünüyor (#2, #3). İçerik zaten promote job'unda doğrulanıyor (`ci/render-and-validate.sh`).
 
+## OpenShift Route çıktısı
+
+Aynı chart `platform.target=openshift` ile Ingress yerine Route üretir. web-portal prod için (`ci/render-and-validate.sh` ile aynı bayraklar):
+
+```
+helm template web-portal gitops/charts/app -n prod --kube-version 1.37.0 \
+  -f gitops/apps/web-portal/platform.yaml -f gitops/envs/prod/web-portal.yaml \
+  --set environment=prod --set platform.target=openshift
+```
+
+Çıktıdaki yalnız Route belgesi:
+
+```yaml
+# Source: app/templates/route.yaml
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: web-portal
+  labels:
+    app.kubernetes.io/name: web-portal
+    app.kubernetes.io/version: "sha-277ce99a976b"
+    app.kubernetes.io/managed-by: Helm
+    platform.example.com/team: storefront
+    platform.example.com/environment: prod
+spec:
+  host: portal.prod.localtest.me
+  to:
+    kind: Service
+    name: web-portal
+    weight: 100
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
+```
+
+Ingress varyantından farkı: `networking.k8s.io/v1` Ingress (`ingressClassName: traefik`) yerine `route.openshift.io/v1` Route gelir; TLS router'da edge olarak sonlanır ve HTTP istekleri yönlendirilir (`insecureEdgeTerminationPolicy: Redirect`). Host, hedef Service ve etiketler aynı. Bu çıktı cluster'da uygulanmadı; yalnız render ve şema doğrulaması yapıldı (`ci/validate-manifests.sh`).
+
 ## Prod'da drift ve selfHeal
 
 Prod Application'ları `automated` + `prune` + `selfHeal` (`gitops/argocd/apps.yaml`). Deney: Git'te 1 replika olan prod web-portal elle 3'e çıkarıldı.
