@@ -1,5 +1,5 @@
 # Written by ci/update-pointer.sh: dev by platform-ci on main, prod by a promotion PR.
 image:
   repository: ghcr.io/rootea/golden-path-platform/web-portal
-  tag: sha-941c153c8827
-  digest: sha256:f5705d67f78fccd7ac5e5d479d9367af9ede5029ada4eebb1cf8bb5314ff2a08
+  tag: sha-8a53ebada5e2
+  digest: sha256:6bca4ec91a7a751d92968c649b2ceb1cfad6b2c9d5c178b6c9fe9ba59da44383
