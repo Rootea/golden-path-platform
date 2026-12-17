@@ -16,6 +16,9 @@ spec:
     - repoURL: https://github.com/Rootea/golden-path-platform.git
       targetRevision: main
       ref: values
+    - repoURL: https://github.com/Rootea/golden-path-platform.git
+      targetRevision: main
+      path: gitops/platform/monitoring/slo # not recursive: values.yaml one level up is not rendered
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring

@@ -1,0 +1,128 @@
+# Traefik is the only user-facing signal: orders-api exports no histogram buckets and the portal is not scraped.
+# Traefik default buckets are 0.1, 0.3, 1.2, 5 s: there is no 0.5 s bucket, so le="0.3" (stricter than the 500 ms SLO) is used.
+# Traps: the portal answers HTTP 200 when orders-api is down, so availability misses that failure mode; no traffic yields no data and no alert.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: portal-slo
+  namespace: monitoring
+  labels:
+    release: monitoring # must match the Prometheus ruleSelector, otherwise the rule is silently ignored
+spec:
+  groups:
+    - name: portal-slo-sli
+      rules:
+      - record: slo:portal_http_availability:ratio_rate5m
+        expr: |
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes", code!~"5.."}[5m]))
+          /
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes"}[5m]))
+      - record: slo:portal_http_availability:ratio_rate30m
+        expr: |
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes", code!~"5.."}[30m]))
+          /
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes"}[30m]))
+      - record: slo:portal_http_availability:ratio_rate1h
+        expr: |
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes", code!~"5.."}[1h]))
+          /
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes"}[1h]))
+      - record: slo:portal_http_availability:ratio_rate2h
+        expr: |
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes", code!~"5.."}[2h]))
+          /
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes"}[2h]))
+      - record: slo:portal_http_availability:ratio_rate6h
+        expr: |
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes", code!~"5.."}[6h]))
+          /
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes"}[6h]))
+      - record: slo:portal_http_availability:ratio_rate1d
+        expr: |
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes", code!~"5.."}[1d]))
+          /
+          sum(rate(traefik_service_requests_total{service=~"prod-web-portal-.*@kubernetes"}[1d]))
+      - record: slo:portal_http_latency_fast:ratio_rate5m
+        expr: |
+          sum(rate(traefik_service_request_duration_seconds_bucket{service=~"prod-web-portal-.*@kubernetes", le="0.3"}[5m]))
+          /
+          sum(rate(traefik_service_request_duration_seconds_count{service=~"prod-web-portal-.*@kubernetes"}[5m]))
+      - record: slo:portal_http_latency_fast:ratio_rate30m
+        expr: |
+          sum(rate(traefik_service_request_duration_seconds_bucket{service=~"prod-web-portal-.*@kubernetes", le="0.3"}[30m]))
+          /
+          sum(rate(traefik_service_request_duration_seconds_count{service=~"prod-web-portal-.*@kubernetes"}[30m]))
+      - record: slo:portal_http_latency_fast:ratio_rate1h
+        expr: |
+          sum(rate(traefik_service_request_duration_seconds_bucket{service=~"prod-web-portal-.*@kubernetes", le="0.3"}[1h]))
+          /
+          sum(rate(traefik_service_request_duration_seconds_count{service=~"prod-web-portal-.*@kubernetes"}[1h]))
+      - record: slo:portal_http_latency_fast:ratio_rate2h
+        expr: |
+          sum(rate(traefik_service_request_duration_seconds_bucket{service=~"prod-web-portal-.*@kubernetes", le="0.3"}[2h]))
+          /
+          sum(rate(traefik_service_request_duration_seconds_count{service=~"prod-web-portal-.*@kubernetes"}[2h]))
+      - record: slo:portal_http_latency_fast:ratio_rate6h
+        expr: |
+          sum(rate(traefik_service_request_duration_seconds_bucket{service=~"prod-web-portal-.*@kubernetes", le="0.3"}[6h]))
+          /
+          sum(rate(traefik_service_request_duration_seconds_count{service=~"prod-web-portal-.*@kubernetes"}[6h]))
+      - record: slo:portal_http_latency_fast:ratio_rate1d
+        expr: |
+          sum(rate(traefik_service_request_duration_seconds_bucket{service=~"prod-web-portal-.*@kubernetes", le="0.3"}[1d]))
+          /
+          sum(rate(traefik_service_request_duration_seconds_count{service=~"prod-web-portal-.*@kubernetes"}[1d]))
+    - name: portal-slo-alerts
+      rules:
+      - alert: PortalAvailabilityBudgetBurnPage
+        expr: |
+          (
+            (1 - slo:portal_http_availability:ratio_rate1h) > 0.144
+            and
+            (1 - slo:portal_http_availability:ratio_rate5m) > 0.144
+          )
+          or
+          (
+            (1 - slo:portal_http_availability:ratio_rate6h) > 0.06
+            and
+            (1 - slo:portal_http_availability:ratio_rate30m) > 0.06
+          )
+        labels:
+          severity: page
+        annotations:
+          summary: "Portal availability error budget burning at 14.4x (1h and 5m) or 6x (6h and 30m)"
+      - alert: PortalAvailabilityBudgetBurnTicket
+        expr: |
+          (1 - slo:portal_http_availability:ratio_rate1d) > 0.03
+          and
+          (1 - slo:portal_http_availability:ratio_rate2h) > 0.03
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Portal availability error budget burning at 3x (1d and 2h)"
+      - alert: PortalLatencyBudgetBurnPage
+        expr: |
+          (
+            (1 - slo:portal_http_latency_fast:ratio_rate1h) > 0.72
+            and
+            (1 - slo:portal_http_latency_fast:ratio_rate5m) > 0.72
+          )
+          or
+          (
+            (1 - slo:portal_http_latency_fast:ratio_rate6h) > 0.3
+            and
+            (1 - slo:portal_http_latency_fast:ratio_rate30m) > 0.3
+          )
+        labels:
+          severity: page
+        annotations:
+          summary: "Portal latency error budget burning at 14.4x (1h and 5m) or 6x (6h and 30m)"
+      - alert: PortalLatencyBudgetBurnTicket
+        expr: |
+          (1 - slo:portal_http_latency_fast:ratio_rate1d) > 0.15
+          and
+          (1 - slo:portal_http_latency_fast:ratio_rate2h) > 0.15
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Portal latency error budget burning at 3x (1d and 2h)"
