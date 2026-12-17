@@ -19,28 +19,26 @@ web-portal-dev=Synced/Healthy
 web-portal-prod=Synced/Healthy
 ```
 
-Argo CD arayüzü, 2026-12-15:
+Argo CD arayüzü, 2026-12-17:
 
 ![Argo CD applications](argocd-applications.png)
 
-Portal, 2026-12-15 (dev'de mavi `DEV`, prod'da kırmızı `PROD` bandı):
+Portal, 2026-12-17 (dev'de mavi `DEV`, prod'da kırmızı `PROD` bandı):
 
 ![web-portal dev](portal-dev.png)
 
 ![web-portal prod](portal-prod.png)
 
-Bu görüntülerde iki ortam aynı kaynağın farklı build'lerini çalıştırıyordu: prod web-portal rollback demosundaki `sha-b097f1b4fbc2`'yi, dev sonraki bir CI build'ini (`platform.yaml` değişikliği de yeni build tetikliyor). Aynı digest'in iki ortamda iki bant gösterdiğinin kanıtı aşağıdaki `kubectl` + `curl` çıktısı.
-
 ## Build once, deploy many
 
-Promotion'dan sonra (PR #5 ve #6) dev ve prod'daki pod'lar birebir aynı image digest'ini çalıştırıyor. Bant ise ortama göre değişiyor:
+orders-api dev ve prod'da birebir aynı digest'i çalıştırıyor (promotion, PR #5); bant ise ortama göre değişiyor. web-portal prod'u bilerek farklı: rollback (PR #7) onu ilk build'in digest'ine döndürdü.
 
 ```
-$ kubectl -n <ns> get pods -o jsonpath='{..imageID}'
-dev/orders-api   ghcr.io/rootea/golden-path-platform/orders-api@sha256:19400ec6568289a9cb2633b8e5618066a1a807b673f9573b546253f1ff8c24ae
-prod/orders-api  ghcr.io/rootea/golden-path-platform/orders-api@sha256:19400ec6568289a9cb2633b8e5618066a1a807b673f9573b546253f1ff8c24ae
-dev/web-portal   ghcr.io/rootea/golden-path-platform/web-portal@sha256:f48c9e08fa0fc6e3a73feb8a1a5f475589f09cc3953a9b752a9aa4dfbbe7516f
-prod/web-portal  ghcr.io/rootea/golden-path-platform/web-portal@sha256:f48c9e08fa0fc6e3a73feb8a1a5f475589f09cc3953a9b752a9aa4dfbbe7516f
+$ kubectl -n <ns> get pods -l app.kubernetes.io/name=<app> -o jsonpath='{..imageID}'   # 2026-12-17T19:33Z
+dev/orders-api   ghcr.io/rootea/golden-path-platform/orders-api@sha256:3cdb76d004264e5e03e92897836356ed3c10a1349cbd065b89ca701a50eee092
+prod/orders-api  ghcr.io/rootea/golden-path-platform/orders-api@sha256:3cdb76d004264e5e03e92897836356ed3c10a1349cbd065b89ca701a50eee092
+dev/web-portal   ghcr.io/rootea/golden-path-platform/web-portal@sha256:ad68f5da59a0324376789eafa7bc2c9781eadddebc83d18c144b3aa7c840da41
+prod/web-portal  ghcr.io/rootea/golden-path-platform/web-portal@sha256:2ce9f51f0596ad770adc7391a4b741aef72877c75f221b10fa071fed720df4d4
 
 $ curl -s http://portal.dev.localtest.me:8080/  | grep -o 'Ortam: <strong>[A-Z]*</strong>'
 Ortam: <strong>DEV</strong>
