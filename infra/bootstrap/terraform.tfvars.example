@@ -1,9 +1,9 @@
 # Copy to terraform.tfvars (gitignored). kubeconfig_path and kube_context come from scripts/up.sh.
 gitops_repo_url = "https://github.com/Rootea/golden-path-platform.git"
 
-# Private repository: also export TF_VAR_gitops_repo_token=<fine-grained PAT, Contents read-only, this repo only>.
-gitops_repo_private  = true
-gitops_repo_username = "Rootea"
+# Private fork: set true, set the username and export TF_VAR_gitops_repo_token=<fine-grained PAT, Contents read-only, this repo only>.
+gitops_repo_private  = false
+gitops_repo_username = null
 
 # GitHub environments (prod needs a reviewer): export GITHUB_TOKEN. Needs a public repo or a paid plan.
 manage_github     = false

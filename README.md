@@ -32,8 +32,7 @@ Brief: [`docs/CASE.md`](docs/CASE.md).
 ```bash
 git clone https://github.com/Rootea/golden-path-platform.git && cd golden-path-platform
 cp infra/bootstrap/terraform.tfvars.example infra/bootstrap/terraform.tfvars
-# Repo private ise: gitops_repo_private = true kalır; up.sh salt-okunur token'ı sorar (ekrana basılmaz, diske yazılmaz).
-# Public ise: gitops_repo_private = false.
+# Repo public, token gerekmez. Private bir fork için: gitops_repo_private = true + gitops_repo_username; up.sh salt-okunur token'ı sorar (ekrana basılmaz, diske yazılmaz).
 bash scripts/up.sh
 ```
 
