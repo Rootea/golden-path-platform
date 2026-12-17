@@ -74,5 +74,5 @@ Project context loaded by Claude Code, and the contract list every part of the r
 - Remote: github.com/Rootea/golden-path-platform. Conventional Commits in English.
 - Code, comments and commit messages in English. Deliverable docs (`README.md`, `docs/*.md`) in Turkish, the brief's language.
 - Numbers in docs come from a run, a file or a command.
-- Evidence kept on GitHub: PR #1 (red run, keep open, never merge), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod promotion).
+- Evidence kept on GitHub: PR #1 (red run, keep open, never merge), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod release), #5/#6 (promotion), #7 (rollback).
 - Promotion PRs are opened with `GITHUB_TOKEN`: GitHub does not run normal PR checks for them (their `gitops` runs show 0 jobs). `ci/promote.sh` validates before pushing.

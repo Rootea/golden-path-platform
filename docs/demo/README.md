@@ -52,9 +52,9 @@ Ortam: <strong>PROD</strong>
 
 | Ne | PR | Değişiklik |
 |---|---|---|
-| İlk prod çıkışı | [#2](https://github.com/Rootea/golden-path-platform/pull/2), [#3](https://github.com/Rootea/golden-path-platform/pull/3) | `gitops/envs/prod/*.yaml` oluşturuldu, `sha-b097f1b4fbc2` |
-| Promotion | [#5](https://github.com/Rootea/golden-path-platform/pull/5), [#6](https://github.com/Rootea/golden-path-platform/pull/6) | iki uygulama `sha-b097f1b4fbc2` → `sha-5e67fb9cf162` (dev'in digest'i) |
-| Rollback | [#7](https://github.com/Rootea/golden-path-platform/pull/7) | web-portal `sha-5e67fb9cf162` → `sha-b097f1b4fbc2`. Digest registry'den çözüldü: `sha256:4a33dc61…`, ilk build'in digest'iyle aynı. |
+| İlk prod çıkışı | [#2](https://github.com/Rootea/golden-path-platform/pull/2), [#3](https://github.com/Rootea/golden-path-platform/pull/3) | iki uygulama prod'a `sha-277ce99a976b` (dev'in digest'i) |
+| Promotion | [#5](https://github.com/Rootea/golden-path-platform/pull/5), [#6](https://github.com/Rootea/golden-path-platform/pull/6) | iki uygulama `sha-277ce99a976b` → `sha-e132404c80c8` (dev'in digest'i) |
+| Rollback | [#7](https://github.com/Rootea/golden-path-platform/pull/7) | web-portal `sha-e132404c80c8` → `sha-277ce99a976b`. Digest registry'den çözüldü: `sha256:2ce9f51f…`, ilk build'in digest'iyle aynı. |
 
 - **Akış:** Actions > promote > Run workflow (`app`, isteğe bağlı `tag`). Workflow prod pointer'ını yazar, render'ı doğrular, branch'i push eder ve PR açar. Merge, prod onayıdır. Argo CD 30 sn polling + jitter ile senkronlar.
 - **Rollback'in ayırt edilmesi:** `ci/promote.sh` istenen tag'in commit'i prod'dakinin atasıysa PR başlığını "roll back" yapar.

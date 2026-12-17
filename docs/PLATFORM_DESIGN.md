@@ -49,7 +49,7 @@ flowchart LR
 3. CI `gitops/envs/dev/<app>.yaml` pointer'ını commit eder (`ci/deploy-dev.sh`): eşzamanlı yazıcılara karşı rebase + retry, eski bir build yeni pointer'ı ezmez. CI'ın cluster kimliği yoktur; dev'e deploy bu commit'tir.
 4. Dev Argo CD'si commit'i çeker. ApplicationSet (`gitops/argocd/apps.yaml`) her pointer dosyası için bir `<app>-<env>` Application'ı üretir ve sync eder; event portal'ın deploy geçmişine düşer.
 5. "Deploy to prod" (bu repoda Actions'taki `Run workflow`) promote akışını çağırır (`.github/workflows/promote.yml`, `ci/promote.sh`): dev'in tag + digest'i `gitops/envs/prod/<app>.yaml`'a yazılır, render doğrulanır, PR açılır.
-6. PR review + merge prod onayıdır. Gerçek örnek: PR #2 ve #3, `sha-b097f1b4fbc2` (`d85c0ad`, `e08b6a3`).
+6. PR review + merge prod onayıdır. Gerçek örnek: PR #2 ve #3, `sha-277ce99a976b` (`a40532c`, `a810b43`).
 7. Prod Argo CD'si sync eder. Rollback aynı yoldan geçer: promote eski bir tag ile çalışır (PR başlığı rollback olur) ya da merge commit'i revert edilir.
 
 ## 2. Doğruluğun kaynağı

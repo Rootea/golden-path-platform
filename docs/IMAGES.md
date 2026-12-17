@@ -10,16 +10,16 @@ Bütün sayılar CI'dan geliyor (GitHub-hosted `ubuntu-24.04` runner, buildx + G
 | Boyut (docker / registry'de sıkıştırılmış) | 207 MB / 83 MB | 198 MB / 74 MB |
 | Trivy HIGH / CRITICAL | 9 / 0 | 0 / 0 |
 | hadolint | 0 bulgu (ignore yok, varsayılan kurallar) | 0 bulgu (ignore yok, varsayılan kurallar) |
-| Build, cache boş (ilk build) | 321 sn | 272 sn |
-| Build, değişiklik yok (bütün katmanlar cache'ten) | 14 sn | 19 sn |
-| **Build, yalnız kaynak kod değişti** | **45 sn** | **51 sn** |
+| Build, cache boş (ilk build) | 83 sn | 102 sn |
+| Build, değişiklik yok (bütün katmanlar cache'ten) | 18 sn | 11 sn |
+| **Build, yalnız kaynak kod değişti** | **55 sn** | **44 sn** |
 
 - Süreler build adımının kendisi; cache export dahil, Trivy ve smoke test hariç.
 - "Yalnız kaynak kod değişti" ölçümü için PR [#4](https://github.com/Rootea/golden-path-platform/pull/4) açıldı ve merge edilmeden kapatıldı. PR her uygulamada tek bir kaynak dosyaya yorum satırı ekliyor; Dockerfile ve bağımlılık dosyaları aynı kaldı.
 - Run'lar:
-  - İlk build: [orders-api](https://github.com/Rootea/golden-path-platform/actions/runs/49016045058), [web-portal](https://github.com/Rootea/golden-path-platform/actions/runs/49016045062).
-  - Değişiklik yok, boyut ve Trivy: [orders-api](https://github.com/Rootea/golden-path-platform/actions/runs/49023960890), [web-portal](https://github.com/Rootea/golden-path-platform/actions/runs/49023960929).
-  - Yalnız kaynak: [orders-api](https://github.com/Rootea/golden-path-platform/actions/runs/49024122887), [web-portal](https://github.com/Rootea/golden-path-platform/actions/runs/49024122880).
+  - İlk build: [orders-api](https://github.com/Rootea/golden-path-platform/actions/runs/50126975479/attempts/2), [web-portal](https://github.com/Rootea/golden-path-platform/actions/runs/50126975400/attempts/2). 1. deneme GHCR paket izni yüzünden push adımında kırıldı; izin düzeltildi, cache silindi, 2. deneme soğuk koştu (0 `CACHED` adım).
+  - Değişiklik yok, boyut ve Trivy: [orders-api](https://github.com/Rootea/golden-path-platform/actions/runs/50130358037), [web-portal](https://github.com/Rootea/golden-path-platform/actions/runs/50130358065). Tetikleyen commit yalnız workflow dosyalarını değiştiriyor (`e132404`).
+  - Yalnız kaynak: [orders-api](https://github.com/Rootea/golden-path-platform/actions/runs/50130250849), [web-portal](https://github.com/Rootea/golden-path-platform/actions/runs/50130250642).
 
 ### orders-api'deki 9 HIGH
 
@@ -31,7 +31,7 @@ Pipeline yalnızca **düzeltmesi olan CRITICAL** bulguda kırılıyor (`ci/trivy
 
 - Düzeltmesi olmayan bulguda kırmak, ekibin elinde olmayan bir şey yüzünden bütün deploy'ları durdurur. Bu da bir süre sonra herkesin gate'i bypass etmeyi istemesine yol açar.
 - HIGH sayıları her run'ın özetinde ve artifact'ında görünür kalıyor. Takibi base image digest güncellemeleriyle yapılır (300 uygulama için Renovate/Dependabot).
-- Kırmızı run kanıtı Trivy değil, runtime politika testi: PR [#1](https://github.com/Rootea/golden-path-platform/pull/1). Bu PR `CACHE_DIR`'ı image'dan çıkarıyor ve [run](https://github.com/Rootea/golden-path-platform/actions/runs/49023526714) `Cannot write cache to /app/./cache ... Read-only file system` hatasıyla kırılıyor. Image push edilmiyor.
+- Kırmızı run kanıtı Trivy değil, runtime politika testi: PR [#1](https://github.com/Rootea/golden-path-platform/pull/1). Bu PR `CACHE_DIR`'ı image'dan çıkarıyor ve [run](https://github.com/Rootea/golden-path-platform/actions/runs/50127139707) `Cannot write cache to /app/./cache ... Read-only file system` hatasıyla kırılıyor. Image push edilmiyor.
 
 ## Rastgele UID + salt-okunur çalıştırma
 
@@ -41,13 +41,13 @@ CI'daki `ci/smoke-test.sh`'ın yaptığının aynısı:
 # orders-api
 docker run --rm -p 8080:8080 --read-only --user 1000750000:0 --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:rw,exec,size=256m -e APP_ENV=dev \
-  ghcr.io/rootea/golden-path-platform/orders-api:sha-5e67fb9cf162
+  ghcr.io/rootea/golden-path-platform/orders-api:sha-e132404c80c8
 curl -s localhost:8080/actuator/health/readiness
 
 # web-portal (orders-api olmadan da açılır: /api/health 200 döner, ana sayfa "orders-api'ye ulaşılamadı" yazar)
 docker run --rm -p 8081:8080 --read-only --user 1000750000:0 --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:rw,exec,size=256m --tmpfs /app/.next/cache:rw,exec,size=256m -e APP_ENV=prod \
-  ghcr.io/rootea/golden-path-platform/web-portal:sha-5e67fb9cf162
+  ghcr.io/rootea/golden-path-platform/web-portal:sha-e132404c80c8
 curl -s localhost:8081/api/health
 ```
 
