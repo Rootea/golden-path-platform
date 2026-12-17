@@ -9,12 +9,13 @@ Bütün sayılar CI'dan geliyor (GitHub-hosted `ubuntu-24.04` runner, buildx + G
 | Runtime base | `gcr.io/distroless/java21-debian13:nonroot` (digest pinli) | `gcr.io/distroless/nodejs24-debian13:nonroot` (digest pinli) |
 | Boyut (docker / registry'de sıkıştırılmış) | 207 MB / 83 MB | 198 MB / 74 MB |
 | Trivy HIGH / CRITICAL | 9 / 0 | 0 / 0 |
+| Mimari | linux/amd64 + linux/arm64, tek index digest | linux/amd64 + linux/arm64, tek index digest |
 | hadolint | 0 bulgu (ignore yok, varsayılan kurallar) | 0 bulgu (ignore yok, varsayılan kurallar) |
 | Build, cache boş (ilk build) | 83 sn | 102 sn |
 | Build, değişiklik yok (bütün katmanlar cache'ten) | 18 sn | 11 sn |
 | **Build, yalnız kaynak kod değişti** | **55 sn** | **44 sn** |
 
-- Süreler build adımının kendisi; cache export dahil, Trivy ve smoke test hariç.
+- Süreler build adımının kendisi; cache export dahil, Trivy ve smoke test hariç. Tek mimarili pipeline'da (amd64) ölçüldü; multi-arch'ta arm64 job'ı aynı anda kendi runner'ında koşuyor (aşağıda).
 - "Yalnız kaynak kod değişti" ölçümü için PR [#4](https://github.com/Rootea/golden-path-platform/pull/4) açıldı ve merge edilmeden kapatıldı. PR her uygulamada tek bir kaynak dosyaya yorum satırı ekliyor; Dockerfile ve bağımlılık dosyaları aynı kaldı.
 - Run'lar:
   - İlk build: [orders-api](https://github.com/Rootea/golden-path-platform/actions/runs/50126975479/attempts/2), [web-portal](https://github.com/Rootea/golden-path-platform/actions/runs/50126975400/attempts/2). 1. deneme GHCR paket izni yüzünden push adımında kırıldı; izin düzeltildi, cache silindi, 2. deneme soğuk koştu (0 `CACHED` adım).
@@ -41,13 +42,13 @@ CI'daki `ci/smoke-test.sh`'ın yaptığının aynısı:
 # orders-api
 docker run --rm -p 8080:8080 --read-only --user 1000750000:0 --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:rw,exec,size=256m -e APP_ENV=dev \
-  ghcr.io/rootea/golden-path-platform/orders-api:sha-e132404c80c8
+  ghcr.io/rootea/golden-path-platform/orders-api:sha-5d1ef8d5a7eb
 curl -s localhost:8080/actuator/health/readiness
 
 # web-portal (orders-api olmadan da açılır: /api/health 200 döner, ana sayfa "orders-api'ye ulaşılamadı" yazar)
 docker run --rm -p 8081:8080 --read-only --user 1000750000:0 --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:rw,exec,size=256m --tmpfs /app/.next/cache:rw,exec,size=256m -e APP_ENV=prod \
-  ghcr.io/rootea/golden-path-platform/web-portal:sha-e132404c80c8
+  ghcr.io/rootea/golden-path-platform/web-portal:sha-1554c944f55b
 curl -s localhost:8081/api/health
 ```
 
@@ -85,6 +86,20 @@ Cluster'da bu dizinler chart'taki `types.<type>.writablePaths` listesinden empty
 **Bedeli:** Image'da shell olmadığı için `kubectl exec ... sh` çalışmıyor. Debug için `kubectl debug --profile=general` ile ephemeral container kullanılıyor.
 
 **Pinleme:** Bütün base image'lar `tag@sha256` ile pinli. Tag okunsun diye duruyor; çekilen içerik digest'ten geliyor.
+
+## Multi-arch (amd64 + arm64)
+
+Apple Silicon'daki kind arm64 node açar; tek mimarili image orada çekilemez. CI her mimariyi kendi native runner'ında (`ubuntu-24.04`, `ubuntu-24.04-arm`) build edip Trivy kapısından ve runtime politika smoke test'inden geçiriyor, `<tag>-<arch>` olarak push'luyor. Sonra iki image tek index'te birleşiyor (`docker buildx imagetools create`). Pointer index digest'ini pinliyor; her node, kendi mimarisinde taranıp test edilmiş image'ı çekiyor. QEMU emülasyonu yok: build, Trivy ve smoke test image'ın çalışacağı mimaride koşuyor.
+
+| | orders-api amd64 | orders-api arm64 | web-portal amd64 | web-portal arm64 |
+|---|---|---|---|---|
+| Boyut (docker / registry'de sıkıştırılmış) | 207 MB / 83 MB | 217 MB / 83 MB | 198 MB / 74 MB | 205 MB / 75 MB |
+| Trivy HIGH / CRITICAL | 9 / 0 | 9 / 0 | 0 / 0 | 0 / 0 |
+| Index digest (pointer'da) | `sha256:14928431…` | | `sha256:a3df2874…` | |
+
+- Run'lar: [orders-api `sha-5d1ef8d5a7eb`](https://github.com/Rootea/golden-path-platform/actions/runs/50150397422), [web-portal `sha-1554c944f55b`](https://github.com/Rootea/golden-path-platform/actions/runs/50150095999). Her run'ın özetinde index ve mimari digest'leri tablo olarak var.
+- Cache kapsamı mimari başına (`<app>-<arch>`); iki job birbirinin cache'ini ezmiyor.
+- Platform image'larının hepsinde (Argo CD, Traefik, Prometheus, ESO, kind node, k6) arm64 var; cluster'da çalışan 21 image `docker buildx imagetools inspect` ile kontrol edildi (2026-12-17). Mac'te uçtan uca kurulum denenmedi.
 
 ## Katman cache'i
 

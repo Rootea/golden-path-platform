@@ -25,6 +25,7 @@ Brief: [`docs/CASE.md`](docs/CASE.md).
 - Docker, en az 4 CPU / 8 GB. **cgroup v2 şart:** Kubernetes 1.35+ kubelet'i cgroup v1'de açılmıyor. `docker info --format '{{.CgroupVersion}}'` 2 demeli.
   - Docker Desktop + WSL2'de değer 1 ise: `%UserProfile%\.wslconfig` dosyasına `[wsl2]` altında `kernelCommandLine = cgroup_no_v1=all` ekle, `wsl --shutdown` çalıştır, Docker'ı yeniden aç. `scripts/up.sh` bunu baştan kontrol ediyor.
 - Host'ta 8080 ve 8443 portları boş olmalı (kind node'una eşleniyor, `infra/cluster/variables.tf`).
+- x86_64 ya da arm64 (Apple Silicon): uygulama image'ları ve platform image'larının hepsi iki mimaride var ([`docs/IMAGES.md`](docs/IMAGES.md#multi-arch-amd64--arm64)). Kurulum uçtan uca yalnız Windows + WSL2'de (x86_64) denendi.
 - Terraform >= 1.17, kubectl, bash (Windows'ta Git Bash).
 - Gerekmeyenler: kind CLI (Terraform provider'ı kuruyor), Helm (Terraform'un Helm provider'ı), yerelde k6 (yük cluster içinde koşuyor).
 

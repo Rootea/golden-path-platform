@@ -31,14 +31,14 @@ Portal, 2026-12-17 (dev'de mavi `DEV`, prod'da kırmızı `PROD` bandı):
 
 ## Build once, deploy many
 
-orders-api dev ve prod'da birebir aynı digest'i çalıştırıyor (promotion, PR #5); bant ise ortama göre değişiyor. web-portal prod'u bilerek farklı: rollback (PR #7) onu ilk build'in digest'ine döndürdü.
+İki uygulama da dev ve prod'da birebir aynı digest'i çalıştırıyor (promotion, PR #9 ve #10); bant ise ortama göre değişiyor. Digest'ler multi-arch index'in (linux/amd64 + linux/arm64): node kendi mimarisinin image'ını çeker.
 
 ```
-$ kubectl -n <ns> get pods -l app.kubernetes.io/name=<app> -o jsonpath='{..imageID}'   # 2026-12-17T19:33Z
-dev/orders-api   ghcr.io/rootea/golden-path-platform/orders-api@sha256:3cdb76d004264e5e03e92897836356ed3c10a1349cbd065b89ca701a50eee092
-prod/orders-api  ghcr.io/rootea/golden-path-platform/orders-api@sha256:3cdb76d004264e5e03e92897836356ed3c10a1349cbd065b89ca701a50eee092
-dev/web-portal   ghcr.io/rootea/golden-path-platform/web-portal@sha256:ad68f5da59a0324376789eafa7bc2c9781eadddebc83d18c144b3aa7c840da41
-prod/web-portal  ghcr.io/rootea/golden-path-platform/web-portal@sha256:2ce9f51f0596ad770adc7391a4b741aef72877c75f221b10fa071fed720df4d4
+$ kubectl -n <ns> get pods -l app.kubernetes.io/name=<app> -o jsonpath='{..imageID}'   # 2026-12-17T20:44Z
+dev/orders-api   ghcr.io/rootea/golden-path-platform/orders-api@sha256:14928431e750bbb7d301c791e251960b44bb96f7d8fb116f7a24f182e06bc719
+prod/orders-api  ghcr.io/rootea/golden-path-platform/orders-api@sha256:14928431e750bbb7d301c791e251960b44bb96f7d8fb116f7a24f182e06bc719
+dev/web-portal   ghcr.io/rootea/golden-path-platform/web-portal@sha256:a3df2874fce04ab633d5f9300bc8c8f8c02ae51b0d770fa108df5152b8581060
+prod/web-portal  ghcr.io/rootea/golden-path-platform/web-portal@sha256:a3df2874fce04ab633d5f9300bc8c8f8c02ae51b0d770fa108df5152b8581060
 
 $ curl -s http://portal.dev.localtest.me:8080/  | grep -o 'Ortam: <strong>[A-Z]*</strong>'
 Ortam: <strong>DEV</strong>
@@ -53,6 +53,8 @@ Ortam: <strong>PROD</strong>
 | İlk prod çıkışı | [#2](https://github.com/Rootea/golden-path-platform/pull/2), [#3](https://github.com/Rootea/golden-path-platform/pull/3) | iki uygulama prod'a `sha-277ce99a976b` (dev'in digest'i) |
 | Promotion | [#5](https://github.com/Rootea/golden-path-platform/pull/5), [#6](https://github.com/Rootea/golden-path-platform/pull/6) | iki uygulama `sha-277ce99a976b` → `sha-e132404c80c8` (dev'in digest'i) |
 | Rollback | [#7](https://github.com/Rootea/golden-path-platform/pull/7) | web-portal `sha-e132404c80c8` → `sha-277ce99a976b`. Digest registry'den çözüldü: `sha256:2ce9f51f…`, ilk build'in digest'iyle aynı. |
+| Multi-arch | [#8](https://github.com/Rootea/golden-path-platform/pull/8) | CI amd64 ve arm64'ü native runner'larda build edip tarıyor; pointer index digest'ini pinliyor |
+| Promotion (multi-arch) | [#9](https://github.com/Rootea/golden-path-platform/pull/9), [#10](https://github.com/Rootea/golden-path-platform/pull/10) | orders-api `sha-e132404c80c8` → `sha-5d1ef8d5a7eb`, web-portal `sha-277ce99a976b` → `sha-1554c944f55b` (dev'in index digest'i) |
 
 - **Akış:** Actions > promote > Run workflow (`app`, isteğe bağlı `tag`). Workflow prod pointer'ını yazar, render'ı doğrular, branch'i push eder ve PR açar. Merge, prod onayıdır. Argo CD 30 sn polling + jitter ile senkronlar.
 - **Rollback'in ayırt edilmesi:** `ci/promote.sh` istenen tag'in commit'i prod'dakinin atasıysa PR başlığını "roll back" yapar.
@@ -78,7 +80,7 @@ metadata:
   name: web-portal
   labels:
     app.kubernetes.io/name: web-portal
-    app.kubernetes.io/version: "sha-277ce99a976b"
+    app.kubernetes.io/version: "sha-1554c944f55b"
     app.kubernetes.io/managed-by: Helm
     platform.example.com/team: storefront
     platform.example.com/environment: prod
