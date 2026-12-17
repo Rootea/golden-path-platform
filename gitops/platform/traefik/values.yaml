@@ -21,3 +21,7 @@ updateStrategy:
 ingressClass:
   enabled: true
   isDefaultClass: true
+# The 0.5 s bucket is the SLO latency threshold (gitops/platform/monitoring/slo); without it the SLI cannot match the SLO.
+metrics:
+  prometheus:
+    buckets: "0.1,0.3,0.5,1.2,5.0"
