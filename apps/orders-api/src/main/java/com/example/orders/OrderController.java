@@ -73,3 +73,4 @@ public class OrderController {
         }
     }
 }
+// bench: source-only rebuild timing, never merged

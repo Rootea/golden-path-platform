@@ -51,3 +51,4 @@ export default async function Home() {
     </>
   );
 }
+// bench: source-only rebuild timing, never merged
