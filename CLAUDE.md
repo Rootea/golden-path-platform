@@ -4,8 +4,7 @@ Project context loaded by Claude Code, and the contract list every part of the r
 
 ## Hard rules (from the brief)
 
-- Do not change application code under `apps/` (`FraudScoringService` is a business rule). Only exceptions: the Next.js env banner and `next.config.mjs` `output: "standalone"` (build config)
-  (build once, deploy many). Code-level ideas go to the docs as proposals, never into the code.
+- Do not change application code under `apps/` (`FraudScoringService` is a business rule). Only exceptions: the Next.js env banner (build once, deploy many) and `next.config.mjs` `output: "standalone"` (build config). Code-level ideas go to the docs as proposals, never into the code.
 - The security policy is the chart default and is never relaxed to fix a problem: runAsNonRoot, runAsUser 1000750000 / runAsGroup 0,
   readOnlyRootFilesystem, allowPrivilegeEscalation false, drop ALL, seccomp RuntimeDefault, default-deny ingress per app namespace.
 - No plaintext secrets in Git. No `latest`: images pinned by tag (+ digest where possible), charts and providers by version.
@@ -43,7 +42,7 @@ Project context loaded by Claude Code, and the contract list every part of the r
   every variable has `type` + `description`, every output has `description`; `for_each` over `count` except for on/off toggles.
 - Secrets never reach state or plan: ephemeral resources, write-only arguments (`data_wo`), `ephemeral = true` variables.
   Ephemeral values cannot drive `count`/`for_each`; use a separate boolean.
-- `bootstrap` refuses any kube context that is not `kind-*` (the machine also holds work cluster contexts).
+- `bootstrap` refuses any kube context that is not `kind-*`.
 - Commit `.terraform.lock.hcl` with `windows_amd64`, `linux_amd64`, `darwin_arm64` hashes.
 - Gates: `terraform fmt -check -recursive`, `terraform validate`, `tflint --recursive`, `trivy config`, `terraform test`.
 
@@ -74,5 +73,5 @@ Project context loaded by Claude Code, and the contract list every part of the r
 - Remote: github.com/Rootea/golden-path-platform. Conventional Commits in English.
 - Code, comments and commit messages in English. Deliverable docs (`README.md`, `docs/*.md`) in Turkish, the brief's language.
 - Numbers in docs come from a run, a file or a command.
-- Evidence kept on GitHub: PR #1 (red run, keep open, never merge), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod release), #5/#6 (promotion), #7 (rollback), #8 (multi-arch CI), #9/#10 (promotion to the multi-arch images).
+- Evidence kept on GitHub: PR #1 (red run, intentionally left open), PR #4 (source-only rebuild timing, closed), PRs #2/#3 (first prod release), #5/#6 (promotion), #7 (rollback), #8 (multi-arch CI), #9/#10 (promotion to the multi-arch images).
 - Promotion PRs are opened with `GITHUB_TOKEN`: their `pull_request` runs start as `action_required` and run only after approval (UI or `POST actions/runs/<id>/approve`). `ci/promote.sh` validates before pushing.

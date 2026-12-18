@@ -10,7 +10,7 @@ Yük üretici cluster içinde, `loadtest` namespace'inde bir Job (`perf/run.sh`)
 | Cluster | kind, Kubernetes v1.37.0, 1 control-plane + 1 worker |
 | Hedef | `http://web-portal.prod.svc.cluster.local:8080/` (prod, Service üzerinden) |
 | Yük üretici | k6 v2.4.0, 1 CPU / 1Gi Guaranteed pod; `dropped_iterations=0` her koşuda üreticinin yetiştiğini gösteriyor |
-| Güç ve yük | Koşul: şarj takılı, uyku kapalı, makinede başka ağır iş yok. Docker'a 8 mantıksal çekirdeğin hepsi verildi, bu yüzden host'taki her yük ölçüme biniyor: pil altında aynı sayfa 19,2 yerine 32,4 ms CPU tuttu. Koşul dört kez bozuldu: makine uykuya geçti (34 dk); host'ta ağır bir iş başladı (host CPU %76); 17 Aralık akşamı yeniden ölçüm host CPU'su %69 doluyken başladı (iki deneme durduruldu, sonuçlar atıldı); 18 Aralık sabahı takılı kalmış bir sistem servisi bir mantıksal çekirdeği sürekli %100 kullandı ([Sonuç](#gürültülü-host-18-aralık-yeniden-ölçümü)). Bu koşular atıldı ya da tabloda geçersiz diye işaretlendi. Deney 4, 3c ve 3d gece koşuldu (13-14 Aralık, 22:20 UTC sonrası); cluster boştayken host CPU'su %28-38'di (tarayıcı, editör). 18 Aralık'ta host her koşu boyunca 5 sn'de bir örneklendi (Windows performans sayaçları). |
+| Güç ve yük | Koşul: şarj takılı, uyku kapalı, makinede başka ağır iş yok. Docker'a 8 mantıksal çekirdeğin hepsi verildi, bu yüzden host'taki her yük ölçüme biniyor: pil altında aynı sayfa 19,2 yerine 32,4 ms CPU tuttu. Koşulun bozulduğu koşular (uyku, host'ta başka ağır iş) atıldı ya da tabloda geçersiz diye işaretlendi; en büyük örnek [18 Aralık](#gürültülü-host-18-aralık-yeniden-ölçümü). Deney 4, 3c ve 3d gece koşuldu (13-14 Aralık); cluster boştayken host CPU'su %28-38'di. 18 Aralık'ta host her koşu boyunca 5 sn'de bir örneklendi (Windows performans sayaçları). |
 
 **Neden cluster içinde:** dışarıdan (port-forward ya da ingress) gelen yük Docker'ın host-kind ağ katmanından geçer, o katman kendi gecikmesini ekler ve uygulamadan önce darboğaz olur; içeride yük servis trafiğinin yolundan gider (Service DNS, kube-proxy, NetworkPolicy).
 
@@ -43,7 +43,7 @@ Script'ler `perf/scripts/`, çalıştırma talimatı `perf/README.md`.
 
 - **Başarı tanımı:** HTTP 200 başarı değil. `page.js` orders-api'ye ulaşamayınca da 200 dönüyor ve "ulaşılamadı" yazıyor. Bir istek ancak gövdede başlık, en az bir `ORD-` satırı ve "Toplam N" satırı varsa başarılı (`order_list_visible`). Başarısızlıklar nedene göre sayılıyor: `network`, `http_status`, `upstream_error`, `unexpected_body`.
 - **SLO threshold:** `http_req_duration p(95)<500` ve `order_list_visible rate>=0.99`. Kırılırsa k6 99 koduyla, yani kırmızı bitiyor.
-- **SLO alarmı (Prometheus):** SLO artık k6 dışında da kural olarak var: `gitops/platform/monitoring/slo/portal-slo.yaml` (PrometheusRule) ve Traefik'i scrape eden `traefik-podmonitor.yaml`; ikisi de `monitoring` Application'ının üçüncü kaynağı olarak Argo CD ile uygulanıyor (`release: monitoring` etiketi Prometheus `ruleSelector`'ı ile eşleşiyor). Hedefler: erişilebilirlik %99 (5xx dışı), gecikme %95 (30 gün penceresi). Kayıt kuralları: `slo:portal_http_availability:ratio_rate{5m,30m,1h,2h,6h,1d}` ve `slo:portal_http_latency_fast:ratio_rate{...}`. Alarmlar (Google SRE workbook, çok pencereli): `PortalAvailabilityBudgetBurnPage`, `PortalAvailabilityBudgetBurnTicket`, `PortalLatencyBudgetBurnPage`, `PortalLatencyBudgetBurnTicket`. Page: 14.4x (1s ve 5dk) ya da 6x (6s ve 30dk); ticket: 3x (1g ve 2s). Alertmanager kapalı kalıyor: alarmlar Prometheus `/alerts` sayfasında görünüyor, bildirim gitmiyor.
+- **SLO alarmı (Prometheus):** SLO k6 dışında da kural olarak var: `gitops/platform/monitoring/slo/portal-slo.yaml` (PrometheusRule) ve Traefik'i scrape eden `traefik-podmonitor.yaml`; ikisi de `monitoring` Application'ının üçüncü kaynağı olarak Argo CD ile uygulanıyor (`release: monitoring` etiketi Prometheus `ruleSelector`'ı ile eşleşiyor). Hedefler: erişilebilirlik %99 (5xx dışı), gecikme %95 (30 gün penceresi). Kayıt kuralları: `slo:portal_http_availability:ratio_rate{5m,30m,1h,2h,6h,1d}` ve `slo:portal_http_latency_fast:ratio_rate{...}`. Alarmlar (Google SRE workbook, çok pencereli): `PortalAvailabilityBudgetBurnPage`, `PortalAvailabilityBudgetBurnTicket`, `PortalLatencyBudgetBurnPage`, `PortalLatencyBudgetBurnTicket`. Page: 14.4x (1s ve 5dk) ya da 6x (6s ve 30dk); ticket: 3x (1g ve 2s). Alertmanager kapalı kalıyor: alarmlar Prometheus `/alerts` sayfasında görünüyor, bildirim gitmiyor.
   - **SLI = SLO eşiği:** Metrik `traefik_service_*` (`prod-web-portal-*@kubernetes`); orders-api histogram bucket'ı üretmiyor. Traefik'in varsayılan bucket'larında (0,1 / 0,3 / 1,2 / 5 sn) 500 ms sınırı yoktu; `gitops/platform/traefik/values.yaml` 0,5 sn bucket'ını ekliyor ve gecikme SLI'ı `le="0.5"`: "isteklerin %95'i 500 ms altında", k6'daki `p(95)<500` eşiğiyle aynı şey.
   - **Sınırlar:** Portal orders-api düşünce de HTTP 200 döndüğü için erişilebilirlik SLI'ı bu hatayı görmez (k6'daki `order_list_visible` görür). Trafik yoksa oran boş döner ve alarm üretmez. k6 cluster içinden doğrudan servise gidiyor (`BASE_URL`, `perf/scripts/lib.js`), Traefik'i atlıyor; yük testleri bu SLI'da görünmez. Alarmların tetiklendiği denenmedi.
   - **Doğrulama (2026-12-17T21:04Z, Prometheus API):** Traefik hedefi `up=1`; `le="0.5"` bucket'ı var; ingress'ten 40 istekten sonra `slo:portal_http_availability:ratio_rate5m` = 1 ve `slo:portal_http_latency_fast:ratio_rate5m` = 0,975; `portal-slo-sli` (12 kayıt kuralı) ve `portal-slo-alerts` (4 alarm) sağlıklı, alarmlar `inactive`.
@@ -171,7 +171,7 @@ Kazancın kaynakları:
 
 ### Gürültülü host: 18 Aralık yeniden ölçümü
 
-Prosedürün eksik iki koşusu için aynı ayar, aynı kod ve aynı image digest'leri yeniden ölçüldü. Sabah üç koşu da kırmızı, aynı gün öğlen üçü de yeşil. Fark host'ta:
+Prosedürü tamamlamak için aynı ayar, aynı kod ve aynı image digest'leri yeniden ölçüldü. Sabah üç koşu da kırmızı, aynı gün öğlen üçü de yeşil. Fark host'ta:
 
 | Koşular | Host | Sayfa başı CPU, orders-api / web-portal | orders-api, efektif limitin | Throttled (en kötü pod) | p95 | Hata |
 |---|---|---|---|---|---|---|
@@ -260,7 +260,7 @@ Zaman çizelgesi: HPA durumu ve pod'lar 5 sn'de bir (`kubectl`), faz sınırlar�
 | Son ayar, 18 Aralık | Düzeltme 2 + orders-api memory request = limit ([5d1ef8d](https://github.com/Rootea/golden-path-platform/commit/5d1ef8d)); ölçüm [e077067](https://github.com/Rootea/golden-path-platform/commit/e077067) | **0 / 9.793** | 224 ms | [sonuç](../perf/results/20261218T081001Z-rollout.json) |
 | Son ayar, 18 Aralık | Aynı; ölçüm [f7e8c10](https://github.com/Rootea/golden-path-platform/commit/f7e8c10) | **0 / 9.793** | 252 ms | [sonuç](../perf/results/20261218T082145Z-rollout.json) |
 
-18 Aralık'ta üç rollout koşusu daha geçersiz sayıldı. Sabahki ikisi ([75 hata](../perf/results/20261218T063152Z-rollout.json), [115 hata](../perf/results/20261218T064300Z-rollout.json)) takılı kalmış servisle koşuldu ([Sonuç](#gürültülü-host-18-aralık-yeniden-ölçümü)). Üçüncüsünde ([222 hata](../perf/results/20261218T075938Z-rollout.json)) hataların hepsi 08:02:18-08:03:07 arasında; host CPU'su tam o pencerede %92-99,8'e çıktı, VM'in payı ise %30-50'ydi. Aynı saniyelerde Windows'un lisans servisi bir migration çalıştırmış (event log); CPU'yu onun kullandığı süreç bazında ölçülmedi. Rollout commit'leri `[skip ci]`: yalnız `ROLLOUT_ID` değişiyor, image build'i gerekmiyor.
+18 Aralık'ta üç rollout koşusu daha geçersiz sayıldı. Sabahki ikisi ([75 hata](../perf/results/20261218T063152Z-rollout.json), [115 hata](../perf/results/20261218T064300Z-rollout.json)) takılı kalmış servisle koşuldu ([Sonuç](#gürültülü-host-18-aralık-yeniden-ölçümü)). Üçüncüsünde ([222 hata](../perf/results/20261218T075938Z-rollout.json)) hataların hepsi 08:02:18-08:03:07 arasında; host CPU'su tam o pencerede %92-99,8'e çıktı, VM'in payı ise %30-50'ydi. CPU'yu hangi host sürecinin kullandığı ölçülmedi; event log'da aynı saniyelerde bir Windows sistem servisinin işi görünüyor. Rollout commit'leri `[skip ci]`: yalnız `ROLLOUT_ID` değişiyor, image build'i gerekmiyor.
 
 ### Neden başarısız oluyordu
 
@@ -298,7 +298,7 @@ Sonuç: **981 → 1** başarısız istek. Kalan tek hata 00:12:44'te: `fetch fai
 
 Sonuç: **0 başarısız istek** (9.793 / 9.793), restart yok. Hedefe ulaşıldı. 18 Aralık'ta son ayarla iki geçerli koşuda tekrarlandı (tablo).
 
-**Çözülmeyen: rollout sırasında gecikme.** Koşunun tamamında p95 768 ms, yani SLO'nun üstünde. Yeni orders-api pod'u hazır olduktan sonraki ~30 sn, trafiğin yalnız üçte birini alırken bile limitine yapışık çalışıyor: throttled %95-99, 45. saniyede %43, sonra %20 civarı. minReadySeconds'ın gecikmeye faydası görülmedi: 536 ms'den 768 ms'ye. Tek koşu, gürültü payı büyük. Rollout'u pod başına 30 sn uzatıyor, karşılığında soğuk pod'un tam yük almadan ısınmasını garanti ediyor. Ayar duruyor, faydası kanıtlanmadı. 18 Aralık'ın iki geçerli koşusunda tüm koşunun p95'i 224 ve 252 ms, yani SLO içinde; ama p99 713-771 ms ve en yavaş istek 1,8-3,4 sn. Gecikme rollout penceresinde hâlâ sıçrıyor, 8 dakikalık ortalamada görünmüyor.
+**Çözülmeyen: rollout sırasında gecikme.** Son ayarın iki geçerli koşusunda tüm koşunun p95'i 224 ve 252 ms, yani SLO içinde; ama p99 713-771 ms, en yavaş istek 1,8-3,4 sn. Gecikme rollout penceresinde sıçrıyor, 8 dakikalık ortalamada kayboluyor (14 Aralık'taki tek koşuda p95 768 ms'ydi). Sebep: yeni orders-api pod'u hazır olduktan sonraki ~30 sn, trafiğin yalnız üçte birini alırken bile limitine yapışık çalışıyor: throttled %95-99, 45. saniyede %43, sonra %20 civarı. minReadySeconds rollout'u pod başına 30 sn uzatıyor, karşılığında soğuk pod'un tam yük almadan ısınmasını garanti ediyor; gecikmeye faydası kanıtlanmadı (536 → 768 ms, tek koşu).
 
 Gecikme için sıradaki adımlar (ölçmedim):
 - **Image'da AppCDS ya da JDK 25 AOT cache:** Açılış maliyetini build'e taşır. Çalışma profili de cache'e girerse ısınma kısalır.
@@ -310,7 +310,7 @@ Gecikme için sıradaki adımlar (ölçmedim):
 ### Laptop'taki ölçümler prod hakkında ne söyler, ne söylemez
 
 **Söyler** (mekanizma olduğu için ortamdan bağımsız):
-- **Göreli sıralama:** Hangi ayar hangisinden iyi? Probe timeout'u kapasiteyi 7'den 12'ye çıkardı. Aynı CPU'yla 2×400m JVM, 3×300m'yi geçti. Bunlar prod'da da aynı yönde çıkar.
+- **Göreli sıralama:** Hangi ayar hangisinden iyi? Probe timeout'u kapasiteyi 7'den 12'ye çıkardı. Aynı CPU'yla 2×400m JVM, 3×300m'yi geçti. Bunların prod'da da aynı yönde çıkması beklenir.
 - **Darboğazın yeri ve mekanizması:** CFS throttling, limitin %60-70'inde başlayan kuyruk ve istek başına CPU maliyeti. Bu maliyet kapasite planının girdisi: sıcak pod'larda orders-api 12,8-14 ms, web-portal 7,8-8,3 ms (18 Aralık'ta sakin host'ta 14,7-14,8 ve 8,7-8,9). Prod CPU'su bir katsayıyla çevrilir.
 - **Arıza modları:** liveness ölüm sarmalı, terk edilmiş istekleri işlemeye devam eden metastable çöküş, rollout'un kota kilidi, deploy sırasındaki hata kaynakları. Bunlar prod'da da olur, laptop'ta ucuza yakalandı.
 
@@ -330,7 +330,7 @@ Gecikme için sıradaki adımlar (ölçmedim):
 - **Sonuçlar:** k6 metrikleri Prometheus'a gider (bu repoda remote write ile). Özet JSON nesne deposuna yazılır ve platform DB'de deploy kaydına (commit, digest, config) bağlanır. Pano Grafana'da.
 - **Regresyon:** Aynı senaryo, hız ve ortamda iki metrik bir önceki release ile karşılaştırılır:
   - p95;
-  - istek başına CPU (CPU-saniye / istek). Gürültülü ortamda p95'ten çok daha kararlı; bu deneylerde basamaktan basamağa p95 oynarken bu metrik ±%10 içinde kaldı.
+  - istek başına CPU (CPU-saniye / istek). Gürültülü ortamda p95'ten daha kararlı: bu deneylerde 5 dakikalık koşularda ±%10 içinde kaldı (1 dakikalık basamaklarda ±%30). Host'un kendisi gürültülüyse o da kayar (18 Aralık: +%19-27); karşılaştırma aynı ortamda yapılır.
 
   %20'den fazla kötüleşme promotion PR'ına uyarı olarak düşer, SLO ihlali promotion'ı bloklar.
 - **Gürültü disiplini:** Yük üretici ve test edilen uygulama izole node'larda koşar. Koşudan önce "ortam temiz mi" kontrolü yapılır (node CPU'su, başka koşu). Karar tek koşuyla değil, 3 koşunun medyanıyla verilir.

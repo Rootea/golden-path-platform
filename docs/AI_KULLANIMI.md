@@ -9,7 +9,7 @@
 - **Kaynak doğrulama:** AI'ın söylediğini sürüm notları ve kaynak koduyla karşılaştırma. Örnekler: Argo CD v3.6.4'ün gömdüğü Helm sürümü, k6 v2.4.0'da değişen output ve summary API'leri.
 - **Ölçümler:** k6 koşuları, Prometheus sorguları ve sonuçların yorumu.
 
-Kural: kaynağı (`perf/results/`, Prometheus sorgusu, sürüm notu) gösterilmeyen hiçbir AI iddiası dokümana girmedi.
+Kural: kaynağı (`perf/results/`, Prometheus sorgusu, sürüm notu) gösterilmeyen hiçbir AI iddiası dokümana girmedi; doğrulanamayanlar "ölçmedim" ya da "doğrulamadım" diye işaretli.
 
 ## AI'ın yanlış ya da eksik olduğu yerler
 
@@ -44,7 +44,7 @@ Kural: kaynağı (`perf/results/`, Prometheus sorgusu, sürüm notu) gösterilme
 **6. Kurulum makinedeki kullanıcı ayarlarına bağlıydı.**
 - **Ne oldu:** Terraform'un Helm provider'ı makinedeki kişisel Helm repo listesini okuyordu. Eski bir repo kaydı ilk `apply`'ı kırdı.
 - **Düzeltme:** provider'a kendi repo listesi ve önbelleği verildi (`ef93916`).
-- **Aynı tür:** Kubernetes 1.37'nin cgroup v1 makinede açılmaması. `up.sh` artık bunu baştan kontrol ediyor.
+- **Aynı türden bir makine bağımlılığı:** Kubernetes 1.35+ kubelet'i cgroup v1'de açılmıyor; `up.sh` bunu baştan kontrol ediyor.
 
 ## Ölçümden sonra vazgeçtiğim öneri
 

@@ -22,7 +22,7 @@ Brief: [`docs/CASE.md`](docs/CASE.md).
 
 ### Gerekenler
 
-- Docker, en az 4 CPU / 8 GB. **cgroup v2 şart:** Kubernetes 1.35+ kubelet'i cgroup v1'de açılmıyor. `docker info --format '{{.CgroupVersion}}'` 2 demeli.
+- Docker: uçtan uca 8 CPU / 16 GB'ta denendi. Cluster boşta ~6,4 GB bellek kullanıyor, worker'daki CPU request'leri yük üreticiyle 3,2 core; en az 4 CPU / 10 GB ver (bu boyut denenmedi). **cgroup v2 şart:** Kubernetes 1.35+ kubelet'i cgroup v1'de açılmıyor. `docker info --format '{{.CgroupVersion}}'` 2 demeli.
   - Docker Desktop + WSL2'de değer 1 ise: `%UserProfile%\.wslconfig` dosyasına `[wsl2]` altında `kernelCommandLine = cgroup_no_v1=all` ekle, `wsl --shutdown` çalıştır, Docker'ı yeniden aç. `scripts/up.sh` bunu baştan kontrol ediyor.
 - Host'ta 8080 ve 8443 portları boş olmalı (kind node'una eşleniyor, `infra/cluster/variables.tf`).
 - x86_64 ya da arm64 (Apple Silicon): uygulama image'ları ve platform image'larının hepsi iki mimaride var ([`docs/IMAGES.md`](docs/IMAGES.md#multi-arch-amd64--arm64)). Kurulum uçtan uca yalnız Windows + WSL2'de (x86_64) denendi.
@@ -43,9 +43,9 @@ bash scripts/up.sh
 2. Argo CD'yi ve root app'i kurar (`infra/bootstrap`).
 3. Argo CD'deki her uygulama Synced/Healthy olana kadar bekler, sonunda adresleri basar.
 
-Yarıda kalırsa (ör. ağ hatası; 18 Aralık'ta `terraform init` Terraform registry'ye bağlanamadı) aynı komutu yeniden çalıştırmak yeter. Her adım tekrar çalıştırılabilir.
+Yarıda kalırsa (ör. Terraform registry'ye ağ hatası) aynı komutu yeniden çalıştırmak yeter; her adım tekrar çalıştırılabilir.
 
-Bu laptop'ta ölçülen süre: cluster 2,5 dk, bootstrap ve senkronizasyon 9 dk. 18 Aralık'ta uçur-kur döngüsü denendi: `down.sh` 20 sn, ardından `up.sh` 8 dk; 10/10 Healthy, smoke testi yeşil ([sonuç](perf/results/20261218T084029Z-smoke.json)).
+Bu laptop'ta ölçülen süre 8-11 dk: public repo'nun temiz klonundan 11 dk (17 Aralık); `down.sh` (20 sn) ardından sıfırdan kurulum 8 dk (18 Aralık; 10/10 Healthy, smoke testi [yeşil](perf/results/20261218T084029Z-smoke.json)).
 
 | Adres | |
 |---|---|
@@ -94,7 +94,7 @@ promote     -> gitops/envs/prod/<app>.yaml'a aynı digest + PR -> merge = prod o
 
 | Karar | Neden | Bedeli |
 |---|---|---|
-| Bootstrap Terraform'da, geri kalan her şey Argo CD'de | Tek `apply` ile tekrarlanabilir kurulum; Git doğruluğun kaynağı kalıyor, Argo CD kendi kurulumunu yönetmiyor | İki araç; sınır `CLAUDE.md`'de yazılı |
+| Bootstrap Terraform'da, geri kalan her şey Argo CD'de | Tek `apply` ile tekrarlanabilir kurulum; Git doğruluğun kaynağı kalıyor, Argo CD kendi kurulumunu yönetmiyor | İki araç; sınır yukarıdaki katman tablosunda |
 | Tek ortak Helm chart | 300 uygulamada güvenlik politikası, probe'lar ve rollout ayarları tek yerden; geliştirici yalnız `platform.yaml` yazar | Uygulamaya özel ihtiyaçlar chart'a parametre olarak girmeli |
 | ApplicationSet + git files generator | Yeni uygulama = yeni pointer dosyası; Argo CD'de elle hiçbir şey yapılmıyor | Bir dosya = bir Application; dosya düzeni kontrat |
 | Pointer'da tag + digest | Tag okunsun diye, digest değişmezlik için; prod'a dev'de test edilen digest çıkıyor | Pointer'ı yalnız CI ve promote script'i yazar |
@@ -108,18 +108,17 @@ promote     -> gitops/envs/prod/<app>.yaml'a aynı digest + PR -> merge = prod o
 
 ## Pipeline mantığı CI aracına ne kadar bağlı? (Görev 4)
 
-Mantık `ci/*.sh` script'lerinde: `trivy-gate.sh`, `smoke-test.sh`, `render-and-validate.sh`, `deploy-dev.sh`, `promote.sh` ve diğerleri. Workflow dosyaları yalnızca script'leri doğru sırayla çağıran yapıştırıcı. Script'ler araçları checksum doğrulamalı kuruyor (`ci/install-tools.sh`) ve bir runner'dan başka bir şey beklemiyor: bash, docker, git.
+Mantık `ci/*.sh` script'lerinde: `trivy-gate.sh`, `smoke-test.sh`, `render-and-validate.sh`, `deploy-dev.sh`, `promote.sh` ve diğerleri. Workflow dosyaları çoğunlukla script'leri sırayla çağırıyor; YAML'da kalan mantık: tag hesabı (`sha-<12 hex>`, iki satır), image build (`docker/build-push-action`), multi-arch index (`docker buildx imagetools create`) ve job summary'ler. Script'ler araçları checksum doğrulamalı kuruyor (`ci/install-tools.sh`) ve bir runner'dan başka bir şey beklemiyor: bash, docker, git.
 
-**Jenkins'e olduğu gibi taşınanlar:** bütün `ci/*.sh`, gate eşikleri, tag ve pointer kuralları, GitOps akışı. Jenkins Shared Library'de her adım tek satırlık `sh 'bash ci/<script>.sh ...'` olur.
+**Jenkins'e olduğu gibi taşınanlar:** bütün `ci/*.sh` (gate'ler, tarama, smoke test, render/validate, kota kontrolü, pointer yazma, promotion), gate eşikleri, GitOps akışı. Jenkins Shared Library'de her adım tek satırlık `sh 'bash ci/<script>.sh ...'` olur.
 
 **Yeniden yazılanlar:**
 - Reusable workflow çağrısı → Shared Library `vars/platformCi.groovy` (bu repoda [`jenkins/`](jenkins/vars/platformCi.groovy), çalıştırılmadı).
+- YAML'daki tag hesabı, `docker/build-push-action` ve index adımı → `sh` içinde aynı `docker buildx` komutları.
 - `GITHUB_TOKEN` ile GHCR girişi ve bot commit'i → Jenkins credentials.
 - `actions/checkout`, buildx GHA layer cache → Jenkins agent workspace ve registry cache (`--cache-to type=registry`).
 - Job summary → Jenkins artifact / HTML raporu.
 - Promotion PR'ını açan adım → `gh`/API çağrısı aynı kalır, yalnızca token değişir.
-
-Kaba oran: mantığın ~%80'i aynen taşınıyor, değişen ~%20'si araca özgü yapıştırıcı.
 
 Yeşil run'lar ve bir gate'in kırdığı kırmızı run: [`docs/IMAGES.md`](docs/IMAGES.md).
 
@@ -164,7 +163,7 @@ Toplam **~18 saat** etkin çalışma, 8-18 Aralık arasında (brief'in tahmini 1
 | 13 Aralık | 6,6 sa | Promotion, rollback ve drift kanıtları; Görev 3 deney 0-4; 3d ilk ölçüm |
 | 14 Aralık | 2,0 sa | 3c, 3d düzeltmeleri, sonuç ve dokümanlar |
 | 15 Aralık | 0,4 sa | Ekran görüntüleri, son kontrol |
-| 17 Aralık | 4,9 sa | Teslim öncesi: temiz klondan kurulum testi, repo güvenlik ayarları, multi-arch image, fork'ta promotion düzeltmesi, SLO alarmı, smoke ısınması, doküman düzeltmeleri |
-| 18 Aralık | 1,5 sa | Teslim öncesi: kapasite ve rollout'un yeniden ölçümü, gürültülü host teşhisi, uçur-kur (`down.sh` + `up.sh`) testi |
+| 17 Aralık | 4,9 sa | Teslim öncesi: GitHub kanıtları (PR #1-#7 ve CI run'ları) son pipeline ile yeniden üretildi, temiz klondan kurulum testi, repo güvenlik ayarları, multi-arch image, fork'ta promotion düzeltmesi, SLO alarmı, smoke ısınması, doküman düzeltmeleri |
+| 18 Aralık | 1,5 sa | Teslim öncesi: kapasite ve rollout'un yeniden ölçümü, gürültülü host teşhisi, `down.sh` + `up.sh` ile sıfırdan kurulum testi |
 
 Bu sürenin ~5,5 saati 54 k6 koşusunun kendisi (`perf/results/*.json`, `durationS` toplamı).

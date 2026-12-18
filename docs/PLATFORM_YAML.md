@@ -17,9 +17,9 @@ spec:
     dev:
       replicas: 1
     prod:
-      env: { ROLLOUT_ID: "3" }  # Görev 3d'deki rollout'ların tetikleyicisi
+      env: { ROLLOUT_ID: "8" }  # Görev 3d'deki rollout'ların tetikleyicisi
       replicas: 2
-      resources: { cpu: 400m, memoryRequest: 256Mi, memoryLimit: 512Mi }
+      resources: { cpu: 400m, memoryRequest: 512Mi, memoryLimit: 512Mi }  # JVM'de request = limit (Görev 3, bellek)
 ```
 
 **Onboarding birimi:** Yalnız `platform.yaml` yetmez. ApplicationSet `gitops/envs/*/*.yaml` pointer'larını izler (`gitops/argocd/apps.yaml`); yeni uygulama `platform.yaml`, bir `Dockerfile` ve `.github/workflows/web-portal.yml` gibi küçük bir caller workflow ister. İlk build pointer'ı yazınca Application oluşur.
@@ -50,7 +50,7 @@ spec:
 | Kota tek durum için değil geçiş için hesaplanmalı (deney 3 kilidi) | `ci/check-quota.sh`: max(eski, yeni) limit × (max(eski, yeni) replika + surge) |
 | Varsayılan rollout yük altında %10 hata verdi (3d) | Platform varsayılanı: `maxUnavailable: 0`, 10 sn preStop |
 | JVM keep-alive yarışı, soğuk JVM (3d) | `java` tipi: Tomcat 20 istekte bağlantı kapatır, minReadySeconds 30 |
-| JVM working set memory request'i aştı | Öneri: JVM'de memory request = limit (`docs/PLATFORM_DESIGN.md` S2) |
+| JVM working set memory request'i aştı | Prod orders-api'de memory request = limit (`5d1ef8d`); `java` tipinin varsayılanı olması öneri (`docs/PLATFORM_DESIGN.md`, senaryo S2) |
 
 Bu derslerin hiçbiri uygulamaya özgü değildi; hepsi bir tipin ya da bütün platformun tuzağıydı. 40 ekip ayrı ayrı öğrenmesin diye bir kez platformda çözüldü. `platform.yaml` bu yüzden kısaldı.
 

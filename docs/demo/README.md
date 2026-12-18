@@ -102,7 +102,7 @@ Ingress varyantından farkı: `networking.k8s.io/v1` Ingress (`ingressClassName:
 
 ## Prod'da drift ve selfHeal
 
-Prod Application'ları `automated` + `prune` + `selfHeal` (`gitops/argocd/apps.yaml`). Deney: Git'te 1 replika olan prod web-portal elle 3'e çıkarıldı.
+Prod Application'ları `automated` + `prune` + `selfHeal` (`gitops/argocd/apps.yaml`). Deney (13 Aralık): Git'te o gün 1 replika olan prod web-portal elle 3'e çıkarıldı.
 
 ```
 $ kubectl -n prod scale deploy web-portal --replicas=3
@@ -119,7 +119,7 @@ $ kubectl -n prod scale deploy web-portal --replicas=3
 **Yorum:**
 - Değişiklik yaklaşık 1 saniyede geri alındı. Argo CD izlediği kaynaklardaki değişikliği watch ile anında görüyor; 30 sn'lik polling yalnız Git tarafı için geçerli.
 - Elle yapılan değişiklik Argo CD event'lerinde görünüyor. Application geçmişine ise girmiyor; selfHeal aynı revision'a partial sync yapıyor.
-- Kubernetes event'leri varsayılan olarak 1 saat saklanıyor. Kalıcı bir drift kaydı için Argo CD notifications ya da bir event exporter'ın merkezi log'a yazması gerekir (bu case'te kapalı, `PLATFORM_DESIGN.md` §2).
+- Kubernetes event'leri varsayılan olarak 1 saat saklanıyor. Kalıcı bir drift kaydı için Argo CD notifications ya da bir event exporter'ın merkezi log'a yazması gerekir (bu case'te yok).
 
 **Neden prod'da da selfHeal:** Bugünkü sorunun kaynağı (CASE.md §1, sorun 1) elle yapılan değişikliklerin birikmesi. Prod'da selfHeal kapalı olsaydı drift yalnızca "OutOfSync" olarak görünür, birisi düzeltene kadar kalırdı.
 

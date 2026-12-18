@@ -89,9 +89,7 @@ OpenShift'te admission katmanı `restricted-v2` SCC artı Kyverno ya da Gatekeep
 
 **Bütçeler.** Namespace ekip × ortam olur (**öneri**; bu repoda `dev`/`prod`). ResourceQuota ekip bütçesidir; LimitRange limit unutan container'a varsayılan verir (**öneri**, bu repoda yok). Bütçe platformundur: `apps` AppProject ResourceQuota ve LimitRange oluşturamaz (`projects.yaml`). Pipeline en kötü durumu (HPA max × limit + surge pod'ları) kotayla karşılaştırır, sığmayanı merge'den önce reddeder (`ci/check-quota.sh`, GitOps PR check'i); yoksa rollout kotaya takılıp sessizce durur (Görev 3, deney 3). `size` profilleri ölçülmüş değerlerdir.
 
-Ölçüm (`docs/PERFORMANCE.md`; p95 < 500 ms, başarı ≥ %99): orders-api 12,8-14 ms CPU/istek, 250m'de 12, 400m'de 16-17 istek/sn; web-portal 7,8-8,3 ms CPU/istek, 250m'de ≥ 16 (iki pod 32-34'ü taşıdı).
-
-Pod, CPU limitinin %60-70'inden sonra CFS throttling yüzünden kuyruk üretir. Kapasite ≈ (0,6-0,65) × efektif CPU limiti / istek başına CPU; 400m'de formül 16-19 istek/sn veriyor, ölçülen 16-17 (VM saati efektif limiti ~%9 küçültüyor). İstek başına CPU'yu uygulamanın yük testi ölçer, katsayıyı platform. `size: small`: `docs/PLATFORM_YAML.md`.
+Pod, CPU limitinin %60-70'inden sonra CFS throttling yüzünden kuyruk üretir. Kapasite ≈ (0,6-0,65) × efektif CPU limiti / istek başına CPU. Ölçülen istek başına CPU orders-api 12,8-14,8 ms, web-portal 7,8-8,9 ms (`docs/PERFORMANCE.md`); 400m'lik tek pod için formül 15-19 istek/sn veriyor, ölçülen 16-17 (VM saati efektif limiti ~%9 küçültüyor). İstek başına CPU'yu uygulamanın yük testi ölçer, katsayıyı platform. `size: small`: `docs/PLATFORM_YAML.md`.
 
 ## 5. Geçiş planı
 
