@@ -21,6 +21,18 @@ if grep -Eq '^[[:space:]]*gitops_repo_private[[:space:]]*=[[:space:]]*true' "$tf
   export TF_VAR_gitops_repo_token
 fi
 
+# Host ports kind binds (defaults as in infra/cluster/variables.tf); a busy or Windows-reserved port otherwise fails late with a generic Docker error.
+if ! docker ps --format '{{.Names}}' | grep -qx "${TF_VAR_cluster_name:-case}-control-plane"; then
+  reserved="$(netsh.exe int ipv4 show excludedportrange protocol=tcp 2>/dev/null | tr -d '\r' | awk '$1 ~ /^[0-9]+$/ {print $1 "-" $2}' || true)"
+  for p in "${TF_VAR_http_host_port:-8080}" "${TF_VAR_https_host_port:-8443}" "${TF_VAR_api_server_port:-26443}"; do
+    hint="pick another with TF_VAR_http_host_port / TF_VAR_https_host_port / TF_VAR_api_server_port"
+    (exec 3<>"/dev/tcp/127.0.0.1/$p") 2>/dev/null && die "host port $p is in use; $hint"
+    for r in $reserved; do
+      [ "$p" -ge "${r%-*}" ] && [ "$p" -le "${r#*-}" ] && die "host port $p is in a Windows-reserved range ($r); $hint"
+    done
+  done
+fi
+
 tf cluster init -input=false
 tf cluster apply -input=false -auto-approve
 

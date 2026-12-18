@@ -12,6 +12,10 @@ resource "kind_cluster" "main" {
     kind        = "Cluster"
     api_version = "kind.x-k8s.io/v1alpha4"
 
+    networking {
+      api_server_port = var.api_server_port
+    }
+
     node {
       role = "control-plane"
 

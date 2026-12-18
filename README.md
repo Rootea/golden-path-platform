@@ -24,7 +24,7 @@ Brief: [`docs/CASE.md`](docs/CASE.md).
 
 - Docker, en az 4 CPU / 8 GB. **cgroup v2 şart:** Kubernetes 1.35+ kubelet'i cgroup v1'de açılmıyor. `docker info --format '{{.CgroupVersion}}'` 2 demeli.
   - Docker Desktop + WSL2'de değer 1 ise: `%UserProfile%\.wslconfig` dosyasına `[wsl2]` altında `kernelCommandLine = cgroup_no_v1=all` ekle, `wsl --shutdown` çalıştır, Docker'ı yeniden aç. `scripts/up.sh` bunu baştan kontrol ediyor.
-- Host'ta 8080 ve 8443 portları boş olmalı (kind node'una eşleniyor, `infra/cluster/variables.tf`).
+- Host'ta 8080, 8443 (ingress) ve 26443 (Kubernetes API) portları boş olmalı; `scripts/up.sh` kurulumdan önce kontrol ediyor. Doluysa `TF_VAR_http_host_port`, `TF_VAR_https_host_port` ya da `TF_VAR_api_server_port` ile değiştir (`infra/cluster/variables.tf`).
 - x86_64 ya da arm64 (Apple Silicon): uygulama image'ları ve platform image'larının hepsi iki mimaride var ([`docs/IMAGES.md`](docs/IMAGES.md#multi-arch-amd64--arm64)). Kurulum uçtan uca yalnız Windows + WSL2'de (x86_64) denendi.
 - Terraform >= 1.17, kubectl, bash (Windows'ta Git Bash).
 - Gerekmeyenler: kind CLI (Terraform provider'ı kuruyor), Helm (Terraform'un Helm provider'ı), yerelde k6 (yük cluster içinde koşuyor).
@@ -93,6 +93,7 @@ promote     -> gitops/envs/prod/<app>.yaml'a aynı digest + PR -> merge = prod o
 | Karar | Neden | Bedeli |
 |---|---|---|
 | Bootstrap Terraform'da, geri kalan her şey Argo CD'de | Tek `apply` ile tekrarlanabilir kurulum; Git doğruluğun kaynağı kalıyor, Argo CD kendi kurulumunu yönetmiyor | İki araç; sınır `CLAUDE.md`'de yazılı |
+| Kubernetes API portu sabit: 26443 | kind'in varsayılanı rastgele port, ama o port geçici port aralığında; Windows bu aralıktan açılışta blok rezerve ediyor. 18 Aralık'ta yeniden başlatmadan sonra API portu (57954) rezerve bloğa düştü, cluster'a erişim kesildi. 26443 bütün işletim sistemlerinin geçici aralığının dışında; değişken doğrulaması bu aralıkları reddediyor | Aynı makinede 26443'ü kullanan başka bir cluster ya da araç varsa `TF_VAR_api_server_port` gerekiyor; `up.sh` bunu kurulumdan önce söylüyor |
 | Tek ortak Helm chart | 300 uygulamada güvenlik politikası, probe'lar ve rollout ayarları tek yerden; geliştirici yalnız `platform.yaml` yazar | Uygulamaya özel ihtiyaçlar chart'a parametre olarak girmeli |
 | ApplicationSet + git files generator | Yeni uygulama = yeni pointer dosyası; Argo CD'de elle hiçbir şey yapılmıyor | Bir dosya = bir Application; dosya düzeni kontrat |
 | Pointer'da tag + digest | Tag okunsun diye, digest değişmezlik için; prod'a dev'de test edilen digest çıkıyor | Pointer'ı yalnız CI ve promote script'i yazar |

@@ -21,6 +21,17 @@ variable "https_host_port" {
   default     = 8443
 }
 
+variable "api_server_port" {
+  description = "Host port of the Kubernetes API (127.0.0.1). Fixed: kind's random port lands in the ephemeral range, which Windows can reserve at boot."
+  type        = number
+  default     = 26443
+
+  validation {
+    condition     = var.api_server_port >= 1024 && var.api_server_port < 32768
+    error_message = "api_server_port must be 1024-32767: ephemeral ranges (Linux 32768+, Windows/macOS 49152+) are shared with outgoing sockets and Windows reserves blocks of them at boot."
+  }
+}
+
 variable "kubeconfig_path" {
   description = "File kind writes the kubeconfig to. Null means ~/.kube/kind-<cluster_name>; ~/.kube/config is never touched."
   type        = string

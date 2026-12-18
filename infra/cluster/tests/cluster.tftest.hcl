@@ -12,6 +12,21 @@ run "default_topology" {
     condition     = kind_cluster.main.kubeconfig_path == pathexpand("~/.kube/kind-case")
     error_message = "The kubeconfig must not default to ~/.kube/config."
   }
+
+  assert {
+    condition     = kind_cluster.main.kind_config[0].networking[0].api_server_port == 26443
+    error_message = "The API port is fixed outside the ephemeral ranges."
+  }
+}
+
+run "rejects_ephemeral_api_port" {
+  command = plan
+
+  variables {
+    api_server_port = 57954 # a kind random port that Windows reserved at boot
+  }
+
+  expect_failures = [var.api_server_port]
 }
 
 run "rejects_unpinned_node_image" {
