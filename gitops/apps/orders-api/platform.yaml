@@ -12,6 +12,6 @@ spec:
     dev:
       replicas: 1
     prod:
-      env: { ROLLOUT_ID: "4" }
+      env: { ROLLOUT_ID: "5" }
       replicas: 2
       resources: { cpu: 400m, memoryRequest: 512Mi, memoryLimit: 512Mi } # request = limit: a JVM above its request is evicted first
