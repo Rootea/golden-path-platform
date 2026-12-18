@@ -1,0 +1,2069 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/rollout.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 115 max VUs, 8m30s max duration (incl. graceful stop):
+              * rollout: 20.40 iterations/s for 8m0s (maxVUs: 115, gracefulStop: 30s)
+
+
+running (0m00.6s), 008/115 VUs, 5 complete and 0 interrupted iterations
+rollout   [   0% ] 008/115 VUs  0m00.6s/8m0s  20.40 iters/s
+
+running (0m01.6s), 012/115 VUs, 21 complete and 0 interrupted iterations
+rollout   [   0% ] 012/115 VUs  0m01.6s/8m0s  20.40 iters/s
+
+running (0m02.6s), 008/115 VUs, 46 complete and 0 interrupted iterations
+rollout   [   1% ] 008/115 VUs  0m02.6s/8m0s  20.40 iters/s
+
+running (0m05.6s), 002/115 VUs, 72 complete and 0 interrupted iterations
+rollout   [   1% ] 002/115 VUs  0m03.6s/8m0s  20.40 iters/s
+
+running (0m06.6s), 001/115 VUs, 93 complete and 0 interrupted iterations
+rollout   [   1% ] 001/115 VUs  0m04.6s/8m0s  20.40 iters/s
+
+running (0m07.6s), 001/115 VUs, 114 complete and 0 interrupted iterations
+rollout   [   1% ] 001/115 VUs  0m05.6s/8m0s  20.40 iters/s
+
+running (0m08.6s), 000/115 VUs, 135 complete and 0 interrupted iterations
+rollout   [   1% ] 000/115 VUs  0m06.6s/8m0s  20.40 iters/s
+
+running (0m09.6s), 004/115 VUs, 152 complete and 0 interrupted iterations
+rollout   [   2% ] 004/115 VUs  0m07.6s/8m0s  20.40 iters/s
+
+running (0m10.6s), 001/115 VUs, 175 complete and 0 interrupted iterations
+rollout   [   2% ] 001/115 VUs  0m08.6s/8m0s  20.40 iters/s
+
+running (0m11.6s), 002/115 VUs, 194 complete and 0 interrupted iterations
+rollout   [   2% ] 002/115 VUs  0m09.6s/8m0s  20.40 iters/s
+
+running (0m12.6s), 001/115 VUs, 216 complete and 0 interrupted iterations
+rollout   [   2% ] 001/115 VUs  0m10.6s/8m0s  20.40 iters/s
+
+running (0m13.6s), 000/115 VUs, 237 complete and 0 interrupted iterations
+rollout   [   2% ] 000/115 VUs  0m11.6s/8m0s  20.40 iters/s
+
+running (0m14.6s), 001/115 VUs, 257 complete and 0 interrupted iterations
+rollout   [   3% ] 001/115 VUs  0m12.6s/8m0s  20.40 iters/s
+
+running (0m15.6s), 004/115 VUs, 274 complete and 0 interrupted iterations
+rollout   [   3% ] 004/115 VUs  0m13.6s/8m0s  20.40 iters/s
+
+running (0m16.6s), 000/115 VUs, 298 complete and 0 interrupted iterations
+rollout   [   3% ] 000/115 VUs  0m14.6s/8m0s  20.40 iters/s
+
+running (0m17.6s), 001/115 VUs, 318 complete and 0 interrupted iterations
+rollout   [   3% ] 001/115 VUs  0m15.6s/8m0s  20.40 iters/s
+
+running (0m18.6s), 000/115 VUs, 339 complete and 0 interrupted iterations
+rollout   [   3% ] 000/115 VUs  0m16.6s/8m0s  20.40 iters/s
+
+running (0m19.6s), 003/115 VUs, 357 complete and 0 interrupted iterations
+rollout   [   4% ] 003/115 VUs  0m17.6s/8m0s  20.40 iters/s
+
+running (0m20.6s), 001/115 VUs, 379 complete and 0 interrupted iterations
+rollout   [   4% ] 001/115 VUs  0m18.6s/8m0s  20.40 iters/s
+
+running (0m21.6s), 000/115 VUs, 400 complete and 0 interrupted iterations
+rollout   [   4% ] 000/115 VUs  0m19.6s/8m0s  20.40 iters/s
+
+running (0m22.6s), 001/115 VUs, 420 complete and 0 interrupted iterations
+rollout   [   4% ] 001/115 VUs  0m20.6s/8m0s  20.40 iters/s
+
+running (0m23.6s), 000/115 VUs, 441 complete and 0 interrupted iterations
+rollout   [   4% ] 000/115 VUs  0m21.6s/8m0s  20.40 iters/s
+
+running (0m24.6s), 005/115 VUs, 457 complete and 0 interrupted iterations
+rollout   [   5% ] 005/115 VUs  0m22.6s/8m0s  20.40 iters/s
+
+running (0m25.6s), 006/115 VUs, 476 complete and 0 interrupted iterations
+rollout   [   5% ] 006/115 VUs  0m23.6s/8m0s  20.40 iters/s
+
+running (0m26.6s), 000/115 VUs, 502 complete and 0 interrupted iterations
+rollout   [   5% ] 000/115 VUs  0m24.6s/8m0s  20.40 iters/s
+
+running (0m27.6s), 001/115 VUs, 522 complete and 0 interrupted iterations
+rollout   [   5% ] 001/115 VUs  0m25.6s/8m0s  20.40 iters/s
+
+running (0m28.6s), 000/115 VUs, 543 complete and 0 interrupted iterations
+rollout   [   6% ] 000/115 VUs  0m26.6s/8m0s  20.40 iters/s
+
+running (0m29.6s), 001/115 VUs, 563 complete and 0 interrupted iterations
+rollout   [   6% ] 001/115 VUs  0m27.6s/8m0s  20.40 iters/s
+
+running (0m30.6s), 000/115 VUs, 584 complete and 0 interrupted iterations
+rollout   [   6% ] 000/115 VUs  0m28.6s/8m0s  20.40 iters/s
+
+running (0m31.6s), 000/115 VUs, 604 complete and 0 interrupted iterations
+rollout   [   6% ] 000/115 VUs  0m29.6s/8m0s  20.40 iters/s
+
+running (0m32.6s), 001/115 VUs, 624 complete and 0 interrupted iterations
+rollout   [   6% ] 001/115 VUs  0m30.6s/8m0s  20.40 iters/s
+
+running (0m33.6s), 000/115 VUs, 645 complete and 0 interrupted iterations
+rollout   [   7% ] 000/115 VUs  0m31.6s/8m0s  20.40 iters/s
+
+running (0m34.6s), 001/115 VUs, 665 complete and 0 interrupted iterations
+rollout   [   7% ] 001/115 VUs  0m32.6s/8m0s  20.40 iters/s
+
+running (0m37.7s), 001/115 VUs, 685 complete and 0 interrupted iterations
+rollout   [   7% ] 001/115 VUs  0m33.6s/8m0s  20.40 iters/s
+
+running (0m38.7s), 000/115 VUs, 706 complete and 0 interrupted iterations
+rollout   [   7% ] 000/115 VUs  0m34.6s/8m0s  20.40 iters/s
+
+running (0m39.7s), 002/115 VUs, 725 complete and 0 interrupted iterations
+rollout   [   7% ] 002/115 VUs  0m35.6s/8m0s  20.40 iters/s
+
+running (0m40.7s), 001/115 VUs, 746 complete and 0 interrupted iterations
+rollout   [   8% ] 001/115 VUs  0m36.6s/8m0s  20.40 iters/s
+
+running (0m41.7s), 003/115 VUs, 765 complete and 0 interrupted iterations
+rollout   [   8% ] 003/115 VUs  0m37.6s/8m0s  20.40 iters/s
+
+running (0m42.7s), 003/115 VUs, 785 complete and 0 interrupted iterations
+rollout   [   8% ] 003/115 VUs  0m38.6s/8m0s  20.40 iters/s
+
+running (0m43.7s), 000/115 VUs, 808 complete and 0 interrupted iterations
+rollout   [   8% ] 000/115 VUs  0m39.6s/8m0s  20.40 iters/s
+
+running (0m44.7s), 001/115 VUs, 828 complete and 0 interrupted iterations
+rollout   [   8% ] 001/115 VUs  0m40.6s/8m0s  20.40 iters/s
+
+running (0m45.7s), 000/115 VUs, 849 complete and 0 interrupted iterations
+rollout   [   9% ] 000/115 VUs  0m41.6s/8m0s  20.40 iters/s
+
+running (0m46.7s), 003/115 VUs, 867 complete and 0 interrupted iterations
+rollout   [   9% ] 003/115 VUs  0m42.6s/8m0s  20.40 iters/s
+
+running (0m47.7s), 001/115 VUs, 889 complete and 0 interrupted iterations
+rollout   [   9% ] 001/115 VUs  0m43.6s/8m0s  20.40 iters/s
+
+running (0m48.7s), 000/115 VUs, 910 complete and 0 interrupted iterations
+rollout   [   9% ] 000/115 VUs  0m44.6s/8m0s  20.40 iters/s
+
+running (0m49.7s), 001/115 VUs, 930 complete and 0 interrupted iterations
+rollout   [   9% ] 001/115 VUs  0m45.6s/8m0s  20.40 iters/s
+
+running (0m50.7s), 005/115 VUs, 946 complete and 0 interrupted iterations
+rollout   [  10% ] 005/115 VUs  0m46.6s/8m0s  20.40 iters/s
+
+running (0m51.7s), 001/115 VUs, 971 complete and 0 interrupted iterations
+rollout   [  10% ] 001/115 VUs  0m47.6s/8m0s  20.40 iters/s
+
+running (0m52.7s), 001/115 VUs, 991 complete and 0 interrupted iterations
+rollout   [  10% ] 001/115 VUs  0m48.6s/8m0s  20.40 iters/s
+
+running (0m53.7s), 001/115 VUs, 1011 complete and 0 interrupted iterations
+rollout   [  10% ] 001/115 VUs  0m49.6s/8m0s  20.40 iters/s
+
+running (0m54.7s), 002/115 VUs, 1031 complete and 0 interrupted iterations
+rollout   [  11% ] 002/115 VUs  0m50.6s/8m0s  20.40 iters/s
+
+running (0m55.7s), 000/115 VUs, 1053 complete and 0 interrupted iterations
+rollout   [  11% ] 000/115 VUs  0m51.6s/8m0s  20.40 iters/s
+
+running (0m56.7s), 002/115 VUs, 1072 complete and 0 interrupted iterations
+rollout   [  11% ] 002/115 VUs  0m52.6s/8m0s  20.40 iters/s
+
+running (0m57.7s), 000/115 VUs, 1094 complete and 0 interrupted iterations
+rollout   [  11% ] 000/115 VUs  0m53.6s/8m0s  20.40 iters/s
+
+running (0m58.7s), 000/115 VUs, 1114 complete and 0 interrupted iterations
+rollout   [  11% ] 000/115 VUs  0m54.6s/8m0s  20.40 iters/s
+
+running (0m59.7s), 003/115 VUs, 1132 complete and 0 interrupted iterations
+rollout   [  12% ] 003/115 VUs  0m55.6s/8m0s  20.40 iters/s
+
+running (1m00.7s), 000/115 VUs, 1155 complete and 0 interrupted iterations
+rollout   [  12% ] 000/115 VUs  0m56.6s/8m0s  20.40 iters/s
+
+running (1m01.7s), 002/115 VUs, 1174 complete and 0 interrupted iterations
+rollout   [  12% ] 002/115 VUs  0m57.6s/8m0s  20.40 iters/s
+
+running (1m02.7s), 001/115 VUs, 1195 complete and 0 interrupted iterations
+rollout   [  12% ] 001/115 VUs  0m58.6s/8m0s  20.40 iters/s
+
+running (1m03.7s), 000/115 VUs, 1216 complete and 0 interrupted iterations
+rollout   [  12% ] 000/115 VUs  0m59.6s/8m0s  20.40 iters/s
+
+running (1m04.7s), 001/115 VUs, 1236 complete and 0 interrupted iterations
+rollout   [  13% ] 001/115 VUs  1m00.6s/8m0s  20.40 iters/s
+
+running (1m05.7s), 000/115 VUs, 1257 complete and 0 interrupted iterations
+rollout   [  13% ] 000/115 VUs  1m01.6s/8m0s  20.40 iters/s
+
+running (1m06.7s), 006/115 VUs, 1272 complete and 0 interrupted iterations
+rollout   [  13% ] 006/115 VUs  1m02.6s/8m0s  20.40 iters/s
+
+running (1m09.8s), 001/115 VUs, 1297 complete and 0 interrupted iterations
+rollout   [  13% ] 001/115 VUs  1m03.6s/8m0s  20.40 iters/s
+
+running (1m10.8s), 006/115 VUs, 1312 complete and 0 interrupted iterations
+rollout   [  13% ] 006/115 VUs  1m04.6s/8m0s  20.40 iters/s
+
+running (1m11.8s), 008/115 VUs, 1331 complete and 0 interrupted iterations
+rollout   [  14% ] 008/115 VUs  1m05.6s/8m0s  20.40 iters/s
+
+running (1m12.8s), 001/115 VUs, 1358 complete and 0 interrupted iterations
+rollout   [  14% ] 001/115 VUs  1m06.6s/8m0s  20.40 iters/s
+
+running (1m13.8s), 001/115 VUs, 1379 complete and 0 interrupted iterations
+rollout   [  14% ] 001/115 VUs  1m07.6s/8m0s  20.40 iters/s
+
+running (1m14.8s), 002/115 VUs, 1398 complete and 0 interrupted iterations
+rollout   [  14% ] 002/115 VUs  1m08.6s/8m0s  20.40 iters/s
+
+running (1m15.8s), 000/115 VUs, 1420 complete and 0 interrupted iterations
+rollout   [  14% ] 000/115 VUs  1m09.6s/8m0s  20.40 iters/s
+
+running (1m16.8s), 001/115 VUs, 1440 complete and 0 interrupted iterations
+rollout   [  15% ] 001/115 VUs  1m10.6s/8m0s  20.40 iters/s
+
+running (1m17.8s), 000/115 VUs, 1461 complete and 0 interrupted iterations
+rollout   [  15% ] 000/115 VUs  1m11.6s/8m0s  20.40 iters/s
+
+running (1m18.8s), 001/115 VUs, 1481 complete and 0 interrupted iterations
+rollout   [  15% ] 001/115 VUs  1m12.6s/8m0s  20.40 iters/s
+
+running (1m19.8s), 002/115 VUs, 1500 complete and 0 interrupted iterations
+rollout   [  15% ] 002/115 VUs  1m13.6s/8m0s  20.40 iters/s
+
+running (1m20.8s), 000/115 VUs, 1522 complete and 0 interrupted iterations
+rollout   [  16% ] 000/115 VUs  1m14.6s/8m0s  20.40 iters/s
+
+running (1m21.8s), 001/115 VUs, 1542 complete and 0 interrupted iterations
+rollout   [  16% ] 001/115 VUs  1m15.6s/8m0s  20.40 iters/s
+
+running (1m22.8s), 010/115 VUs, 1553 complete and 0 interrupted iterations
+rollout   [  16% ] 010/115 VUs  1m16.6s/8m0s  20.40 iters/s
+
+running (1m23.8s), 001/115 VUs, 1583 complete and 0 interrupted iterations
+rollout   [  16% ] 001/115 VUs  1m17.6s/8m0s  20.40 iters/s
+
+running (1m24.8s), 001/115 VUs, 1603 complete and 0 interrupted iterations
+rollout   [  16% ] 001/115 VUs  1m18.6s/8m0s  20.40 iters/s
+
+running (1m25.8s), 000/115 VUs, 1624 complete and 0 interrupted iterations
+rollout   [  17% ] 000/115 VUs  1m19.6s/8m0s  20.40 iters/s
+
+running (1m26.8s), 001/115 VUs, 1644 complete and 0 interrupted iterations
+rollout   [  17% ] 001/115 VUs  1m20.6s/8m0s  20.40 iters/s
+
+running (1m27.8s), 000/115 VUs, 1665 complete and 0 interrupted iterations
+rollout   [  17% ] 000/115 VUs  1m21.6s/8m0s  20.40 iters/s
+
+running (1m28.8s), 002/115 VUs, 1684 complete and 0 interrupted iterations
+rollout   [  17% ] 002/115 VUs  1m22.6s/8m0s  20.40 iters/s
+
+running (1m29.8s), 003/115 VUs, 1703 complete and 0 interrupted iterations
+rollout   [  17% ] 003/115 VUs  1m23.6s/8m0s  20.40 iters/s
+
+running (1m30.8s), 007/115 VUs, 1719 complete and 0 interrupted iterations
+rollout   [  18% ] 007/115 VUs  1m24.6s/8m0s  20.40 iters/s
+
+running (1m31.8s), 003/115 VUs, 1744 complete and 0 interrupted iterations
+rollout   [  18% ] 003/115 VUs  1m25.6s/8m0s  20.40 iters/s
+
+running (1m32.8s), 004/115 VUs, 1763 complete and 0 interrupted iterations
+rollout   [  18% ] 004/115 VUs  1m26.6s/8m0s  20.40 iters/s
+
+running (1m33.8s), 001/115 VUs, 1787 complete and 0 interrupted iterations
+rollout   [  18% ] 001/115 VUs  1m27.6s/8m0s  20.40 iters/s
+
+running (1m34.8s), 000/115 VUs, 1808 complete and 0 interrupted iterations
+rollout   [  18% ] 000/115 VUs  1m28.6s/8m0s  20.40 iters/s
+
+running (1m35.8s), 000/115 VUs, 1828 complete and 0 interrupted iterations
+rollout   [  19% ] 000/115 VUs  1m29.6s/8m0s  20.40 iters/s
+
+running (1m36.8s), 002/115 VUs, 1847 complete and 0 interrupted iterations
+rollout   [  19% ] 002/115 VUs  1m30.6s/8m0s  20.40 iters/s
+
+running (1m37.8s), 006/115 VUs, 1863 complete and 0 interrupted iterations
+rollout   [  19% ] 006/115 VUs  1m31.6s/8m0s  20.40 iters/s
+
+running (1m38.8s), 001/115 VUs, 1889 complete and 0 interrupted iterations
+rollout   [  19% ] 001/115 VUs  1m32.6s/8m0s  20.40 iters/s
+
+running (1m41.9s), 000/115 VUs, 1910 complete and 0 interrupted iterations
+rollout   [  19% ] 000/115 VUs  1m33.6s/8m0s  20.40 iters/s
+
+running (1m42.9s), 000/115 VUs, 1930 complete and 0 interrupted iterations
+rollout   [  20% ] 000/115 VUs  1m34.6s/8m0s  20.40 iters/s
+
+running (1m43.9s), 002/115 VUs, 1949 complete and 0 interrupted iterations
+rollout   [  20% ] 002/115 VUs  1m35.6s/8m0s  20.40 iters/s
+
+running (1m44.9s), 000/115 VUs, 1971 complete and 0 interrupted iterations
+rollout   [  20% ] 000/115 VUs  1m36.6s/8m0s  20.40 iters/s
+
+running (1m45.9s), 001/115 VUs, 1991 complete and 0 interrupted iterations
+rollout   [  20% ] 001/115 VUs  1m37.6s/8m0s  20.40 iters/s
+
+running (1m46.9s), 001/115 VUs, 2011 complete and 0 interrupted iterations
+rollout   [  21% ] 001/115 VUs  1m38.6s/8m0s  20.40 iters/s
+
+running (1m47.9s), 001/115 VUs, 2031 complete and 0 interrupted iterations
+rollout   [  21% ] 001/115 VUs  1m39.6s/8m0s  20.40 iters/s
+
+running (1m48.9s), 002/115 VUs, 2051 complete and 0 interrupted iterations
+rollout   [  21% ] 002/115 VUs  1m40.6s/8m0s  20.40 iters/s
+
+running (1m49.9s), 000/115 VUs, 2073 complete and 0 interrupted iterations
+rollout   [  21% ] 000/115 VUs  1m41.6s/8m0s  20.40 iters/s
+
+running (1m50.9s), 001/115 VUs, 2093 complete and 0 interrupted iterations
+rollout   [  21% ] 001/115 VUs  1m42.6s/8m0s  20.40 iters/s
+
+running (1m51.9s), 000/115 VUs, 2114 complete and 0 interrupted iterations
+rollout   [  22% ] 000/115 VUs  1m43.6s/8m0s  20.40 iters/s
+
+running (1m52.9s), 000/115 VUs, 2134 complete and 0 interrupted iterations
+rollout   [  22% ] 000/115 VUs  1m44.6s/8m0s  20.40 iters/s
+
+running (1m53.9s), 001/115 VUs, 2154 complete and 0 interrupted iterations
+rollout   [  22% ] 001/115 VUs  1m45.6s/8m0s  20.40 iters/s
+
+running (1m54.9s), 000/115 VUs, 2175 complete and 0 interrupted iterations
+rollout   [  22% ] 000/115 VUs  1m46.6s/8m0s  20.40 iters/s
+
+running (1m55.9s), 001/115 VUs, 2195 complete and 0 interrupted iterations
+rollout   [  22% ] 001/115 VUs  1m47.6s/8m0s  20.40 iters/s
+
+running (1m56.9s), 000/115 VUs, 2216 complete and 0 interrupted iterations
+rollout   [  23% ] 000/115 VUs  1m48.6s/8m0s  20.40 iters/s
+
+running (1m57.9s), 001/115 VUs, 2235 complete and 0 interrupted iterations
+rollout   [  23% ] 001/115 VUs  1m49.6s/8m0s  20.40 iters/s
+
+running (1m58.9s), 001/115 VUs, 2256 complete and 0 interrupted iterations
+rollout   [  23% ] 001/115 VUs  1m50.6s/8m0s  20.40 iters/s
+
+running (1m59.9s), 007/115 VUs, 2270 complete and 0 interrupted iterations
+rollout   [  23% ] 007/115 VUs  1m51.6s/8m0s  20.40 iters/s
+
+running (2m00.9s), 011/115 VUs, 2287 complete and 0 interrupted iterations
+rollout   [  23% ] 011/115 VUs  1m52.6s/8m0s  20.40 iters/s
+
+running (2m01.9s), 001/115 VUs, 2317 complete and 0 interrupted iterations
+rollout   [  24% ] 001/115 VUs  1m53.6s/8m0s  20.40 iters/s
+
+running (2m02.9s), 000/115 VUs, 2338 complete and 0 interrupted iterations
+rollout   [  24% ] 000/115 VUs  1m54.6s/8m0s  20.40 iters/s
+
+running (2m03.9s), 002/115 VUs, 2357 complete and 0 interrupted iterations
+rollout   [  24% ] 002/115 VUs  1m55.6s/8m0s  20.40 iters/s
+
+running (2m04.9s), 006/115 VUs, 2373 complete and 0 interrupted iterations
+rollout   [  24% ] 006/115 VUs  1m56.6s/8m0s  20.40 iters/s
+
+running (2m05.9s), 002/115 VUs, 2398 complete and 0 interrupted iterations
+rollout   [  24% ] 002/115 VUs  1m57.6s/8m0s  20.40 iters/s
+
+running (2m06.9s), 005/115 VUs, 2415 complete and 0 interrupted iterations
+rollout   [  25% ] 005/115 VUs  1m58.6s/8m0s  20.40 iters/s
+
+running (2m07.9s), 019/115 VUs, 2421 complete and 0 interrupted iterations
+rollout   [  25% ] 019/115 VUs  1m59.6s/8m0s  20.40 iters/s
+
+running (2m08.9s), 011/115 VUs, 2450 complete and 0 interrupted iterations
+rollout   [  25% ] 011/115 VUs  2m00.6s/8m0s  20.40 iters/s
+
+running (2m09.9s), 002/115 VUs, 2479 complete and 0 interrupted iterations
+rollout   [  25% ] 002/115 VUs  2m01.6s/8m0s  20.40 iters/s
+
+running (2m10.9s), 004/115 VUs, 2497 complete and 0 interrupted iterations
+rollout   [  26% ] 004/115 VUs  2m02.6s/8m0s  20.40 iters/s
+
+running (2m13.9s), 011/115 VUs, 2511 complete and 0 interrupted iterations
+rollout   [  26% ] 011/115 VUs  2m03.6s/8m0s  20.40 iters/s
+
+running (2m14.9s), 012/115 VUs, 2530 complete and 0 interrupted iterations
+rollout   [  26% ] 012/115 VUs  2m04.6s/8m0s  20.40 iters/s
+
+running (2m15.9s), 005/115 VUs, 2558 complete and 0 interrupted iterations
+rollout   [  26% ] 005/115 VUs  2m05.6s/8m0s  20.40 iters/s
+
+running (2m16.9s), 001/115 VUs, 2582 complete and 0 interrupted iterations
+rollout   [  26% ] 001/115 VUs  2m06.6s/8m0s  20.40 iters/s
+
+running (2m17.9s), 005/115 VUs, 2599 complete and 0 interrupted iterations
+rollout   [  27% ] 005/115 VUs  2m07.6s/8m0s  20.40 iters/s
+
+running (2m18.9s), 005/115 VUs, 2619 complete and 0 interrupted iterations
+rollout   [  27% ] 005/115 VUs  2m08.6s/8m0s  20.40 iters/s
+
+running (2m19.9s), 001/115 VUs, 2643 complete and 0 interrupted iterations
+rollout   [  27% ] 001/115 VUs  2m09.6s/8m0s  20.40 iters/s
+
+running (2m20.9s), 006/115 VUs, 2659 complete and 0 interrupted iterations
+rollout   [  27% ] 006/115 VUs  2m10.6s/8m0s  20.40 iters/s
+
+running (2m21.9s), 021/115 VUs, 2664 complete and 0 interrupted iterations
+rollout   [  27% ] 021/115 VUs  2m11.6s/8m0s  20.40 iters/s
+
+running (2m22.9s), 026/115 VUs, 2679 complete and 0 interrupted iterations
+rollout   [  28% ] 026/115 VUs  2m12.6s/8m0s  20.40 iters/s
+
+running (2m23.9s), 036/115 VUs, 2690 complete and 0 interrupted iterations
+rollout   [  28% ] 036/115 VUs  2m13.6s/8m0s  20.40 iters/s
+
+running (2m24.9s), 021/115 VUs, 2725 complete and 0 interrupted iterations
+rollout   [  28% ] 021/115 VUs  2m14.6s/8m0s  20.40 iters/s
+
+running (2m25.9s), 003/115 VUs, 2764 complete and 0 interrupted iterations
+rollout   [  28% ] 003/115 VUs  2m15.6s/8m0s  20.40 iters/s
+
+running (2m26.9s), 004/115 VUs, 2783 complete and 0 interrupted iterations
+rollout   [  28% ] 004/115 VUs  2m16.6s/8m0s  20.40 iters/s
+
+running (2m27.9s), 001/115 VUs, 2806 complete and 0 interrupted iterations
+rollout   [  29% ] 001/115 VUs  2m17.6s/8m0s  20.40 iters/s
+
+running (2m28.9s), 008/115 VUs, 2820 complete and 0 interrupted iterations
+rollout   [  29% ] 008/115 VUs  2m18.6s/8m0s  20.40 iters/s
+
+running (2m29.9s), 019/115 VUs, 2829 complete and 0 interrupted iterations
+rollout   [  29% ] 019/115 VUs  2m19.6s/8m0s  20.40 iters/s
+
+running (2m30.9s), 020/115 VUs, 2849 complete and 0 interrupted iterations
+rollout   [  29% ] 020/115 VUs  2m20.6s/8m0s  20.40 iters/s
+
+running (2m31.9s), 012/115 VUs, 2877 complete and 0 interrupted iterations
+rollout   [  29% ] 012/115 VUs  2m21.6s/8m0s  20.40 iters/s
+
+running (2m32.9s), 020/115 VUs, 2890 complete and 0 interrupted iterations
+rollout   [  30% ] 020/115 VUs  2m22.6s/8m0s  20.40 iters/s
+
+running (2m33.9s), 005/115 VUs, 2925 complete and 0 interrupted iterations
+rollout   [  30% ] 005/115 VUs  2m23.6s/8m0s  20.40 iters/s
+
+running (2m34.9s), 012/115 VUs, 2938 complete and 0 interrupted iterations
+rollout   [  30% ] 012/115 VUs  2m24.6s/8m0s  20.40 iters/s
+
+running (2m35.9s), 028/115 VUs, 2943 complete and 0 interrupted iterations
+rollout   [  30% ] 028/115 VUs  2m25.6s/8m0s  20.40 iters/s
+
+running (2m36.9s), 034/115 VUs, 2957 complete and 0 interrupted iterations
+rollout   [  31% ] 034/115 VUs  2m26.6s/8m0s  20.40 iters/s
+
+running (2m37.9s), 040/115 VUs, 2972 complete and 0 interrupted iterations
+rollout   [  31% ] 040/115 VUs  2m27.6s/8m0s  20.40 iters/s
+
+running (2m38.9s), 027/115 VUs, 3005 complete and 0 interrupted iterations
+rollout   [  31% ] 027/115 VUs  2m28.6s/8m0s  20.40 iters/s
+
+running (2m39.9s), 024/115 VUs, 3028 complete and 0 interrupted iterations
+rollout   [  31% ] 024/115 VUs  2m29.6s/8m0s  20.40 iters/s
+
+running (2m40.9s), 032/115 VUs, 3041 complete and 0 interrupted iterations
+rollout   [  31% ] 032/115 VUs  2m30.6s/8m0s  20.40 iters/s
+
+running (2m41.9s), 037/115 VUs, 3056 complete and 0 interrupted iterations
+rollout   [  32% ] 037/115 VUs  2m31.6s/8m0s  20.40 iters/s
+
+running (2m42.9s), 026/115 VUs, 3088 complete and 0 interrupted iterations
+rollout   [  32% ] 026/115 VUs  2m32.6s/8m0s  20.40 iters/s
+
+running (2m46.0s), 019/115 VUs, 3115 complete and 0 interrupted iterations
+rollout   [  32% ] 019/115 VUs  2m33.6s/8m0s  20.40 iters/s
+
+running (2m47.0s), 013/115 VUs, 3141 complete and 0 interrupted iterations
+rollout   [  32% ] 013/115 VUs  2m34.6s/8m0s  20.40 iters/s
+
+running (2m48.0s), 017/115 VUs, 3158 complete and 0 interrupted iterations
+rollout   [  32% ] 017/115 VUs  2m35.6s/8m0s  20.40 iters/s
+
+running (2m49.0s), 001/115 VUs, 3194 complete and 0 interrupted iterations
+rollout   [  33% ] 001/115 VUs  2m36.6s/8m0s  20.40 iters/s
+
+running (2m50.0s), 005/115 VUs, 3211 complete and 0 interrupted iterations
+rollout   [  33% ] 005/115 VUs  2m37.6s/8m0s  20.40 iters/s
+
+running (2m51.0s), 003/115 VUs, 3233 complete and 0 interrupted iterations
+rollout   [  33% ] 003/115 VUs  2m38.6s/8m0s  20.40 iters/s
+
+running (2m52.0s), 016/115 VUs, 3240 complete and 0 interrupted iterations
+rollout   [  33% ] 016/115 VUs  2m39.6s/8m0s  20.40 iters/s
+
+running (2m53.0s), 029/115 VUs, 3247 complete and 0 interrupted iterations
+rollout   [  33% ] 029/115 VUs  2m40.6s/8m0s  20.40 iters/s
+
+running (2m54.0s), 042/115 VUs, 3255 complete and 0 interrupted iterations
+rollout   [  34% ] 042/115 VUs  2m41.6s/8m0s  20.40 iters/s
+
+running (2m55.0s), 043/115 VUs, 3274 complete and 0 interrupted iterations
+rollout   [  34% ] 043/115 VUs  2m42.6s/8m0s  20.40 iters/s
+
+running (2m56.0s), 048/115 VUs, 3290 complete and 0 interrupted iterations
+rollout   [  34% ] 048/115 VUs  2m43.6s/8m0s  20.40 iters/s
+
+running (2m57.0s), 057/115 VUs, 3301 complete and 0 interrupted iterations
+rollout   [  34% ] 057/115 VUs  2m44.6s/8m0s  20.40 iters/s
+
+running (2m58.0s), 046/115 VUs, 3333 complete and 0 interrupted iterations
+rollout   [  34% ] 046/115 VUs  2m45.6s/8m0s  20.40 iters/s
+
+running (2m59.0s), 037/115 VUs, 3362 complete and 0 interrupted iterations
+rollout   [  35% ] 037/115 VUs  2m46.6s/8m0s  20.40 iters/s
+
+running (3m00.0s), 025/115 VUs, 3395 complete and 0 interrupted iterations
+rollout   [  35% ] 025/115 VUs  2m47.6s/8m0s  20.40 iters/s
+
+running (3m01.0s), 002/115 VUs, 3438 complete and 0 interrupted iterations
+rollout   [  35% ] 002/115 VUs  2m48.6s/8m0s  20.40 iters/s
+
+running (3m02.0s), 002/115 VUs, 3458 complete and 0 interrupted iterations
+rollout   [  35% ] 002/115 VUs  2m49.6s/8m0s  20.40 iters/s
+
+running (3m03.0s), 001/115 VUs, 3480 complete and 0 interrupted iterations
+rollout   [  36% ] 001/115 VUs  2m50.6s/8m0s  20.40 iters/s
+
+running (3m04.0s), 000/115 VUs, 3501 complete and 0 interrupted iterations
+rollout   [  36% ] 000/115 VUs  2m51.6s/8m0s  20.40 iters/s
+
+running (3m05.0s), 003/115 VUs, 3519 complete and 0 interrupted iterations
+rollout   [  36% ] 003/115 VUs  2m52.6s/8m0s  20.40 iters/s
+
+running (3m06.0s), 001/115 VUs, 3541 complete and 0 interrupted iterations
+rollout   [  36% ] 001/115 VUs  2m53.6s/8m0s  20.40 iters/s
+
+running (3m07.0s), 000/115 VUs, 3562 complete and 0 interrupted iterations
+rollout   [  36% ] 000/115 VUs  2m54.6s/8m0s  20.40 iters/s
+
+running (3m08.0s), 002/115 VUs, 3581 complete and 0 interrupted iterations
+rollout   [  37% ] 002/115 VUs  2m55.6s/8m0s  20.40 iters/s
+
+running (3m09.0s), 001/115 VUs, 3602 complete and 0 interrupted iterations
+rollout   [  37% ] 001/115 VUs  2m56.6s/8m0s  20.40 iters/s
+
+running (3m10.0s), 002/115 VUs, 3622 complete and 0 interrupted iterations
+rollout   [  37% ] 002/115 VUs  2m57.6s/8m0s  20.40 iters/s
+
+running (3m11.0s), 002/115 VUs, 3642 complete and 0 interrupted iterations
+rollout   [  37% ] 002/115 VUs  2m58.6s/8m0s  20.40 iters/s
+
+running (3m12.0s), 000/115 VUs, 3664 complete and 0 interrupted iterations
+rollout   [  37% ] 000/115 VUs  2m59.6s/8m0s  20.40 iters/s
+
+running (3m13.0s), 009/115 VUs, 3676 complete and 0 interrupted iterations
+rollout   [  38% ] 009/115 VUs  3m00.6s/8m0s  20.40 iters/s
+
+running (3m14.0s), 002/115 VUs, 3703 complete and 0 interrupted iterations
+rollout   [  38% ] 002/115 VUs  3m01.6s/8m0s  20.40 iters/s
+
+running (3m15.0s), 001/115 VUs, 3725 complete and 0 interrupted iterations
+rollout   [  38% ] 001/115 VUs  3m02.6s/8m0s  20.40 iters/s
+
+running (3m18.0s), 003/115 VUs, 3743 complete and 0 interrupted iterations
+rollout   [  38% ] 003/115 VUs  3m03.6s/8m0s  20.40 iters/s
+
+running (3m19.0s), 000/115 VUs, 3766 complete and 0 interrupted iterations
+rollout   [  38% ] 000/115 VUs  3m04.6s/8m0s  20.40 iters/s
+
+running (3m20.0s), 001/115 VUs, 3786 complete and 0 interrupted iterations
+rollout   [  39% ] 001/115 VUs  3m05.6s/8m0s  20.40 iters/s
+
+running (3m21.0s), 002/115 VUs, 3805 complete and 0 interrupted iterations
+rollout   [  39% ] 002/115 VUs  3m06.6s/8m0s  20.40 iters/s
+
+running (3m22.0s), 003/115 VUs, 3825 complete and 0 interrupted iterations
+rollout   [  39% ] 003/115 VUs  3m07.6s/8m0s  20.40 iters/s
+
+running (3m23.0s), 001/115 VUs, 3847 complete and 0 interrupted iterations
+rollout   [  39% ] 001/115 VUs  3m08.6s/8m0s  20.40 iters/s
+
+running (3m24.0s), 001/115 VUs, 3867 complete and 0 interrupted iterations
+rollout   [  39% ] 001/115 VUs  3m09.6s/8m0s  20.40 iters/s
+
+running (3m25.0s), 003/115 VUs, 3886 complete and 0 interrupted iterations
+rollout   [  40% ] 003/115 VUs  3m10.6s/8m0s  20.40 iters/s
+
+running (3m26.0s), 000/115 VUs, 3909 complete and 0 interrupted iterations
+rollout   [  40% ] 000/115 VUs  3m11.6s/8m0s  20.40 iters/s
+
+running (3m27.0s), 001/115 VUs, 3929 complete and 0 interrupted iterations
+rollout   [  40% ] 001/115 VUs  3m12.6s/8m0s  20.40 iters/s
+
+running (3m28.0s), 003/115 VUs, 3947 complete and 0 interrupted iterations
+rollout   [  40% ] 003/115 VUs  3m13.6s/8m0s  20.40 iters/s
+
+running (3m29.0s), 002/115 VUs, 3968 complete and 0 interrupted iterations
+rollout   [  41% ] 002/115 VUs  3m14.6s/8m0s  20.40 iters/s
+
+running (3m30.0s), 001/115 VUs, 3990 complete and 0 interrupted iterations
+rollout   [  41% ] 001/115 VUs  3m15.6s/8m0s  20.40 iters/s
+
+running (3m31.0s), 002/115 VUs, 4009 complete and 0 interrupted iterations
+rollout   [  41% ] 002/115 VUs  3m16.6s/8m0s  20.40 iters/s
+
+running (3m32.0s), 015/115 VUs, 4017 complete and 0 interrupted iterations
+rollout   [  41% ] 015/115 VUs  3m17.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:46:35Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=739 detail=\"fetch failed\"" source=console
+
+running (3m33.0s), 012/115 VUs, 4040 complete and 0 interrupted iterations
+rollout   [  41% ] 012/115 VUs  3m18.6s/8m0s  20.40 iters/s
+
+running (3m34.0s), 000/115 VUs, 4072 complete and 0 interrupted iterations
+rollout   [  42% ] 000/115 VUs  3m19.6s/8m0s  20.40 iters/s
+
+running (3m35.0s), 006/115 VUs, 4087 complete and 0 interrupted iterations
+rollout   [  42% ] 006/115 VUs  3m20.6s/8m0s  20.40 iters/s
+
+running (3m36.0s), 000/115 VUs, 4113 complete and 0 interrupted iterations
+rollout   [  42% ] 000/115 VUs  3m21.6s/8m0s  20.40 iters/s
+
+running (3m37.0s), 001/115 VUs, 4133 complete and 0 interrupted iterations
+rollout   [  42% ] 001/115 VUs  3m22.6s/8m0s  20.40 iters/s
+
+running (3m38.0s), 000/115 VUs, 4154 complete and 0 interrupted iterations
+rollout   [  42% ] 000/115 VUs  3m23.6s/8m0s  20.40 iters/s
+
+running (3m39.0s), 000/115 VUs, 4174 complete and 0 interrupted iterations
+rollout   [  43% ] 000/115 VUs  3m24.6s/8m0s  20.40 iters/s
+
+running (3m40.0s), 001/115 VUs, 4194 complete and 0 interrupted iterations
+rollout   [  43% ] 001/115 VUs  3m25.6s/8m0s  20.40 iters/s
+
+running (3m41.0s), 001/115 VUs, 4214 complete and 0 interrupted iterations
+rollout   [  43% ] 001/115 VUs  3m26.6s/8m0s  20.40 iters/s
+
+running (3m42.0s), 001/115 VUs, 4234 complete and 0 interrupted iterations
+rollout   [  43% ] 001/115 VUs  3m27.6s/8m0s  20.40 iters/s
+
+running (3m43.0s), 007/115 VUs, 4249 complete and 0 interrupted iterations
+rollout   [  43% ] 007/115 VUs  3m28.6s/8m0s  20.40 iters/s
+
+running (3m44.0s), 014/115 VUs, 4262 complete and 0 interrupted iterations
+rollout   [  44% ] 014/115 VUs  3m29.6s/8m0s  20.40 iters/s
+
+running (3m45.0s), 016/115 VUs, 4281 complete and 0 interrupted iterations
+rollout   [  44% ] 016/115 VUs  3m30.6s/8m0s  20.40 iters/s
+
+running (3m46.0s), 012/115 VUs, 4305 complete and 0 interrupted iterations
+rollout   [  44% ] 012/115 VUs  3m31.6s/8m0s  20.40 iters/s
+
+running (3m47.0s), 003/115 VUs, 4335 complete and 0 interrupted iterations
+rollout   [  44% ] 003/115 VUs  3m32.6s/8m0s  20.40 iters/s
+
+running (3m50.1s), 009/115 VUs, 4349 complete and 0 interrupted iterations
+rollout   [  44% ] 009/115 VUs  3m33.6s/8m0s  20.40 iters/s
+
+running (3m51.1s), 014/115 VUs, 4364 complete and 0 interrupted iterations
+rollout   [  45% ] 014/115 VUs  3m34.6s/8m0s  20.40 iters/s
+
+running (3m52.1s), 032/115 VUs, 4367 complete and 0 interrupted iterations
+rollout   [  45% ] 032/115 VUs  3m35.6s/8m0s  20.40 iters/s
+
+running (3m53.1s), 048/115 VUs, 4371 complete and 0 interrupted iterations
+rollout   [  45% ] 048/115 VUs  3m36.6s/8m0s  20.40 iters/s
+
+running (3m54.1s), 062/115 VUs, 4377 complete and 0 interrupted iterations
+rollout   [  45% ] 062/115 VUs  3m37.6s/8m0s  20.40 iters/s
+
+running (3m55.2s), 081/115 VUs, 4379 complete and 0 interrupted iterations
+rollout   [  46% ] 081/115 VUs  3m38.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+
+running (3m56.1s), 092/115 VUs, 4388 complete and 0 interrupted iterations
+rollout   [  46% ] 092/115 VUs  3m39.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5008 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:46:59Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:46:59Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5011 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+
+running (3m57.1s), 097/115 VUs, 4404 complete and 0 interrupted iterations
+rollout   [  46% ] 097/115 VUs  3m40.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5003 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5003 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:00Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:00Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+
+running (3m58.1s), 090/115 VUs, 4431 complete and 0 interrupted iterations
+rollout   [  46% ] 090/115 VUs  3m41.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3885 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3011 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3006 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:01Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:01Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+
+running (3m59.1s), 083/115 VUs, 4459 complete and 0 interrupted iterations
+rollout   [  46% ] 083/115 VUs  3m42.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3375 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3422 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3502 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3520 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3572 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3827 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:02Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:02Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3671 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3821 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3769 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:03Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=3815 detail=\"request timeout\"" source=console
+
+running (4m00.1s), 073/115 VUs, 4489 complete and 0 interrupted iterations
+rollout   [  47% ] 073/115 VUs  3m43.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4080 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4091 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4046 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4097 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:03Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4147 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:04Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4232 detail=\"The operation was aborted due to timeout\"" source=console
+
+running (4m01.1s), 078/115 VUs, 4504 complete and 0 interrupted iterations
+rollout   [  47% ] 078/115 VUs  3m44.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:05Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4846 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:05Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3767 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:05Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3436 detail=\"The operation was aborted due to timeout\"" source=console
+
+running (4m02.1s), 074/115 VUs, 4529 complete and 0 interrupted iterations
+rollout   [  47% ] 074/115 VUs  3m45.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:05Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3482 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:05Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3454 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:05Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:05Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:06Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:06Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:06Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+
+running (4m03.1s), 063/115 VUs, 4560 complete and 0 interrupted iterations
+rollout   [  47% ] 063/115 VUs  3m46.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:06Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4300 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:06Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4204 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:06Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:06Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:06Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3136 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5005 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3712 detail=\"The operation was aborted due to timeout\"" source=console
+
+running (4m04.1s), 060/115 VUs, 4584 complete and 0 interrupted iterations
+rollout   [  47% ] 060/115 VUs  3m47.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3277 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:07Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:07Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:08Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:08Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5001 detail=\"request timeout\"" source=console
+
+running (4m05.1s), 069/115 VUs, 4595 complete and 0 interrupted iterations
+rollout   [  48% ] 069/115 VUs  3m48.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:08Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:08Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:08Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:08Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:08Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5002 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:09Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+
+running (4m06.2s), 071/115 VUs, 4614 complete and 0 interrupted iterations
+rollout   [  48% ] 071/115 VUs  3m49.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:09Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:09Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5003 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:09Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3764 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="Request Failed" error="Get \"http://web-portal.prod.svc.cluster.local:8080/\": request timeout"
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=network status=0 duration_ms=5000 detail=\"request timeout\"" source=console
+
+running (4m07.1s), 071/115 VUs, 4634 complete and 0 interrupted iterations
+rollout   [  48% ] 071/115 VUs  3m50.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4859 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4809 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3972 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3777 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3730 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4813 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3584 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:10Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3537 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:11Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4732 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:11Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4879 detail=\"The operation was aborted due to timeout\"" source=console
+
+running (4m08.1s), 058/115 VUs, 4667 complete and 0 interrupted iterations
+rollout   [  48% ] 058/115 VUs  3m51.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:11Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4219 detail=\"The operation was aborted due to timeout\"" source=console
+time="2026-12-18T06:47:12Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3711 detail=\"The operation was aborted due to timeout\"" source=console
+
+running (4m09.1s), 040/115 VUs, 4706 complete and 0 interrupted iterations
+rollout   [  48% ] 040/115 VUs  3m52.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:12Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=3765 detail=\"The operation was aborted due to timeout\"" source=console
+
+running (4m10.1s), 036/115 VUs, 4730 complete and 0 interrupted iterations
+rollout   [  49% ] 036/115 VUs  3m53.6s/8m0s  20.40 iters/s
+time="2026-12-18T06:47:13Z" level=warning msg="order list not visible: reason=upstream_error status=200 duration_ms=4239 detail=\"The operation was aborted due to timeout\"" source=console
+
+running (4m11.1s), 007/115 VUs, 4779 complete and 0 interrupted iterations
+rollout   [  49% ] 007/115 VUs  3m54.6s/8m0s  20.40 iters/s
+
+running (4m12.1s), 023/115 VUs, 4784 complete and 0 interrupted iterations
+rollout   [  49% ] 023/115 VUs  3m55.6s/8m0s  20.40 iters/s
+
+running (4m13.1s), 021/115 VUs, 4806 complete and 0 interrupted iterations
+rollout   [  49% ] 021/115 VUs  3m56.6s/8m0s  20.40 iters/s
+
+running (4m14.1s), 034/115 VUs, 4814 complete and 0 interrupted iterations
+rollout   [  49% ] 034/115 VUs  3m57.6s/8m0s  20.40 iters/s
+
+running (4m15.1s), 007/115 VUs, 4861 complete and 0 interrupted iterations
+rollout   [  50% ] 007/115 VUs  3m58.6s/8m0s  20.40 iters/s
+
+running (4m16.1s), 013/115 VUs, 4875 complete and 0 interrupted iterations
+rollout   [  50% ] 013/115 VUs  3m59.6s/8m0s  20.40 iters/s
+
+running (4m17.1s), 024/115 VUs, 4885 complete and 0 interrupted iterations
+rollout   [  50% ] 024/115 VUs  4m00.6s/8m0s  20.40 iters/s
+
+running (4m18.1s), 015/115 VUs, 4914 complete and 0 interrupted iterations
+rollout   [  50% ] 015/115 VUs  4m01.6s/8m0s  20.40 iters/s
+
+running (4m19.1s), 001/115 VUs, 4949 complete and 0 interrupted iterations
+rollout   [  51% ] 001/115 VUs  4m02.6s/8m0s  20.40 iters/s
+
+running (4m22.2s), 001/115 VUs, 4969 complete and 0 interrupted iterations
+rollout   [  51% ] 001/115 VUs  4m03.6s/8m0s  20.40 iters/s
+
+running (4m23.2s), 000/115 VUs, 4990 complete and 0 interrupted iterations
+rollout   [  51% ] 000/115 VUs  4m04.6s/8m0s  20.40 iters/s
+
+running (4m24.2s), 003/115 VUs, 5008 complete and 0 interrupted iterations
+rollout   [  51% ] 003/115 VUs  4m05.6s/8m0s  20.40 iters/s
+
+running (4m25.2s), 001/115 VUs, 5030 complete and 0 interrupted iterations
+rollout   [  51% ] 001/115 VUs  4m06.6s/8m0s  20.40 iters/s
+
+running (4m26.2s), 005/115 VUs, 5047 complete and 0 interrupted iterations
+rollout   [  52% ] 005/115 VUs  4m07.6s/8m0s  20.40 iters/s
+
+running (4m27.2s), 009/115 VUs, 5063 complete and 0 interrupted iterations
+rollout   [  52% ] 009/115 VUs  4m08.6s/8m0s  20.40 iters/s
+
+running (4m28.2s), 000/115 VUs, 5092 complete and 0 interrupted iterations
+rollout   [  52% ] 000/115 VUs  4m09.6s/8m0s  20.40 iters/s
+
+running (4m29.2s), 001/115 VUs, 5112 complete and 0 interrupted iterations
+rollout   [  52% ] 001/115 VUs  4m10.6s/8m0s  20.40 iters/s
+
+running (4m30.2s), 006/115 VUs, 5127 complete and 0 interrupted iterations
+rollout   [  52% ] 006/115 VUs  4m11.6s/8m0s  20.40 iters/s
+
+running (4m31.2s), 008/115 VUs, 5146 complete and 0 interrupted iterations
+rollout   [  53% ] 008/115 VUs  4m12.6s/8m0s  20.40 iters/s
+
+running (4m32.2s), 001/115 VUs, 5173 complete and 0 interrupted iterations
+rollout   [  53% ] 001/115 VUs  4m13.6s/8m0s  20.40 iters/s
+
+running (4m33.2s), 000/115 VUs, 5194 complete and 0 interrupted iterations
+rollout   [  53% ] 000/115 VUs  4m14.6s/8m0s  20.40 iters/s
+
+running (4m34.2s), 001/115 VUs, 5214 complete and 0 interrupted iterations
+rollout   [  53% ] 001/115 VUs  4m15.6s/8m0s  20.40 iters/s
+
+running (4m35.2s), 003/115 VUs, 5232 complete and 0 interrupted iterations
+rollout   [  53% ] 003/115 VUs  4m16.6s/8m0s  20.40 iters/s
+
+running (4m36.2s), 001/115 VUs, 5255 complete and 0 interrupted iterations
+rollout   [  54% ] 001/115 VUs  4m17.6s/8m0s  20.40 iters/s
+
+running (4m37.2s), 001/115 VUs, 5275 complete and 0 interrupted iterations
+rollout   [  54% ] 001/115 VUs  4m18.6s/8m0s  20.40 iters/s
+
+running (4m38.2s), 010/115 VUs, 5286 complete and 0 interrupted iterations
+rollout   [  54% ] 010/115 VUs  4m19.6s/8m0s  20.40 iters/s
+
+running (4m39.2s), 001/115 VUs, 5316 complete and 0 interrupted iterations
+rollout   [  54% ] 001/115 VUs  4m20.6s/8m0s  20.40 iters/s
+
+running (4m40.2s), 000/115 VUs, 5337 complete and 0 interrupted iterations
+rollout   [  54% ] 000/115 VUs  4m21.6s/8m0s  20.40 iters/s
+
+running (4m41.2s), 001/115 VUs, 5357 complete and 0 interrupted iterations
+rollout   [  55% ] 001/115 VUs  4m22.6s/8m0s  20.40 iters/s
+
+running (4m42.2s), 002/115 VUs, 5376 complete and 0 interrupted iterations
+rollout   [  55% ] 002/115 VUs  4m23.6s/8m0s  20.40 iters/s
+
+running (4m43.2s), 001/115 VUs, 5397 complete and 0 interrupted iterations
+rollout   [  55% ] 001/115 VUs  4m24.6s/8m0s  20.40 iters/s
+
+running (4m44.2s), 001/115 VUs, 5418 complete and 0 interrupted iterations
+rollout   [  55% ] 001/115 VUs  4m25.6s/8m0s  20.40 iters/s
+
+running (4m45.2s), 000/115 VUs, 5439 complete and 0 interrupted iterations
+rollout   [  56% ] 000/115 VUs  4m26.6s/8m0s  20.40 iters/s
+
+running (4m46.2s), 001/115 VUs, 5459 complete and 0 interrupted iterations
+rollout   [  56% ] 001/115 VUs  4m27.6s/8m0s  20.40 iters/s
+
+running (4m47.2s), 002/115 VUs, 5478 complete and 0 interrupted iterations
+rollout   [  56% ] 002/115 VUs  4m28.6s/8m0s  20.40 iters/s
+
+running (4m48.2s), 000/115 VUs, 5500 complete and 0 interrupted iterations
+rollout   [  56% ] 000/115 VUs  4m29.6s/8m0s  20.40 iters/s
+
+running (4m49.2s), 001/115 VUs, 5520 complete and 0 interrupted iterations
+rollout   [  56% ] 001/115 VUs  4m30.6s/8m0s  20.40 iters/s
+
+running (4m50.2s), 006/115 VUs, 5535 complete and 0 interrupted iterations
+rollout   [  57% ] 006/115 VUs  4m31.6s/8m0s  20.40 iters/s
+
+running (4m51.2s), 002/115 VUs, 5560 complete and 0 interrupted iterations
+rollout   [  57% ] 002/115 VUs  4m32.6s/8m0s  20.40 iters/s
+
+running (4m54.3s), 001/115 VUs, 5581 complete and 0 interrupted iterations
+rollout   [  57% ] 001/115 VUs  4m33.6s/8m0s  20.40 iters/s
+
+running (4m55.3s), 012/115 VUs, 5590 complete and 0 interrupted iterations
+rollout   [  57% ] 012/115 VUs  4m34.6s/8m0s  20.40 iters/s
+
+running (4m56.3s), 001/115 VUs, 5622 complete and 0 interrupted iterations
+rollout   [  57% ] 001/115 VUs  4m35.6s/8m0s  20.40 iters/s
+
+running (4m57.3s), 000/115 VUs, 5643 complete and 0 interrupted iterations
+rollout   [  58% ] 000/115 VUs  4m36.6s/8m0s  20.40 iters/s
+
+running (4m58.3s), 002/115 VUs, 5662 complete and 0 interrupted iterations
+rollout   [  58% ] 002/115 VUs  4m37.6s/8m0s  20.40 iters/s
+
+running (4m59.3s), 005/115 VUs, 5679 complete and 0 interrupted iterations
+rollout   [  58% ] 005/115 VUs  4m38.6s/8m0s  20.40 iters/s
+
+running (5m00.3s), 002/115 VUs, 5702 complete and 0 interrupted iterations
+rollout   [  58% ] 002/115 VUs  4m39.6s/8m0s  20.40 iters/s
+
+running (5m01.3s), 004/115 VUs, 5721 complete and 0 interrupted iterations
+rollout   [  58% ] 004/115 VUs  4m40.6s/8m0s  20.40 iters/s
+
+running (5m02.3s), 002/115 VUs, 5743 complete and 0 interrupted iterations
+rollout   [  59% ] 002/115 VUs  4m41.6s/8m0s  20.40 iters/s
+
+running (5m03.3s), 007/115 VUs, 5759 complete and 0 interrupted iterations
+rollout   [  59% ] 007/115 VUs  4m42.6s/8m0s  20.40 iters/s
+
+running (5m04.3s), 003/115 VUs, 5783 complete and 0 interrupted iterations
+rollout   [  59% ] 003/115 VUs  4m43.6s/8m0s  20.40 iters/s
+
+running (5m05.3s), 000/115 VUs, 5806 complete and 0 interrupted iterations
+rollout   [  59% ] 000/115 VUs  4m44.6s/8m0s  20.40 iters/s
+
+running (5m06.3s), 004/115 VUs, 5823 complete and 0 interrupted iterations
+rollout   [  59% ] 004/115 VUs  4m45.6s/8m0s  20.40 iters/s
+
+running (5m07.3s), 000/115 VUs, 5847 complete and 0 interrupted iterations
+rollout   [  60% ] 000/115 VUs  4m46.6s/8m0s  20.40 iters/s
+
+running (5m08.3s), 001/115 VUs, 5867 complete and 0 interrupted iterations
+rollout   [  60% ] 001/115 VUs  4m47.6s/8m0s  20.40 iters/s
+
+running (5m09.3s), 001/115 VUs, 5887 complete and 0 interrupted iterations
+rollout   [  60% ] 001/115 VUs  4m48.6s/8m0s  20.40 iters/s
+
+running (5m10.3s), 000/115 VUs, 5908 complete and 0 interrupted iterations
+rollout   [  60% ] 000/115 VUs  4m49.6s/8m0s  20.40 iters/s
+
+running (5m11.3s), 001/115 VUs, 5928 complete and 0 interrupted iterations
+rollout   [  61% ] 001/115 VUs  4m50.6s/8m0s  20.40 iters/s
+
+running (5m12.3s), 001/115 VUs, 5948 complete and 0 interrupted iterations
+rollout   [  61% ] 001/115 VUs  4m51.6s/8m0s  20.40 iters/s
+
+running (5m13.3s), 001/115 VUs, 5969 complete and 0 interrupted iterations
+rollout   [  61% ] 001/115 VUs  4m52.6s/8m0s  20.40 iters/s
+
+running (5m14.3s), 005/115 VUs, 5985 complete and 0 interrupted iterations
+rollout   [  61% ] 005/115 VUs  4m53.6s/8m0s  20.40 iters/s
+
+running (5m15.3s), 000/115 VUs, 6010 complete and 0 interrupted iterations
+rollout   [  61% ] 000/115 VUs  4m54.6s/8m0s  20.40 iters/s
+
+running (5m16.3s), 001/115 VUs, 6030 complete and 0 interrupted iterations
+rollout   [  62% ] 001/115 VUs  4m55.6s/8m0s  20.40 iters/s
+
+running (5m17.3s), 001/115 VUs, 6050 complete and 0 interrupted iterations
+rollout   [  62% ] 001/115 VUs  4m56.6s/8m0s  20.40 iters/s
+
+running (5m18.3s), 002/115 VUs, 6070 complete and 0 interrupted iterations
+rollout   [  62% ] 002/115 VUs  4m57.6s/8m0s  20.40 iters/s
+
+running (5m19.3s), 001/115 VUs, 6091 complete and 0 interrupted iterations
+rollout   [  62% ] 001/115 VUs  4m58.6s/8m0s  20.40 iters/s
+
+running (5m20.3s), 000/115 VUs, 6112 complete and 0 interrupted iterations
+rollout   [  62% ] 000/115 VUs  4m59.6s/8m0s  20.40 iters/s
+
+running (5m21.3s), 001/115 VUs, 6132 complete and 0 interrupted iterations
+rollout   [  63% ] 001/115 VUs  5m00.6s/8m0s  20.40 iters/s
+
+running (5m22.3s), 002/115 VUs, 6151 complete and 0 interrupted iterations
+rollout   [  63% ] 002/115 VUs  5m01.6s/8m0s  20.40 iters/s
+
+running (5m23.3s), 004/115 VUs, 6170 complete and 0 interrupted iterations
+rollout   [  63% ] 004/115 VUs  5m02.6s/8m0s  20.40 iters/s
+
+running (5m26.4s), 007/115 VUs, 6187 complete and 0 interrupted iterations
+rollout   [  63% ] 007/115 VUs  5m03.6s/8m0s  20.40 iters/s
+
+running (5m27.4s), 006/115 VUs, 6208 complete and 0 interrupted iterations
+rollout   [  63% ] 006/115 VUs  5m04.6s/8m0s  20.40 iters/s
+
+running (5m28.4s), 006/115 VUs, 6229 complete and 0 interrupted iterations
+rollout   [  64% ] 006/115 VUs  5m05.6s/8m0s  20.40 iters/s
+
+running (5m29.4s), 000/115 VUs, 6255 complete and 0 interrupted iterations
+rollout   [  64% ] 000/115 VUs  5m06.6s/8m0s  20.40 iters/s
+
+running (5m30.4s), 001/115 VUs, 6275 complete and 0 interrupted iterations
+rollout   [  64% ] 001/115 VUs  5m07.6s/8m0s  20.40 iters/s
+
+running (5m31.4s), 002/115 VUs, 6294 complete and 0 interrupted iterations
+rollout   [  64% ] 002/115 VUs  5m08.6s/8m0s  20.40 iters/s
+
+running (5m32.4s), 000/115 VUs, 6316 complete and 0 interrupted iterations
+rollout   [  64% ] 000/115 VUs  5m09.6s/8m0s  20.40 iters/s
+
+running (5m33.4s), 001/115 VUs, 6336 complete and 0 interrupted iterations
+rollout   [  65% ] 001/115 VUs  5m10.6s/8m0s  20.40 iters/s
+
+running (5m34.4s), 003/115 VUs, 6354 complete and 0 interrupted iterations
+rollout   [  65% ] 003/115 VUs  5m11.6s/8m0s  20.40 iters/s
+
+running (5m35.4s), 001/115 VUs, 6377 complete and 0 interrupted iterations
+rollout   [  65% ] 001/115 VUs  5m12.6s/8m0s  20.40 iters/s
+
+running (5m36.4s), 001/115 VUs, 6397 complete and 0 interrupted iterations
+rollout   [  65% ] 001/115 VUs  5m13.6s/8m0s  20.40 iters/s
+
+running (5m37.4s), 000/115 VUs, 6418 complete and 0 interrupted iterations
+rollout   [  66% ] 000/115 VUs  5m14.6s/8m0s  20.40 iters/s
+
+running (5m38.4s), 001/115 VUs, 6438 complete and 0 interrupted iterations
+rollout   [  66% ] 001/115 VUs  5m15.6s/8m0s  20.40 iters/s
+
+running (5m39.4s), 001/115 VUs, 6458 complete and 0 interrupted iterations
+rollout   [  66% ] 001/115 VUs  5m16.6s/8m0s  20.40 iters/s
+
+running (5m40.4s), 001/115 VUs, 6479 complete and 0 interrupted iterations
+rollout   [  66% ] 001/115 VUs  5m17.6s/8m0s  20.40 iters/s
+
+running (5m41.4s), 001/115 VUs, 6499 complete and 0 interrupted iterations
+rollout   [  66% ] 001/115 VUs  5m18.6s/8m0s  20.40 iters/s
+
+running (5m42.4s), 001/115 VUs, 6519 complete and 0 interrupted iterations
+rollout   [  67% ] 001/115 VUs  5m19.6s/8m0s  20.40 iters/s
+
+running (5m43.4s), 008/115 VUs, 6533 complete and 0 interrupted iterations
+rollout   [  67% ] 008/115 VUs  5m20.6s/8m0s  20.40 iters/s
+
+running (5m44.4s), 001/115 VUs, 6560 complete and 0 interrupted iterations
+rollout   [  67% ] 001/115 VUs  5m21.6s/8m0s  20.40 iters/s
+
+running (5m45.4s), 001/115 VUs, 6581 complete and 0 interrupted iterations
+rollout   [  67% ] 001/115 VUs  5m22.6s/8m0s  20.40 iters/s
+
+running (5m46.4s), 001/115 VUs, 6601 complete and 0 interrupted iterations
+rollout   [  67% ] 001/115 VUs  5m23.6s/8m0s  20.40 iters/s
+
+running (5m47.4s), 000/115 VUs, 6622 complete and 0 interrupted iterations
+rollout   [  68% ] 000/115 VUs  5m24.6s/8m0s  20.40 iters/s
+
+running (5m48.4s), 002/115 VUs, 6641 complete and 0 interrupted iterations
+rollout   [  68% ] 002/115 VUs  5m25.6s/8m0s  20.40 iters/s
+
+running (5m49.4s), 001/115 VUs, 6662 complete and 0 interrupted iterations
+rollout   [  68% ] 001/115 VUs  5m26.6s/8m0s  20.40 iters/s
+
+running (5m50.4s), 001/115 VUs, 6683 complete and 0 interrupted iterations
+rollout   [  68% ] 001/115 VUs  5m27.6s/8m0s  20.40 iters/s
+
+running (5m51.4s), 006/115 VUs, 6698 complete and 0 interrupted iterations
+rollout   [  68% ] 006/115 VUs  5m28.6s/8m0s  20.40 iters/s
+
+running (5m52.4s), 000/115 VUs, 6724 complete and 0 interrupted iterations
+rollout   [  69% ] 000/115 VUs  5m29.6s/8m0s  20.40 iters/s
+
+running (5m53.4s), 003/115 VUs, 6742 complete and 0 interrupted iterations
+rollout   [  69% ] 003/115 VUs  5m30.6s/8m0s  20.40 iters/s
+
+running (5m54.4s), 000/115 VUs, 6765 complete and 0 interrupted iterations
+rollout   [  69% ] 000/115 VUs  5m31.6s/8m0s  20.40 iters/s
+
+running (5m55.4s), 005/115 VUs, 6781 complete and 0 interrupted iterations
+rollout   [  69% ] 005/115 VUs  5m32.6s/8m0s  20.40 iters/s
+
+running (5m58.5s), 001/115 VUs, 6805 complete and 0 interrupted iterations
+rollout   [  69% ] 001/115 VUs  5m33.6s/8m0s  20.40 iters/s
+
+running (5m59.5s), 001/115 VUs, 6826 complete and 0 interrupted iterations
+rollout   [  70% ] 001/115 VUs  5m34.6s/8m0s  20.40 iters/s
+
+running (6m00.5s), 001/115 VUs, 6846 complete and 0 interrupted iterations
+rollout   [  70% ] 001/115 VUs  5m35.6s/8m0s  20.40 iters/s
+
+running (6m01.5s), 000/115 VUs, 6867 complete and 0 interrupted iterations
+rollout   [  70% ] 000/115 VUs  5m36.6s/8m0s  20.40 iters/s
+
+running (6m02.5s), 001/115 VUs, 6887 complete and 0 interrupted iterations
+rollout   [  70% ] 001/115 VUs  5m37.6s/8m0s  20.40 iters/s
+
+running (6m03.5s), 001/115 VUs, 6907 complete and 0 interrupted iterations
+rollout   [  71% ] 001/115 VUs  5m38.6s/8m0s  20.40 iters/s
+
+running (6m04.5s), 002/115 VUs, 6926 complete and 0 interrupted iterations
+rollout   [  71% ] 002/115 VUs  5m39.6s/8m0s  20.40 iters/s
+
+running (6m05.5s), 001/115 VUs, 6948 complete and 0 interrupted iterations
+rollout   [  71% ] 001/115 VUs  5m40.6s/8m0s  20.40 iters/s
+
+running (6m06.5s), 001/115 VUs, 6968 complete and 0 interrupted iterations
+rollout   [  71% ] 001/115 VUs  5m41.6s/8m0s  20.40 iters/s
+
+running (6m07.5s), 001/115 VUs, 6989 complete and 0 interrupted iterations
+rollout   [  71% ] 001/115 VUs  5m42.6s/8m0s  20.40 iters/s
+
+running (6m08.5s), 002/115 VUs, 7008 complete and 0 interrupted iterations
+rollout   [  72% ] 002/115 VUs  5m43.6s/8m0s  20.40 iters/s
+
+running (6m09.5s), 001/115 VUs, 7029 complete and 0 interrupted iterations
+rollout   [  72% ] 001/115 VUs  5m44.6s/8m0s  20.40 iters/s
+
+running (6m10.5s), 001/115 VUs, 7050 complete and 0 interrupted iterations
+rollout   [  72% ] 001/115 VUs  5m45.6s/8m0s  20.40 iters/s
+
+running (6m11.5s), 001/115 VUs, 7070 complete and 0 interrupted iterations
+rollout   [  72% ] 001/115 VUs  5m46.6s/8m0s  20.40 iters/s
+
+running (6m12.5s), 001/115 VUs, 7091 complete and 0 interrupted iterations
+rollout   [  72% ] 001/115 VUs  5m47.6s/8m0s  20.40 iters/s
+
+running (6m13.5s), 001/115 VUs, 7111 complete and 0 interrupted iterations
+rollout   [  73% ] 001/115 VUs  5m48.6s/8m0s  20.40 iters/s
+
+running (6m14.5s), 000/115 VUs, 7132 complete and 0 interrupted iterations
+rollout   [  73% ] 000/115 VUs  5m49.6s/8m0s  20.40 iters/s
+
+running (6m15.5s), 013/115 VUs, 7140 complete and 0 interrupted iterations
+rollout   [  73% ] 013/115 VUs  5m50.6s/8m0s  20.40 iters/s
+
+running (6m16.5s), 000/115 VUs, 7173 complete and 0 interrupted iterations
+rollout   [  73% ] 000/115 VUs  5m51.6s/8m0s  20.40 iters/s
+
+running (6m17.5s), 001/115 VUs, 7193 complete and 0 interrupted iterations
+rollout   [  73% ] 001/115 VUs  5m52.6s/8m0s  20.40 iters/s
+
+running (6m18.5s), 004/115 VUs, 7210 complete and 0 interrupted iterations
+rollout   [  74% ] 004/115 VUs  5m53.6s/8m0s  20.40 iters/s
+
+running (6m19.5s), 000/115 VUs, 7234 complete and 0 interrupted iterations
+rollout   [  74% ] 000/115 VUs  5m54.6s/8m0s  20.40 iters/s
+
+running (6m20.5s), 012/115 VUs, 7243 complete and 0 interrupted iterations
+rollout   [  74% ] 012/115 VUs  5m55.6s/8m0s  20.40 iters/s
+
+running (6m21.5s), 000/115 VUs, 7275 complete and 0 interrupted iterations
+rollout   [  74% ] 000/115 VUs  5m56.6s/8m0s  20.40 iters/s
+
+running (6m22.5s), 001/115 VUs, 7295 complete and 0 interrupted iterations
+rollout   [  74% ] 001/115 VUs  5m57.6s/8m0s  20.40 iters/s
+
+running (6m23.5s), 001/115 VUs, 7315 complete and 0 interrupted iterations
+rollout   [  75% ] 001/115 VUs  5m58.6s/8m0s  20.40 iters/s
+
+running (6m24.5s), 001/115 VUs, 7335 complete and 0 interrupted iterations
+rollout   [  75% ] 001/115 VUs  5m59.6s/8m0s  20.40 iters/s
+
+running (6m25.5s), 003/115 VUs, 7354 complete and 0 interrupted iterations
+rollout   [  75% ] 003/115 VUs  6m00.6s/8m0s  20.40 iters/s
+
+running (6m26.5s), 000/115 VUs, 7377 complete and 0 interrupted iterations
+rollout   [  75% ] 000/115 VUs  6m01.6s/8m0s  20.40 iters/s
+
+running (6m27.5s), 001/115 VUs, 7397 complete and 0 interrupted iterations
+rollout   [  76% ] 001/115 VUs  6m02.6s/8m0s  20.40 iters/s
+
+running (6m30.6s), 002/115 VUs, 7416 complete and 0 interrupted iterations
+rollout   [  76% ] 002/115 VUs  6m03.6s/8m0s  20.40 iters/s
+
+running (6m31.6s), 000/115 VUs, 7438 complete and 0 interrupted iterations
+rollout   [  76% ] 000/115 VUs  6m04.6s/8m0s  20.40 iters/s
+
+running (6m32.6s), 001/115 VUs, 7458 complete and 0 interrupted iterations
+rollout   [  76% ] 001/115 VUs  6m05.6s/8m0s  20.40 iters/s
+
+running (6m33.6s), 000/115 VUs, 7479 complete and 0 interrupted iterations
+rollout   [  76% ] 000/115 VUs  6m06.6s/8m0s  20.40 iters/s
+
+running (6m34.6s), 001/115 VUs, 7499 complete and 0 interrupted iterations
+rollout   [  77% ] 001/115 VUs  6m07.6s/8m0s  20.40 iters/s
+
+running (6m35.6s), 002/115 VUs, 7518 complete and 0 interrupted iterations
+rollout   [  77% ] 002/115 VUs  6m08.6s/8m0s  20.40 iters/s
+
+running (6m36.6s), 000/115 VUs, 7540 complete and 0 interrupted iterations
+rollout   [  77% ] 000/115 VUs  6m09.6s/8m0s  20.40 iters/s
+
+running (6m37.6s), 001/115 VUs, 7560 complete and 0 interrupted iterations
+rollout   [  77% ] 001/115 VUs  6m10.6s/8m0s  20.40 iters/s
+
+running (6m38.6s), 004/115 VUs, 7577 complete and 0 interrupted iterations
+rollout   [  77% ] 004/115 VUs  6m11.6s/8m0s  20.40 iters/s
+
+running (6m39.6s), 001/115 VUs, 7601 complete and 0 interrupted iterations
+rollout   [  78% ] 001/115 VUs  6m12.6s/8m0s  20.40 iters/s
+
+running (6m40.6s), 001/115 VUs, 7621 complete and 0 interrupted iterations
+rollout   [  78% ] 001/115 VUs  6m13.6s/8m0s  20.40 iters/s
+
+running (6m41.6s), 001/115 VUs, 7641 complete and 0 interrupted iterations
+rollout   [  78% ] 001/115 VUs  6m14.6s/8m0s  20.40 iters/s
+
+running (6m42.6s), 006/115 VUs, 7657 complete and 0 interrupted iterations
+rollout   [  78% ] 006/115 VUs  6m15.6s/8m0s  20.40 iters/s
+
+running (6m43.6s), 013/115 VUs, 7670 complete and 0 interrupted iterations
+rollout   [  78% ] 013/115 VUs  6m16.6s/8m0s  20.40 iters/s
+
+running (6m44.6s), 025/115 VUs, 7679 complete and 0 interrupted iterations
+rollout   [  79% ] 025/115 VUs  6m17.6s/8m0s  20.40 iters/s
+
+running (6m45.6s), 002/115 VUs, 7722 complete and 0 interrupted iterations
+rollout   [  79% ] 002/115 VUs  6m18.6s/8m0s  20.40 iters/s
+
+running (6m46.6s), 002/115 VUs, 7742 complete and 0 interrupted iterations
+rollout   [  79% ] 002/115 VUs  6m19.6s/8m0s  20.40 iters/s
+
+running (6m47.6s), 001/115 VUs, 7764 complete and 0 interrupted iterations
+rollout   [  79% ] 001/115 VUs  6m20.6s/8m0s  20.40 iters/s
+
+running (6m48.6s), 000/115 VUs, 7785 complete and 0 interrupted iterations
+rollout   [  79% ] 000/115 VUs  6m21.6s/8m0s  20.40 iters/s
+
+running (6m49.6s), 001/115 VUs, 7805 complete and 0 interrupted iterations
+rollout   [  80% ] 001/115 VUs  6m22.6s/8m0s  20.40 iters/s
+
+running (6m50.6s), 006/115 VUs, 7820 complete and 0 interrupted iterations
+rollout   [  80% ] 006/115 VUs  6m23.6s/8m0s  20.40 iters/s
+
+running (6m51.6s), 000/115 VUs, 7846 complete and 0 interrupted iterations
+rollout   [  80% ] 000/115 VUs  6m24.6s/8m0s  20.40 iters/s
+
+running (6m52.6s), 002/115 VUs, 7865 complete and 0 interrupted iterations
+rollout   [  80% ] 002/115 VUs  6m25.6s/8m0s  20.40 iters/s
+
+running (6m53.6s), 006/115 VUs, 7881 complete and 0 interrupted iterations
+rollout   [  81% ] 006/115 VUs  6m26.6s/8m0s  20.40 iters/s
+
+running (6m54.6s), 001/115 VUs, 7907 complete and 0 interrupted iterations
+rollout   [  81% ] 001/115 VUs  6m27.6s/8m0s  20.40 iters/s
+
+running (6m55.6s), 001/115 VUs, 7927 complete and 0 interrupted iterations
+rollout   [  81% ] 001/115 VUs  6m28.6s/8m0s  20.40 iters/s
+
+running (6m56.6s), 001/115 VUs, 7947 complete and 0 interrupted iterations
+rollout   [  81% ] 001/115 VUs  6m29.6s/8m0s  20.40 iters/s
+
+running (6m57.6s), 005/115 VUs, 7964 complete and 0 interrupted iterations
+rollout   [  81% ] 005/115 VUs  6m30.6s/8m0s  20.40 iters/s
+
+running (6m58.6s), 000/115 VUs, 7989 complete and 0 interrupted iterations
+rollout   [  82% ] 000/115 VUs  6m31.6s/8m0s  20.40 iters/s
+
+running (6m59.6s), 004/115 VUs, 8006 complete and 0 interrupted iterations
+rollout   [  82% ] 004/115 VUs  6m32.6s/8m0s  20.40 iters/s
+
+running (7m02.7s), 007/115 VUs, 8023 complete and 0 interrupted iterations
+rollout   [  82% ] 007/115 VUs  6m33.6s/8m0s  20.40 iters/s
+
+running (7m03.7s), 000/115 VUs, 8050 complete and 0 interrupted iterations
+rollout   [  82% ] 000/115 VUs  6m34.6s/8m0s  20.40 iters/s
+
+running (7m04.7s), 009/115 VUs, 8062 complete and 0 interrupted iterations
+rollout   [  82% ] 009/115 VUs  6m35.6s/8m0s  20.40 iters/s
+
+running (7m05.7s), 000/115 VUs, 8091 complete and 0 interrupted iterations
+rollout   [  83% ] 000/115 VUs  6m36.6s/8m0s  20.40 iters/s
+
+running (7m06.7s), 001/115 VUs, 8111 complete and 0 interrupted iterations
+rollout   [  83% ] 001/115 VUs  6m37.6s/8m0s  20.40 iters/s
+
+running (7m07.7s), 007/115 VUs, 8125 complete and 0 interrupted iterations
+rollout   [  83% ] 007/115 VUs  6m38.6s/8m0s  20.40 iters/s
+
+running (7m08.7s), 000/115 VUs, 8152 complete and 0 interrupted iterations
+rollout   [  83% ] 000/115 VUs  6m39.6s/8m0s  20.40 iters/s
+
+running (7m09.7s), 001/115 VUs, 8172 complete and 0 interrupted iterations
+rollout   [  83% ] 001/115 VUs  6m40.6s/8m0s  20.40 iters/s
+
+running (7m10.7s), 001/115 VUs, 8192 complete and 0 interrupted iterations
+rollout   [  84% ] 001/115 VUs  6m41.6s/8m0s  20.40 iters/s
+
+running (7m11.7s), 002/115 VUs, 8212 complete and 0 interrupted iterations
+rollout   [  84% ] 002/115 VUs  6m42.6s/8m0s  20.40 iters/s
+
+running (7m12.7s), 001/115 VUs, 8233 complete and 0 interrupted iterations
+rollout   [  84% ] 001/115 VUs  6m43.6s/8m0s  20.40 iters/s
+
+running (7m13.7s), 000/115 VUs, 8254 complete and 0 interrupted iterations
+rollout   [  84% ] 000/115 VUs  6m44.6s/8m0s  20.40 iters/s
+
+running (7m14.7s), 001/115 VUs, 8274 complete and 0 interrupted iterations
+rollout   [  84% ] 001/115 VUs  6m45.6s/8m0s  20.40 iters/s
+
+running (7m15.7s), 000/115 VUs, 8295 complete and 0 interrupted iterations
+rollout   [  85% ] 000/115 VUs  6m46.6s/8m0s  20.40 iters/s
+
+running (7m16.7s), 001/115 VUs, 8315 complete and 0 interrupted iterations
+rollout   [  85% ] 001/115 VUs  6m47.6s/8m0s  20.40 iters/s
+
+running (7m17.7s), 002/115 VUs, 8334 complete and 0 interrupted iterations
+rollout   [  85% ] 002/115 VUs  6m48.6s/8m0s  20.40 iters/s
+
+running (7m18.7s), 000/115 VUs, 8356 complete and 0 interrupted iterations
+rollout   [  85% ] 000/115 VUs  6m49.6s/8m0s  20.40 iters/s
+
+running (7m19.7s), 004/115 VUs, 8373 complete and 0 interrupted iterations
+rollout   [  86% ] 004/115 VUs  6m50.6s/8m0s  20.40 iters/s
+
+running (7m20.7s), 015/115 VUs, 8382 complete and 0 interrupted iterations
+rollout   [  86% ] 015/115 VUs  6m51.6s/8m0s  20.40 iters/s
+
+running (7m21.7s), 032/115 VUs, 8386 complete and 0 interrupted iterations
+rollout   [  86% ] 032/115 VUs  6m52.6s/8m0s  20.40 iters/s
+
+running (7m22.7s), 034/115 VUs, 8404 complete and 0 interrupted iterations
+rollout   [  86% ] 034/115 VUs  6m53.6s/8m0s  20.40 iters/s
+
+running (7m23.7s), 000/115 VUs, 8458 complete and 0 interrupted iterations
+rollout   [  86% ] 000/115 VUs  6m54.6s/8m0s  20.40 iters/s
+
+running (7m24.7s), 001/115 VUs, 8478 complete and 0 interrupted iterations
+rollout   [  87% ] 001/115 VUs  6m55.6s/8m0s  20.40 iters/s
+
+running (7m25.7s), 004/115 VUs, 8495 complete and 0 interrupted iterations
+rollout   [  87% ] 004/115 VUs  6m56.6s/8m0s  20.40 iters/s
+
+running (7m26.7s), 003/115 VUs, 8517 complete and 0 interrupted iterations
+rollout   [  87% ] 003/115 VUs  6m57.6s/8m0s  20.40 iters/s
+
+running (7m27.7s), 003/115 VUs, 8537 complete and 0 interrupted iterations
+rollout   [  87% ] 003/115 VUs  6m58.6s/8m0s  20.40 iters/s
+
+running (7m28.7s), 008/115 VUs, 8552 complete and 0 interrupted iterations
+rollout   [  87% ] 008/115 VUs  6m59.6s/8m0s  20.40 iters/s
+
+running (7m29.7s), 005/115 VUs, 8576 complete and 0 interrupted iterations
+rollout   [  88% ] 005/115 VUs  7m00.6s/8m0s  20.40 iters/s
+
+running (7m30.7s), 000/115 VUs, 8601 complete and 0 interrupted iterations
+rollout   [  88% ] 000/115 VUs  7m01.6s/8m0s  20.40 iters/s
+
+running (7m31.7s), 001/115 VUs, 8621 complete and 0 interrupted iterations
+rollout   [  88% ] 001/115 VUs  7m02.6s/8m0s  20.40 iters/s
+
+running (7m34.7s), 004/115 VUs, 8638 complete and 0 interrupted iterations
+rollout   [  88% ] 004/115 VUs  7m03.6s/8m0s  20.40 iters/s
+
+running (7m35.7s), 006/115 VUs, 8656 complete and 0 interrupted iterations
+rollout   [  88% ] 006/115 VUs  7m04.6s/8m0s  20.40 iters/s
+
+running (7m36.7s), 008/115 VUs, 8675 complete and 0 interrupted iterations
+rollout   [  89% ] 008/115 VUs  7m05.6s/8m0s  20.40 iters/s
+
+running (7m37.7s), 000/115 VUs, 8703 complete and 0 interrupted iterations
+rollout   [  89% ] 000/115 VUs  7m06.6s/8m0s  20.40 iters/s
+
+running (7m38.7s), 003/115 VUs, 8721 complete and 0 interrupted iterations
+rollout   [  89% ] 003/115 VUs  7m07.6s/8m0s  20.40 iters/s
+
+running (7m39.7s), 005/115 VUs, 8739 complete and 0 interrupted iterations
+rollout   [  89% ] 005/115 VUs  7m08.6s/8m0s  20.40 iters/s
+
+running (7m40.7s), 008/115 VUs, 8756 complete and 0 interrupted iterations
+rollout   [  89% ] 008/115 VUs  7m09.6s/8m0s  20.40 iters/s
+
+running (7m41.7s), 003/115 VUs, 8782 complete and 0 interrupted iterations
+rollout   [  90% ] 003/115 VUs  7m10.6s/8m0s  20.40 iters/s
+
+running (7m42.7s), 000/115 VUs, 8805 complete and 0 interrupted iterations
+rollout   [  90% ] 000/115 VUs  7m11.6s/8m0s  20.40 iters/s
+
+running (7m43.7s), 003/115 VUs, 8823 complete and 0 interrupted iterations
+rollout   [  90% ] 003/115 VUs  7m12.6s/8m0s  20.40 iters/s
+
+running (7m44.7s), 011/115 VUs, 8835 complete and 0 interrupted iterations
+rollout   [  90% ] 011/115 VUs  7m13.6s/8m0s  20.40 iters/s
+
+running (7m45.7s), 004/115 VUs, 8862 complete and 0 interrupted iterations
+rollout   [  91% ] 004/115 VUs  7m14.6s/8m0s  20.40 iters/s
+
+running (7m46.7s), 002/115 VUs, 8885 complete and 0 interrupted iterations
+rollout   [  91% ] 002/115 VUs  7m15.6s/8m0s  20.40 iters/s
+
+running (7m47.7s), 011/115 VUs, 8896 complete and 0 interrupted iterations
+rollout   [  91% ] 011/115 VUs  7m16.6s/8m0s  20.40 iters/s
+
+running (7m48.7s), 001/115 VUs, 8927 complete and 0 interrupted iterations
+rollout   [  91% ] 001/115 VUs  7m17.6s/8m0s  20.40 iters/s
+
+running (7m49.7s), 005/115 VUs, 8943 complete and 0 interrupted iterations
+rollout   [  91% ] 005/115 VUs  7m18.6s/8m0s  20.40 iters/s
+
+running (7m50.7s), 001/115 VUs, 8967 complete and 0 interrupted iterations
+rollout   [  92% ] 001/115 VUs  7m19.6s/8m0s  20.40 iters/s
+
+running (7m51.7s), 006/115 VUs, 8983 complete and 0 interrupted iterations
+rollout   [  92% ] 006/115 VUs  7m20.6s/8m0s  20.40 iters/s
+
+running (7m52.7s), 001/115 VUs, 9008 complete and 0 interrupted iterations
+rollout   [  92% ] 001/115 VUs  7m21.6s/8m0s  20.40 iters/s
+
+running (7m53.7s), 004/115 VUs, 9026 complete and 0 interrupted iterations
+rollout   [  92% ] 004/115 VUs  7m22.6s/8m0s  20.40 iters/s
+
+running (7m54.7s), 008/115 VUs, 9042 complete and 0 interrupted iterations
+rollout   [  92% ] 008/115 VUs  7m23.6s/8m0s  20.40 iters/s
+
+running (7m55.7s), 003/115 VUs, 9067 complete and 0 interrupted iterations
+rollout   [  93% ] 003/115 VUs  7m24.6s/8m0s  20.40 iters/s
+
+running (7m56.7s), 012/115 VUs, 9079 complete and 0 interrupted iterations
+rollout   [  93% ] 012/115 VUs  7m25.6s/8m0s  20.40 iters/s
+
+running (7m57.7s), 002/115 VUs, 9109 complete and 0 interrupted iterations
+rollout   [  93% ] 002/115 VUs  7m26.6s/8m0s  20.40 iters/s
+
+running (7m58.7s), 002/115 VUs, 9130 complete and 0 interrupted iterations
+rollout   [  93% ] 002/115 VUs  7m27.6s/8m0s  20.40 iters/s
+
+running (7m59.7s), 006/115 VUs, 9146 complete and 0 interrupted iterations
+rollout   [  93% ] 006/115 VUs  7m28.6s/8m0s  20.40 iters/s
+
+running (8m00.7s), 000/115 VUs, 9172 complete and 0 interrupted iterations
+rollout   [  94% ] 000/115 VUs  7m29.6s/8m0s  20.40 iters/s
+
+running (8m01.7s), 003/115 VUs, 9190 complete and 0 interrupted iterations
+rollout   [  94% ] 003/115 VUs  7m30.6s/8m0s  20.40 iters/s
+
+running (8m02.7s), 002/115 VUs, 9211 complete and 0 interrupted iterations
+rollout   [  94% ] 002/115 VUs  7m31.6s/8m0s  20.40 iters/s
+
+running (8m03.7s), 002/115 VUs, 9232 complete and 0 interrupted iterations
+rollout   [  94% ] 002/115 VUs  7m32.6s/8m0s  20.40 iters/s
+
+running (8m06.8s), 010/115 VUs, 9244 complete and 0 interrupted iterations
+rollout   [  94% ] 010/115 VUs  7m33.6s/8m0s  20.40 iters/s
+
+running (8m07.8s), 001/115 VUs, 9273 complete and 0 interrupted iterations
+rollout   [  95% ] 001/115 VUs  7m34.6s/8m0s  20.40 iters/s
+
+running (8m08.8s), 002/115 VUs, 9293 complete and 0 interrupted iterations
+rollout   [  95% ] 002/115 VUs  7m35.6s/8m0s  20.40 iters/s
+
+running (8m09.8s), 010/115 VUs, 9305 complete and 0 interrupted iterations
+rollout   [  95% ] 010/115 VUs  7m36.6s/8m0s  20.40 iters/s
+
+running (8m10.8s), 006/115 VUs, 9330 complete and 0 interrupted iterations
+rollout   [  95% ] 006/115 VUs  7m37.6s/8m0s  20.40 iters/s
+
+running (8m11.8s), 002/115 VUs, 9354 complete and 0 interrupted iterations
+rollout   [  96% ] 002/115 VUs  7m38.6s/8m0s  20.40 iters/s
+
+running (8m12.8s), 000/115 VUs, 9376 complete and 0 interrupted iterations
+rollout   [  96% ] 000/115 VUs  7m39.6s/8m0s  20.40 iters/s
+
+running (8m13.8s), 001/115 VUs, 9396 complete and 0 interrupted iterations
+rollout   [  96% ] 001/115 VUs  7m40.6s/8m0s  20.40 iters/s
+
+running (8m14.8s), 006/115 VUs, 9411 complete and 0 interrupted iterations
+rollout   [  96% ] 006/115 VUs  7m41.6s/8m0s  20.40 iters/s
+
+running (8m15.8s), 001/115 VUs, 9437 complete and 0 interrupted iterations
+rollout   [  96% ] 001/115 VUs  7m42.6s/8m0s  20.40 iters/s
+
+running (8m16.8s), 003/115 VUs, 9455 complete and 0 interrupted iterations
+rollout   [  97% ] 003/115 VUs  7m43.6s/8m0s  20.40 iters/s
+
+running (8m17.8s), 000/115 VUs, 9478 complete and 0 interrupted iterations
+rollout   [  97% ] 000/115 VUs  7m44.6s/8m0s  20.40 iters/s
+
+running (8m18.8s), 002/115 VUs, 9497 complete and 0 interrupted iterations
+rollout   [  97% ] 002/115 VUs  7m45.6s/8m0s  20.40 iters/s
+
+running (8m19.8s), 001/115 VUs, 9518 complete and 0 interrupted iterations
+rollout   [  97% ] 001/115 VUs  7m46.6s/8m0s  20.40 iters/s
+
+running (8m20.8s), 003/115 VUs, 9537 complete and 0 interrupted iterations
+rollout   [  97% ] 003/115 VUs  7m47.6s/8m0s  20.40 iters/s
+
+running (8m21.8s), 001/115 VUs, 9559 complete and 0 interrupted iterations
+rollout   [  98% ] 001/115 VUs  7m48.6s/8m0s  20.40 iters/s
+
+running (8m22.8s), 002/115 VUs, 9578 complete and 0 interrupted iterations
+rollout   [  98% ] 002/115 VUs  7m49.6s/8m0s  20.40 iters/s
+
+running (8m23.8s), 001/115 VUs, 9600 complete and 0 interrupted iterations
+rollout   [  98% ] 001/115 VUs  7m50.6s/8m0s  20.40 iters/s
+
+running (8m24.8s), 000/115 VUs, 9621 complete and 0 interrupted iterations
+rollout   [  98% ] 000/115 VUs  7m51.6s/8m0s  20.40 iters/s
+
+running (8m25.8s), 001/115 VUs, 9641 complete and 0 interrupted iterations
+rollout   [  98% ] 001/115 VUs  7m52.6s/8m0s  20.40 iters/s
+
+running (8m26.8s), 000/115 VUs, 9662 complete and 0 interrupted iterations
+rollout   [  99% ] 000/115 VUs  7m53.6s/8m0s  20.40 iters/s
+
+running (8m27.8s), 000/115 VUs, 9682 complete and 0 interrupted iterations
+rollout   [  99% ] 000/115 VUs  7m54.6s/8m0s  20.40 iters/s
+
+running (8m28.8s), 001/115 VUs, 9702 complete and 0 interrupted iterations
+rollout   [  99% ] 001/115 VUs  7m55.6s/8m0s  20.40 iters/s
+
+running (8m29.8s), 000/115 VUs, 9723 complete and 0 interrupted iterations
+rollout   [  99% ] 000/115 VUs  7m56.6s/8m0s  20.40 iters/s
+
+running (8m30.8s), 001/115 VUs, 9743 complete and 0 interrupted iterations
+rollout   [  99% ] 001/115 VUs  7m57.6s/8m0s  20.40 iters/s
+
+running (8m31.8s), 000/115 VUs, 9764 complete and 0 interrupted iterations
+rollout   [ 100% ] 000/115 VUs  7m58.6s/8m0s  20.40 iters/s
+
+running (8m32.8s), 001/115 VUs, 9783 complete and 0 interrupted iterations
+rollout   [ 100% ] 001/115 VUs  7m59.6s/8m0s  20.40 iters/s
+
+== k6 rollout  testid=20261218T064300Z-rollout
+target    http://web-portal.prod.svc.cluster.local:8080/
+run       513s, 9792 requests (19.08/s), dropped iterations 0
+latency   avg 363ms  med 52ms  p90 996ms  p95 2.28s  p99 4.36s  max 5.01s
+success   order list visible 98.83% (9677 of 9792)
+failed    115: network 79, http_status 0, upstream_error 36, unexpected_body 0
+checks    status 200 9713/9792, order list visible 9677/9792
+
+thresholds
+  ok    dropped_iterations                          count==0
+  ok    failed_http_status                          count==0
+  FAIL  failed_network                              count==0
+  ok    failed_unexpected_body                      count==0
+  FAIL  failed_upstream_error                       count==0
+  FAIL  http_req_duration                           p(95)<500
+  FAIL  order_list_visible                          rate>=0.99
+
+RESULT: FAIL (4 of 7 thresholds crossed)
+K6_SUMMARY_JSON_BEGIN
+{
+  "scenario": "rollout",
+  "testid": "20261218T064300Z-rollout",
+  "target": "http://web-portal.prod.svc.cluster.local:8080/",
+  "finishedAt": "2026-12-18T06:51:36.367Z",
+  "passed": false,
+  "slo": {
+    "p95Ms": 500,
+    "orderListVisible": 0.99
+  },
+  "params": {
+    "timeoutS": 5,
+    "capacity": 34,
+    "rate": 20.4,
+    "durationS": 480,
+    "vus": 115
+time="2026-12-18T06:51:36Z" level=error msg="thresholds on metrics 'failed_network, failed_upstream_error, http_req_duration, order_list_visible' have been crossed"
+  },
+  "durationS": 513.2154154570001,
+  "requests": 9792,
+  "rps": 19.079707477766572,
+  "droppedIterations": 0,
+  "latencyMs": {
+    "avg": 362.93297378941844,
+    "med": 52.4013475,
+    "p90": 996.466480299999,
+    "p95": 2278.4600558999996,
+    "p99": 4358.267468200004,
+    "max": 5010.937908
+  },
+  "orderListVisible": {
+    "rate": 0.9882557189542484,
+    "passes": 9677,
+    "fails": 115
+  },
+  "failures": {
+    "network": 79,
+    "http_status": 0,
+    "upstream_error": 36,
+    "unexpected_body": 0
+  },
+  "checks": [
+    {
+      "name": "status 200",
+      "passes": 9713,
+      "fails": 79
+    },
+    {
+      "name": "order list visible",
+      "passes": 9677,
+      "fails": 115
+    }
+  ],
+  "breakdown": [],
+  "thresholds": [
+    {
+      "metric": "dropped_iterations",
+      "threshold": "count==0",
+      "ok": true
+    },
+    {
+      "metric": "failed_http_status",
+      "threshold": "count==0",
+      "ok": true
+    },
+    {
+      "metric": "failed_network",
+      "threshold": "count==0",
+      "ok": false
+    },
+    {
+      "metric": "failed_unexpected_body",
+      "threshold": "count==0",
+      "ok": true
+    },
+    {
+      "metric": "failed_upstream_error",
+      "threshold": "count==0",
+      "ok": false
+    },
+    {
+      "metric": "http_req_duration",
+      "threshold": "p(95)<500",
+      "ok": false
+    },
+    {
+      "metric": "order_list_visible",
+      "threshold": "rate>=0.99",
+      "ok": false
+    }
+  ],
+  "k6": {
+    "metrics": {
+      "http_req_blocked": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 0.028027962009804064,
+          "min": 0.003108,
+          "med": 0.007107,
+          "p(90)": 0.010524899999999998,
+          "p(95)": 0.02147564999999996,
+          "p(99)": 0.39467425,
+          "max": 35.741137,
+          "count": 9792
+        }
+      },
+      "http_req_waiting": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "p(90)": 993.8942808,
+          "p(95)": 2278.3544379999994,
+          "p(99)": 4358.004881560005,
+          "max": 5010.915439,
+          "count": 9792,
+          "avg": 362.15005893943976,
+          "min": 16.514859,
+          "med": 52.1072725
+        }
+      },
+      "failed_network": {
+        "contains": "default",
+        "values": {
+          "count": 79,
+          "rate": 0.15393146351547787
+        },
+        "thresholds": {
+          "count==0": {
+            "ok": false
+          }
+        },
+        "type": "counter"
+      },
+      "data_received": {
+        "type": "counter",
+        "contains": "data",
+        "values": {
+          "count": 91839458,
+          "rate": 178949.14149883876
+        }
+      },
+      "data_sent": {
+        "type": "counter",
+        "contains": "data",
+        "values": {
+          "count": 923080,
+          "rate": 1798.6209536945228
+        }
+      },
+      "iteration_duration": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "avg": 352.79933597140365,
+          "min": 16.981109,
+          "med": 52.721924,
+          "p(90)": 935.1055993999992,
+          "p(95)": 2101.673984399989,
+          "p(99)": 4669.942434850002,
+          "max": 5013.856766,
+          "count": 9792
+        }
+      },
+      "failed_upstream_error": {
+        "contains": "default",
+        "values": {
+          "rate": 0.07014598337414181,
+          "count": 36
+        },
+        "thresholds": {
+          "count==0": {
+            "ok": false
+          }
+        },
+        "type": "counter"
+      },
+      "http_req_tls_handshaking": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "min": 0,
+          "med": 0,
+          "p(90)": 0,
+          "p(95)": 0,
+          "p(99)": 0,
+          "max": 0,
+          "count": 9792,
+          "avg": 0
+        }
+      },
+      "http_req_duration": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "med": 52.4013475,
+          "p(90)": 996.466480299999,
+          "p(95)": 2278.4600558999996,
+          "p(99)": 4358.267468200004,
+          "max": 5010.937908,
+          "count": 9792,
+          "avg": 362.93297378941844,
+          "min": 16.67831
+        },
+        "thresholds": {
+          "p(95)<500": {
+            "ok": false
+          }
+        }
+      },
+      "failed_http_status": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 0,
+          "rate": 0
+        },
+        "thresholds": {
+          "count==0": {
+            "ok": true
+          }
+        }
+      },
+      "http_reqs": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 9792,
+          "rate": 19.079707477766572
+        }
+      },
+      "dropped_iterations": {
+        "values": {
+          "count": 0,
+          "rate": 0
+        },
+        "thresholds": {
+          "count==0": {
+            "ok": true
+          }
+        },
+        "type": "counter",
+        "contains": "default"
+      },
+      "http_req_duration{expected_response:true}": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "max": 4980.274648,
+          "count": 9713,
+          "avg": 326.4954917505392,
+          "min": 16.67831,
+          "med": 49.519415,
+          "p(90)": 890.2544698000016,
+          "p(95)": 2017.4533505999984,
+          "p(99)": 3528.5370897599673
+        }
+      },
+      "iterations": {
+        "type": "counter",
+        "contains": "default",
+        "values": {
+          "count": 9792,
+          "rate": 19.079707477766572
+        }
+      },
+      "http_req_receiving": {
+        "values": {
+          "p(99)": 4.540797130000002,
+          "max": 107.329601,
+          "count": 9792,
+          "avg": 0.7421843473243421,
+          "min": 0,
+          "med": 0.12783,
+          "p(90)": 0.26298459999999996,
+          "p(95)": 0.40454084999999856
+        },
+        "type": "trend",
+        "contains": "time"
+      },
+      "checks": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 0.990093954248366,
+          "passes": 19390,
+          "fails": 194
+        }
+      },
+      "order_list_visible": {
+        "values": {
+          "rate": 0.9882557189542484,
+          "passes": 9677,
+          "fails": 115
+        },
+        "thresholds": {
+          "rate>=0.99": {
+            "ok": false
+          }
+        },
+        "type": "rate",
+        "contains": "default"
+      },
+      "failed_unexpected_body": {
+        "contains": "default",
+        "values": {
+          "count": 0,
+          "rate": 0
+        },
+        "thresholds": {
+          "count==0": {
+            "ok": true
+          }
+        },
+        "type": "counter"
+      },
+      "http_req_sending": {
+        "type": "trend",
+        "contains": "time",
+        "values": {
+          "count": 9792,
+          "avg": 0.040730502655228575,
+          "min": 0.008715,
+          "med": 0.036752,
+          "p(90)": 0.052694899999999996,
+          "p(95)": 0.05981354999999991,
+          "p(99)": 0.0967538700000001,
+          "max": 2.665277
+        }
+      },
+      "vus": {
+        "type": "gauge",
+        "contains": "default",
+        "values": {
+          "value": 1,
+          "min": 0,
+          "max": 97
+        }
+      },
+      "vus_max": {
+        "type": "gauge",
+        "contains": "default",
+        "values": {
+          "value": 115,
+          "min": 115,
+          "max": 115
+        }
+      },
+      "http_req_connecting": {
+        "values": {
+          "max": 35.626775,
+          "count": 9792,
+          "avg": 0.0135667883986928,
+          "min": 0,
+          "med": 0,
+          "p(90)": 0,
+          "p(95)": 0,
+          "p(99)": 0.2503072600000001
+        },
+        "type": "trend",
+        "contains": "time"
+      },
+      "http_req_failed": {
+        "type": "rate",
+        "contains": "default",
+        "values": {
+          "rate": 0.00806781045751634,
+          "passes": 79,
+          "fails": 9713
+        }
+      }
+    },
+    "root_group": {
+      "groups": [],
+      "checks": [
+        {
+          "fails": 79,
+          "name": "status 200",
+          "path": "::status 200",
+          "id": "fad9fa412b86fcb03bee97c80dcd61f1",
+          "passes": 9713
+        },
+        {
+          "name": "order list visible",
+          "path": "::order list visible",
+          "id": "c035055de486ef77f7d45717c21704b0",
+          "passes": 9677,
+          "fails": 115
+        }
+      ],
+      "name": "",
+      "path": "",
+      "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  }
+}
+K6_SUMMARY_JSON_END
+
+running (8m33.2s), 000/115 VUs, 9792 complete and 0 interrupted iterations
+rollout ✓ [ 100% ] 000/115 VUs  8m0s  20.40 iters/s
