@@ -10,7 +10,7 @@ RUN sh mvnw -B -ntp -DskipTests package \
 
 FROM gcr.io/distroless/java21-debian13:nonroot@sha256:249e69f52732caa6fe4d316fbad209a624ca9652f9c3f61a0dfc91105bdee0e3
 WORKDIR /app
-ENV CACHE_DIR=/tmp/orders-cache \
+ENV \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError"
 COPY --from=build /extracted/dependencies/ ./
 COPY --from=build /extracted/snapshot-dependencies/ ./
